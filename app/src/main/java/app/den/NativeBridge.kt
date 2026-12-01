@@ -1,0 +1,152 @@
+package app.den
+
+import android.content.ContentValues
+import android.content.Context
+import android.net.Uri
+import android.provider.MediaStore
+import android.webkit.JavascriptInterface
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
+import org.json.JSONObject
+
+/** Methods callable from JavaScript as window.DENNative.*; results come back as DENBus events. */
+class NativeBridge(private val act: MainActivity) {
+
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private val prefs = act.getSharedPreferences("den", Context.MODE_PRIVATE)
+    private val models = ModelStore(act)
+    private val llm = LlmEngine(act)
+    private val speechIn = SpeechIn(act) { act.emit(it) }
+    private val speechOut = SpeechOut(act) { act.emit(it) }
+    @Volatile private var pickKey: String? = null
+
+    private fun event(type: String) = JSONObject().put("type", type)
+
+    // ---------- model management ----------
+
+    @JavascriptInterface
+    fun status(): String {
+        val o = JSONObject()
+        val m = JSONObject()
+        for (key in models.keys()) m.put(key, models.state(key))
+        o.put("models", m)
+        o.put("loaded", llm.loadedKey ?: JSONObject.NULL)
+        o.put("loading", llm.loading)
+        o.put("backend", llm.backendName)
+        o.put("error", llm.lastError ?: JSONObject.NULL)
+        return o.toString()
+    }
+
+    @JavascriptInterface
+    fun download(key: String) = models.download(key)
+
+    @JavascriptInterface
+    fun cancelDownload(key: String) = models.cancel(key)
+
+    @JavascriptInterface
+    fun deleteModel(key: String) {
+        if (llm.loadedKey == key) llm.close()
+        models.delete(key)
+    }
+
+    @JavascriptInterface
+    fun pickModel(key: String) {
+        pickKey = key
+        act.runOnUiThread { act.pickModel.launch(arrayOf("*/*")) }
+    }
+
+    fun onModelPicked(uri: Uri?) {
+        val key = pickKey ?: return
+        if (uri == null) return
+        act.emit(event("model").put("event", "importing").toString())
+        scope.launch(Dispatchers.IO) {
+            val ok = models.importFrom(uri, key)
+            act.emit(event("model").put("event", if (ok) "imported" else "import_failed").toString())
+        }
+    }
+
+    @JavascriptInterface
+    fun load(key: String, backend: String) {
+        val file = models.file(key) ?: return
+        prefs.edit().putString("model", key).putString("backend", backend).apply()
+        scope.launch {
+            act.emit(event("model").put("event", "loading").toString())
+            try {
+                llm.load(file.path, backend, key)
+                act.emit(event("model").put("event", "loaded").put("key", key).put("backend", llm.backendName).toString())
+            } catch (t: Throwable) {
+                act.emit(event("model").put("event", "error").put("message", t.message ?: t.toString()).toString())
+            }
+        }
+    }
+
+    /** Load the last used model on start-up, if its file is present. */
+    @JavascriptInterface
+    fun autoload() {
+        val key = prefs.getString("model", null) ?: return
+        if (llm.loadedKey != null || llm.loading) return
+        if (models.isReady(key)) load(key, prefs.getString("backend", "gpu") ?: "gpu")
+    }
+
+    @JavascriptInterface
+    fun generate(id: String, prompt: String, tier: String) {
+        scope.launch {
+            try {
+                val text = llm.generate(prompt, if (tier == "quick") 0.6 else 0.8)
+                act.emit(event("gen").put("id", id).put("ok", true).put("text", text).toString())
+            } catch (t: Throwable) {
+                val code = if (t.message == "model_not_loaded") "no_model" else "local"
+                act.emit(event("gen").put("id", id).put("ok", false).put("code", code).put("text", t.message ?: t.toString()).toString())
+            }
+        }
+    }
+
+    // ---------- speech ----------
+
+    @JavascriptInterface
+    fun listenStart(lang: String, keep: Boolean) = speechIn.start(lang, keep)
+
+    @JavascriptInterface
+    fun listenStop() = speechIn.stop()
+
+    @JavascriptInterface
+    fun speak(id: String, text: String, lang: String, rate: Double, pitch: Double, queue: Boolean) =
+        speechOut.speak(id, text, lang, rate, pitch, queue)
+
+    @JavascriptInterface
+    fun ttsStop() = speechOut.stop()
+
+    @JavascriptInterface
+    fun hasVoice(lang: String): Boolean = speechOut.hasVoice(lang)
+
+    /** Game Mode: microphone from the Bluetooth headset, voice out of the phone speaker. */
+    @JavascriptInterface
+    fun btMode(on: Boolean): Boolean = speechOut.setBtMode(on)
+
+    // ---------- files ----------
+
+    @JavascriptInterface
+    fun saveText(name: String, text: String): Boolean = try {
+        val values = ContentValues().apply {
+            put(MediaStore.Downloads.DISPLAY_NAME, name)
+            put(MediaStore.Downloads.MIME_TYPE, "application/json")
+        }
+        val uri = act.contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
+        if (uri == null) false else {
+            act.contentResolver.openOutputStream(uri)?.use { it.write(text.toByteArray()) }
+            true
+        }
+    } catch (e: Exception) {
+        false
+    }
+
+    fun release() {
+        llm.close()
+        speechIn.release()
+        speechOut.release()
+        scope.cancel()
+    }
+}

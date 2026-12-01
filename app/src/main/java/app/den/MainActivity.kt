@@ -1,0 +1,99 @@
+package app.den
+
+import android.Manifest
+import android.annotation.SuppressLint
+import android.content.Intent
+import android.net.Uri
+import android.os.Bundle
+import android.webkit.ValueCallback
+import android.webkit.WebChromeClient
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import androidx.activity.ComponentActivity
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.webkit.WebViewAssetLoader
+
+/** Hosts the DEN web UI (assets/www/index.html) and exposes native features as window.DENNative. */
+class MainActivity : ComponentActivity() {
+
+    lateinit var webView: WebView
+    lateinit var bridge: NativeBridge
+    private var fileCallback: ValueCallback<Array<Uri>>? = null
+
+    private val pickFile = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+        fileCallback?.onReceiveValue(if (uri != null) arrayOf(uri) else null)
+        fileCallback = null
+    }
+
+    val pickModel = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        bridge.onModelPicked(uri)
+    }
+
+    private val permissions =
+        registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { }
+
+    @SuppressLint("SetJavaScriptEnabled")
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        val loader = WebViewAssetLoader.Builder()
+            .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
+            .build()
+
+        webView = WebView(this)
+        setContentView(webView)
+        webView.settings.javaScriptEnabled = true
+        webView.settings.domStorageEnabled = true
+        webView.settings.mediaPlaybackRequiresUserGesture = false
+
+        webView.webViewClient = object : WebViewClient() {
+            override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? =
+                loader.shouldInterceptRequest(request.url)
+
+            override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
+                val url = request.url
+                if (url.host == "appassets.androidplatform.net") return false
+                runCatching { startActivity(Intent(Intent.ACTION_VIEW, url)) }
+                return true
+            }
+        }
+
+        webView.webChromeClient = object : WebChromeClient() {
+            override fun onShowFileChooser(
+                view: WebView,
+                callback: ValueCallback<Array<Uri>>,
+                params: FileChooserParams
+            ): Boolean {
+                fileCallback?.onReceiveValue(null)
+                fileCallback = callback
+                val type = params.acceptTypes
+                    .flatMap { it.split(",") }
+                    .map { it.trim() }
+                    .firstOrNull { it.contains("/") } ?: "*/*"
+                pickFile.launch(type)
+                return true
+            }
+        }
+
+        bridge = NativeBridge(this)
+        webView.addJavascriptInterface(bridge, "DENNative")
+
+        permissions.launch(arrayOf(Manifest.permission.RECORD_AUDIO, Manifest.permission.BLUETOOTH_CONNECT))
+        webView.loadUrl("https://appassets.androidplatform.net/assets/www/index.html")
+    }
+
+    /** Send an event object (JSON) to the page: window.DENBus.emit({...}). */
+    fun emit(json: String) {
+        runOnUiThread {
+            webView.evaluateJavascript("window.DENBus&&window.DENBus.emit($json)", null)
+        }
+    }
+
+    override fun onDestroy() {
+        bridge.release()
+        webView.destroy()
+        super.onDestroy()
+    }
+}
