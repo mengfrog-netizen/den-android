@@ -13,8 +13,8 @@
 
     <application
         android:label="DEN"
-        android:icon="@drawable/ic_den"
-        android:roundIcon="@drawable/ic_den"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:theme="@android:style/Theme.Material.NoActionBar"
         android:largeHeap="true"
         android:hardwareAccelerated="true">
