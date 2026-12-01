@@ -6,19 +6,11 @@ jobs:
   diag:
     runs-on: ubuntu-latest
     steps:
-      - name: Model files on Hugging Face
-        run: |
-          for r in gemma-4-E2B-it-litert-lm gemma-4-E4B-it-litert-lm; do
-            echo "== $r"; curl -s https://huggingface.co/api/models/litert-community/$r | python3 -c "import sys,json;d=json.load(sys.stdin);print('gated:',d.get('gated'),'| private:',d.get('private'));[print(' ',s['rfilename']) for s in d.get('siblings',[])]" || echo "api failed"
-          done
-          for u in https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/resolve/main/gemma-4-E2B-it.litertlm https://huggingface.co/litert-community/gemma-4-E4B-it-litert-lm/resolve/main/gemma-4-E4B-it.litertlm; do
-            echo "== $u"; curl -sIL -o /dev/null -w "final=%{http_code} size=%header{content-length}\n" "$u"
-          done
       - name: LiteRT-LM 0.19.1 API
         run: |
           curl -s -o l.aar https://dl.google.com/android/maven2/com/google/ai/edge/litertlm/litertlm-android/0.19.1/litertlm-android-0.19.1.aar
           mkdir x && cd x && unzip -q ../l.aar classes.jar && unzip -q classes.jar
-          find . -name '*.class' | sed 's#^\./##; s#\.class$##' | grep -v '\$' | sort | head -80
-          for c in Message Content Contents Conversation ConversationConfig SamplerConfig EngineConfig Engine Backend; do
-            f=$(find . -path "*litertlm/$c.class" | head -1); [ -n "$f" ] && { echo "== $c"; javap -p "$f" | grep -v "private\|synthetic\|component\|copy\|equals\|hashCode" ; }
-          done
+          cd com/google/ai/edge/litertlm
+          echo "== Message.toString bytecode"; javap -c -p Message.class | sed -n '/public java.lang.String toString/,/^$/p' | head -60
+          echo "== Contents.toString bytecode"; javap -c -p Contents.class | sed -n '/public java.lang.String toString/,/^$/p' | head -60
+          for c in 'Content$Text' ConversationConfig ThinkingConfig Conversation; do echo "== $c"; javap -p "$c.class" | grep -v "private\|synthetic\|component\|copy\|equals\|hashCode"; done
