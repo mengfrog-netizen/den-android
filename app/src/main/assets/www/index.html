@@ -113,7 +113,7 @@ nav .center span{width:58px;height:58px;border-radius:50%;margin-top:-26px;margi
 .quick{display:flex;gap:8px;overflow-x:auto;padding:6px 14px;flex:none;scrollbar-width:none}.quick::-webkit-scrollbar{display:none}
 .quick button{flex:none;border:1px solid var(--line);background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:7px 14px;font-size:14px;min-height:40px;display:flex;align-items:center;gap:6px}
 .dock{flex:none;padding:8px 22px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px}
-.voice{display:flex;align-items:center;justify-content:space-between}
+.voice{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}.micmid{display:flex;align-items:center;gap:8px}
 .round{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;flex:none}
 .bigmic{width:76px;height:76px;border-radius:50%;border:0;background:var(--blue);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 8px rgba(53,199,244,.18),0 10px 26px rgba(11,29,74,.6)}
 .bigmic.live{background:radial-gradient(circle at 35% 30%,#FF9CC4,#BE185D 72%);box-shadow:0 0 0 10px rgba(240,96,154,.3),0 0 0 20px rgba(240,96,154,.12)}
@@ -444,11 +444,11 @@ details.panel summary{font-weight:700;cursor:pointer;min-height:28px}
         <button class="send" id="chatSend" aria-label="ส่ง"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12l16-8-6 16-2-6z"/></svg></button>
       </div>
       <div class="voice">
-        <button class="chip" id="micLangChip" style="min-height:40px;padding:4px 12px;font-size:12px"></button>
-        <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <button class="chip" id="micLangChip" style="justify-self:start;min-height:40px;padding:4px 12px;font-size:13px"></button>
+        <div class="micmid"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         <button class="bigmic" id="chatMic" aria-label="กดแล้วพูด"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
-        <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <span style="width:96px"></span>
+        <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+        <span></span>
       </div>
       <div class="hint" id="micHint">กดไมค์เพื่อพูด · ไทย / English</div>
       <input type="file" id="imgIn" accept="image/*" class="hidden">
@@ -897,8 +897,8 @@ async function aiTurn(images) {
     chat.push(m); typing.remove(); renderMsg(m); scrollEnd(); updVocab(); updProgress(); noteMistake(d);
     if (S.autoSpeak) say(d.line, tLang());
     setTimeout(() => maybeSummarize(false), 1500);
-  } catch (e) { typing.textContent = aiError(e); }
-  setStatus('ออนไลน์ · พร้อมสนทนา'); busy = false;
+  } catch (e) { typing.textContent = aiError(e); if (e && (e.code === 'no_model' || e.code === 'no_ai')) { const b = el('button', 'pill', 'ไปเปิดสมอง AI'); b.style.marginTop = '8px'; b.addEventListener('click', () => { closeChat(); go('profile'); const r = $('#aiRow'); if (r) { r.open = true; r.scrollIntoView({ block: 'start' }); } }); typing.appendChild(document.createElement('br')); typing.appendChild(b); } }
+  setStatus(sample && !(typing.isConnected && typing.querySelector('button')) ? 'ออนไลน์ · พร้อมสนทนา' : 'ยังไม่ได้เปิดสมอง AI'); busy = false;
 }
 function sendText(t) { t = (t || '').trim(); if (!t || busy) return; const m = { role: 'me', text: t }; chat.push(m); renderMsg(m); scrollEnd(); gain(5, 'chat'); aiTurn(); }
 function sendChat() { const t = $('#chatIn').value; $('#chatIn').value = ''; sendText(t); }
@@ -950,7 +950,7 @@ $('#chatSend').addEventListener('click', sendChat);
 $('#chatIn').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChat(); } });
 const HINT = 'กดไมค์เพื่อพูด · ไทย / English';
 $('#chatMic').addEventListener('click', () => micClick($('#chatMic'), (t) => { $('#micHint').textContent = t || 'กำลังฟัง…'; }, (t) => { $('#micHint').innerHTML = HINT; if (t) sendText(t); }, { lang: isTh() ? 'th-TH' : (S.micLang || 'en-US') }));
-function micChip() { const c = $('#micLangChip'); c.textContent = (S.micLang === 'th-TH' ? 'ไมค์: พูดไทย' : 'ไมค์: พูดอังกฤษ') + ' (แตะเพื่อสลับ)'; }
+function micChip() { const c = $('#micLangChip'); c.textContent = S.micLang === 'th-TH' ? 'ไมค์: ไทย' : 'ไมค์: EN'; c.setAttribute('aria-label', 'ภาษาไมค์ ' + (S.micLang === 'th-TH' ? 'ไทย' : 'อังกฤษ') + ' แตะเพื่อสลับ'); }
 $('#micLangChip').addEventListener('click', () => { S.micLang = S.micLang === 'th-TH' ? 'en-US' : 'th-TH'; saveS(); micChip(); });
 micChip();
 $('#imgBtn').addEventListener('click', () => { if (!imgOk) { toast('ส่งรูปได้เมื่อเปิดใน claude.ai บนเครื่องที่รองรับ'); return; } $('#imgIn').click(); });

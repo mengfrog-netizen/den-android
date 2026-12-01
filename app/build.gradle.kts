@@ -11,8 +11,8 @@ android {
         applicationId = "app.den"
         minSdk = 31
         targetSdk = 35
-        versionCode = 3
-        versionName = "0.2.1"
+        versionCode = 4
+        versionName = "0.2.2"
     }
 
     // Fixed debug key so every GitHub build can install over the previous one.
