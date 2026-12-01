@@ -133,7 +133,8 @@ class SpeechOut(private val ctx: Context, private val emit: (String) -> Unit) {
         source[id] = "dev"
         if (!ready) { done(id); return }
         main.post {
-            if (!btMode && order.isEmpty() && player == null) {
+            // while Game Mode captures phone audio, speak through our own player (excluded from the capture)
+            if (!btMode && GameService.instance?.capturingNow != true && order.isEmpty() && player == null) {
                 applyVoice(lang, rate, pitch, voice)
                 tts.speak(text, if (queue) TextToSpeech.QUEUE_ADD else TextToSpeech.QUEUE_FLUSH, null, id)
             } else {

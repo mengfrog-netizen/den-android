@@ -37,6 +37,25 @@ class MainActivity : ComponentActivity() {
         bridge.onModelPicked(uri)
     }
 
+    private var pendingFloat = false
+    private val capture = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { res ->
+        if (res.resultCode == RESULT_OK && res.data != null) {
+            startForegroundService(
+                Intent(this, GameService::class.java).putExtra("capture", true)
+                    .putExtra("code", res.resultCode).putExtra("data", res.data).putExtra("float", pendingFloat)
+            )
+        } else emit("{\"type\":\"game\",\"state\":\"capture_denied\"}")
+    }
+
+    /** Ask Android for permission to capture the audio of other apps (shows the system dialog). */
+    fun requestCapture(float: Boolean) {
+        pendingFloat = float
+        runOnUiThread {
+            val mpm = getSystemService(android.media.projection.MediaProjectionManager::class.java)
+            capture.launch(mpm.createScreenCaptureIntent())
+        }
+    }
+
     private val permissions =
         registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { }
 
@@ -97,7 +116,11 @@ class MainActivity : ComponentActivity() {
         bridge = NativeBridge(this)
         webView.addJavascriptInterface(bridge, "DENNative")
 
-        permissions.launch(arrayOf(Manifest.permission.RECORD_AUDIO, Manifest.permission.BLUETOOTH_CONNECT))
+        permissions.launch(
+            if (android.os.Build.VERSION.SDK_INT >= 33) arrayOf(Manifest.permission.RECORD_AUDIO, Manifest.permission.BLUETOOTH_CONNECT, Manifest.permission.POST_NOTIFICATIONS)
+            else arrayOf(Manifest.permission.RECORD_AUDIO, Manifest.permission.BLUETOOTH_CONNECT)
+        )
+        GameService.onCaptureState = { st -> emit("{\"type\":\"game\",\"state\":\"$st\"}") }
         // Back button: let the page close the chat / go back to Home first; leave the app only from Home.
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
@@ -122,6 +145,7 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onDestroy() {
+        stopService(Intent(this, GameService::class.java))
         bridge.release()
         webView.destroy()
         super.onDestroy()

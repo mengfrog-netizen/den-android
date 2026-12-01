@@ -4,7 +4,10 @@ import android.Manifest
 import android.app.Activity
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
+import android.os.ParcelFileDescriptor
+import android.media.AudioFormat
 import android.os.Handler
 import android.os.Looper
 import android.speech.RecognitionListener
@@ -25,6 +28,17 @@ class SpeechIn(private val act: Activity, private val emit: (String) -> Unit) {
     private var stopping = false
     private var started = false
     private var lang = "en-US"
+
+    private var captureMode = false
+    private var pipeRead: ParcelFileDescriptor? = null
+    private var lastRms = 0L
+
+    init {
+        GameService.onLevel = { v ->
+            val now = System.currentTimeMillis()
+            if (now - lastRms > 90) { lastRms = now; send(JSONObject().put("kind", "rms").put("v", v.toDouble())) }
+        }
+    }
 
     private fun send(o: JSONObject) = emit(o.put("type", "stt").toString())
 
@@ -48,8 +62,14 @@ class SpeechIn(private val act: Activity, private val emit: (String) -> Unit) {
     }
 
     private fun begin() {
+        // Phone-audio mode (Game Mode): feed the captured audio of other apps to the recognizer through a pipe.
+        val svc = GameService.instance
+        val capture = svc != null && svc.capturingNow && Build.VERSION.SDK_INT >= 33
+        if (capture != captureMode) { recognizer?.destroy(); recognizer = null; captureMode = capture }
         if (recognizer == null) {
-            recognizer = SpeechRecognizer.createSpeechRecognizer(act).apply { setRecognitionListener(listener) }
+            val onDevice = capture && Build.VERSION.SDK_INT >= 33 && SpeechRecognizer.isOnDeviceRecognitionAvailable(act)
+            recognizer = (if (onDevice) SpeechRecognizer.createOnDeviceSpeechRecognizer(act) else SpeechRecognizer.createSpeechRecognizer(act))
+                .apply { setRecognitionListener(listener) }
         }
         val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
             .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
@@ -57,6 +77,17 @@ class SpeechIn(private val act: Activity, private val emit: (String) -> Unit) {
             .putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
             .putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 700L)
             .putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 500L)
+        if (capture && svc != null) {
+            try { pipeRead?.close() } catch (_: Exception) {}
+            val p = ParcelFileDescriptor.createPipe()
+            pipeRead = p[0]
+            try { svc.sink?.close() } catch (_: Exception) {}
+            svc.sink = ParcelFileDescriptor.AutoCloseOutputStream(p[1])
+            intent.putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE, p[0])
+                .putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_CHANNEL_COUNT, 1)
+                .putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_ENCODING, AudioFormat.ENCODING_PCM_16BIT)
+                .putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_SAMPLING_RATE, 16000)
+        }
         recognizer?.startListening(intent)
     }
 
@@ -107,7 +138,11 @@ class SpeechIn(private val act: Activity, private val emit: (String) -> Unit) {
         }
 
         override fun onBeginningOfSpeech() {}
-        override fun onRmsChanged(rmsdB: Float) {}
+        override fun onRmsChanged(rmsdB: Float) {
+            if (captureMode) return // the capture thread reports the level itself
+            val now = System.currentTimeMillis()
+            if (now - lastRms > 90) { lastRms = now; send(JSONObject().put("kind", "rms").put("v", ((rmsdB + 2f) / 12f).coerceIn(0f, 1f).toDouble())) }
+        }
         override fun onBufferReceived(buffer: ByteArray?) {}
         override fun onEndOfSpeech() {}
         override fun onEvent(eventType: Int, params: Bundle?) {}

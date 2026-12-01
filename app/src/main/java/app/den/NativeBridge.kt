@@ -55,6 +55,38 @@ class NativeBridge(private val act: MainActivity) {
     @JavascriptInterface
     fun mtTranslate(id: String, pair: String, text: String) = act.runOnUiThread { mt.translate(id, pair, text) }
 
+    // ---------- Game Mode service: background, floating subtitles, phone audio ----------
+
+    /** src = "mic" | "phone". Starts the foreground service (and asks for audio capture for "phone"). */
+    @JavascriptInterface
+    fun gameStart(src: String, float: Boolean) {
+        if (src == "phone") {
+            if (android.os.Build.VERSION.SDK_INT < 33) { act.emit("{\"type\":\"game\",\"state\":\"capture_unsupported\"}"); return }
+            act.requestCapture(float)
+        } else {
+            act.startForegroundService(android.content.Intent(act, GameService::class.java).putExtra("float", float))
+        }
+    }
+
+    @JavascriptInterface
+    fun gameStop() { act.stopService(android.content.Intent(act, GameService::class.java)) }
+
+    @JavascriptInterface
+    fun canOverlay(): Boolean = GameService.canOverlay(act)
+
+    @JavascriptInterface
+    fun askOverlay() {
+        act.runOnUiThread {
+            act.startActivity(android.content.Intent(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION, android.net.Uri.parse("package:" + act.packageName)))
+        }
+    }
+
+    @JavascriptInterface
+    fun overlay(on: Boolean) { GameService.instance?.let { if (on) it.showOverlay() else it.hideOverlay() } }
+
+    @JavascriptInterface
+    fun overlayText(en: String, th: String) { GameService.instance?.setText(en, th) }
+
     /** Keep the screen on (Game Mode / Song Mode listening). */
     @JavascriptInterface
     fun keepAwake(on: Boolean) {

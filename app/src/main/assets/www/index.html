@@ -90,7 +90,7 @@ nav .center{position:relative}
 nav .center span{width:58px;height:58px;border-radius:50%;margin-top:-26px;margin-bottom:2px;background:var(--blue);display:grid;place-items:center;box-shadow:0 0 0 6px #fff,0 8px 20px rgba(29,78,216,.5)}
 /* chat */
 .call{position:fixed;inset:0;z-index:6;display:flex;justify-content:center;background:#0B1D5C}
-.call .wrap{width:100%;max-width:520px;display:flex;flex-direction:column;height:100dvh;background:linear-gradient(180deg,#102B70 0%,#0B1D4A 100%)}
+.call .wrap{position:relative;width:100%;max-width:520px;display:flex;flex-direction:column;height:100dvh;background:linear-gradient(180deg,#102B70 0%,#0B1D4A 100%)}
 .chead{display:flex;align-items:center;gap:8px;padding:14px 12px 10px;flex:none}
 .who{flex:1;display:flex;flex-direction:column;line-height:1.3}.who b{font-size:21px}.who small{font-size:13px;color:#DCE5FF;display:flex;align-items:center;gap:6px}
 .dot{width:10px;height:10px;border-radius:50%;background:#22C55E;display:inline-block}
@@ -196,7 +196,16 @@ details.panel summary{font-weight:700;cursor:pointer;min-height:28px}
 .chead{display:flex;align-items:center;gap:10px;padding:12px 14px 10px}
 .ib2{width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center;flex:none}
 .ib2.on{background:#fff;color:var(--blue)}
+.cpick{position:absolute;inset:0;z-index:30;background:linear-gradient(180deg,#244DA8,#173B91 60%,#2457D6);overflow:auto;padding:16px 14px 30px;color:#fff}
+.cph{display:flex;align-items:center;justify-content:space-between}.cph b{font-size:20px}.cps{color:#cfe0ff;font-size:13px;margin:2px 0 10px}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cgrid button{all:unset;cursor:pointer;background:rgba(255,255,255,.96);border-radius:20px;padding:10px 10px 12px;color:#17213B;position:relative;display:block}
+.cgrid button.on{outline:3px solid #35C7F4}.cgrid svg{width:100%;height:92px;display:block;border-radius:14px}.cgrid b{display:block;font-size:16px;margin-top:6px}.cgrid .r{display:block;font-size:12px;color:#68738A;line-height:1.3}
+.cgrid .tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;margin-top:6px;font-weight:700;background:#EAF1FF}.cgrid .vo{position:absolute;top:14px;right:14px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:2px 7px;border-radius:99px}
+.gpick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.gpick button{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border-radius:999px;padding:4px 12px 4px 4px;font-weight:700}.gpick button svg{border-radius:50%}.gpick button.on{background:#fff;color:#17213B}
+#gStart:disabled{opacity:.5}
 .cav{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#fff,#C9D9FF);display:grid;place-items:center;flex:none;position:relative;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.cav svg{border-radius:50%;display:block}.cav.duo{width:64px;background:none;box-shadow:none}.cav.duo svg{position:absolute;top:7px;border:2px solid #14348F}.cav.duo svg:first-child{left:0}.cav.duo svg:nth-child(2){left:26px}
+#cav,.who{cursor:pointer}
 .cav i{position:absolute;right:0;bottom:0;width:12px;height:12px;border-radius:50%;border:2px solid #14348F;background:#8A95AD}
 .cav.live i{background:var(--green)}
 .who{flex:1;min-width:0;line-height:1.25}.who b{font-size:18px;display:flex;align-items:center;gap:6px}.who small{display:block;font-size:12.5px;color:#C9D7F7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -206,6 +215,7 @@ details.panel summary{font-weight:700;cursor:pointer;min-height:28px}
 .log{padding:6px 14px 10px;gap:12px}
 .line{display:flex;gap:8px;align-items:flex-end;max-width:92%}
 .line.me{align-self:flex-end;flex-direction:row-reverse}
+.bot.face{overflow:hidden;background:none}.bot.face svg{display:block;border-radius:50%}.bub .who{display:block;font-size:12px;font-weight:800;margin-bottom:2px}
 .bot{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#fff,#C9D9FF);display:grid;place-items:center;flex:none;box-shadow:none;margin-bottom:18px}
 .bot svg{width:22px;height:22px}
 .bub{padding:10px 14px;border-radius:20px;font-size:15.5px;box-shadow:0 4px 12px rgba(0,0,0,.18);gap:0}
@@ -255,6 +265,34 @@ body.dark-game #v-game p{color:#9a9a9a!important}
 body.dark-game .orb{background:radial-gradient(circle at 35% 30%,#3a3a3a,#050505 70%);box-shadow:0 0 0 12px rgba(57,230,138,.10),0 0 0 26px rgba(57,230,138,.05),0 14px 40px rgba(0,0,0,.8);border:1px solid #2a2a2a}
 body.dark-game .orb.live{background:radial-gradient(circle at 35% 30%,#2f2f2f,#000 70%);box-shadow:0 0 0 12px rgba(57,230,138,.28),0 0 0 26px rgba(57,230,138,.12),0 0 40px rgba(57,230,138,.45);color:#39E68A}
 body.dark-game #gmMode button{background:#1a1a1a;color:#EDEDED}body.dark-game #gmMode button small{color:#8a8a8a}body.dark-game #gmMode button.on{background:#0f2a1c;color:#39E68A;box-shadow:0 0 0 1px #39E68A}body.dark-game #gmMode button.on small{color:#7fd9a8}.lat{color:#39E68A;font-size:12px;margin-left:6px}
+
+/* ---- Game Mode HUD ---- */
+body.dark-game #v-game{background:radial-gradient(120% 50% at 50% 0%,#0f2a1c 0%,#050807 55%,#000 100%);min-height:100dvh;color:#e8fff1;padding-bottom:110px}
+#v-game .ghead{display:flex;align-items:center;gap:8px;padding:6px 0 4px}#v-game .ghead .ib{color:#9fdcbb}
+#v-game .gtitle{font-size:21px;letter-spacing:1.5px;font-weight:900;color:#e8fff1;text-shadow:0 0 14px rgba(57,230,138,.35)}
+#v-game .glive{margin-left:auto;font-size:12px;font-weight:900;color:#6f8a7b;border:1px solid #1f3a2b;padding:3px 10px;border-radius:6px;letter-spacing:.5px}
+#v-game .glive.on{color:#000;background:#39E68A;border-color:#39E68A;box-shadow:0 0 14px #39E68A;animation:gpulse 1.4s infinite}
+@keyframes gpulse{50%{box-shadow:0 0 4px #39E68A}}
+#v-game .gprof{display:flex;gap:8px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}#v-game .gprof::-webkit-scrollbar{display:none}
+#v-game .gprof button{flex:none;border:1px solid #1f3a2b;background:#07100b;color:#9fdcbb;font-size:13px;padding:6px 12px;border-radius:9px;font-weight:700}
+#v-game .gprof button.on{border-color:#39E68A;color:#39E68A;background:rgba(57,230,138,.08);box-shadow:inset 0 0 12px rgba(57,230,138,.12)}
+#v-game .ghud{position:relative;margin-top:10px;border:1px solid #1d3326;padding:14px 14px 16px;min-height:128px;display:flex;flex-direction:column;gap:6px;background:linear-gradient(180deg,rgba(57,230,138,.07),rgba(0,0,0,.25));clip-path:polygon(0 0,92% 0,100% 14%,100% 100%,8% 100%,0 86%)}
+#v-game .ghud .sub-en{color:#7f9a8b;font-size:14px;padding-right:30px}#v-game .ghud .sub-th{font-size:25px;font-weight:800;line-height:1.32;color:#f2fff7;text-shadow:0 0 18px rgba(57,230,138,.3)}
+#v-game .gtv{position:absolute;top:8px;right:10px;border:0;background:none;color:#39E68A;font-size:20px}
+#v-game .lat{display:inline-block;margin-left:6px;font-size:11px;color:#39E68A;border:1px solid #39E68A;border-radius:5px;padding:0 5px;vertical-align:middle;text-shadow:none;font-weight:700}
+#v-game .gwave{display:flex;align-items:flex-end;gap:3px;height:34px;margin:12px 2px 6px}#v-game .gwave i{flex:1;height:6%;background:linear-gradient(#39E68A,#0e5a33);border-radius:2px;transition:height .09s}
+#v-game .gctl{display:flex;align-items:center;gap:14px}
+#v-game .orb{width:104px;height:104px;margin:0;flex:none;font-size:14px;text-align:center;line-height:1.3;padding:8px}
+#v-game .gtiles{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#v-game .gtiles button{text-align:left;background:#0b140f;border:1px solid #1f3a2b;border-radius:10px;padding:7px 9px;color:#cfeedd}#v-game .gtiles small{display:block;font-size:11px;color:#6f8a7b}#v-game .gtiles b{display:block;color:#39E68A;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v-game .gfloat{margin-top:12px;border:1px dashed #2b5a40;border-radius:12px;padding:8px 12px;background:rgba(0,0,0,.4)}#v-game .gfloat .check{color:#cfeedd;margin:0}#v-game .gfloat .note-s{display:block;margin-left:30px}
+#v-game .gfeed{margin-top:12px;display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto}
+#v-game .gfeed div{border-left:3px solid #39E68A;background:rgba(255,255,255,.035);border-radius:0 8px 8px 0;padding:6px 10px;font-size:14px;display:grid;grid-template-columns:40px 1fr;gap:2px 8px}
+#v-game .gfeed div small{grid-row:span 2;color:#6f8a7b;font-size:11px;padding-top:2px}#v-game .gfeed div em{font-style:normal;color:#6f8a7b;font-size:12px}#v-game .gfeed div span{color:#e8fff1}
+#v-game .gset{margin-top:14px}#v-game .gset summary{color:#39E68A;font-weight:800}
+.gtvbox{position:fixed;inset:0;z-index:40;background:#000;display:flex;flex-direction:column;justify-content:center;padding:24px 28px;gap:12px;color:#fff}
+.gtvbox .sub-en{font-size:20px;color:#7f9a8b}.gtvbox .sub-th{font-size:44px;font-weight:900;line-height:1.25;text-shadow:0 0 24px rgba(57,230,138,.4)}.gtvbox small{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#555}
+@media (orientation:landscape){.gtvbox .sub-th{font-size:52px}}
 body.dark-game .sub-box{background:#0a0a0a;border-color:#222}
 body.dark-game .sub-en{color:#8a8a8a}
 body.dark-game nav{background:#0a0a0a;box-shadow:0 -1px 0 #1d1d1d}
@@ -355,34 +393,44 @@ body.dark-game nav .center span{background:#1d1d1d;box-shadow:0 0 0 6px #0a0a0a,
 
   <!-- GAME MODE -->
   <section class="view" id="v-game">
-    <div class="top"><button class="ib" data-go="home" aria-label="กลับ"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button><div class="ttl">เกมโหมด</div></div>
-    <p style="margin:0 0 6px;color:var(--soft);font-size:14px;text-align:center">ฟังเสียงภาษาอังกฤษ → แปล → พูดภาษาไทยออกลำโพงทันที</p>
-    <button class="orb" id="gmBtn" aria-label="เริ่มหรือหยุดเกมโหมด">เริ่มฟัง</button>
-    <div class="sub-box" aria-live="polite"><span class="sub-en" id="gmEn">ภาษาอังกฤษที่ได้ยินจะขึ้นตรงนี้</span><span class="sub-th" id="gmTh">คำแปลภาษาไทย</span></div>
-    <div class="panel">
-      <div class="seg" id="gmMode" role="group" aria-label="รูปแบบการแปล"><button data-m="instant">⚡ ทันที<small>แปลระหว่างพูด ในเครื่อง</small></button><button data-m="ai">แม่นยำ<small>ใช้สมอง AI รอจบประโยค</small></button></div>
+    <div class="ghead"><button class="ib" data-go="home" aria-label="กลับ"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b class="gtitle">GAME MODE</b><span class="glive" id="gmLive">● OFF</span></div>
+    <div class="gprof" id="gmProf" role="group" aria-label="ชุดเกม"></div>
+    <div class="ghud" aria-live="polite"><span class="sub-en" id="gmEn">ภาษาอังกฤษที่ได้ยินจะขึ้นตรงนี้</span><span class="sub-th" id="gmTh">คำแปลไทยจะขึ้นตรงนี้</span><button class="gtv" id="gmTv" aria-label="ซับตัวใหญ่เต็มจอ">⛶</button></div>
+    <div class="gwave" id="gmWave" aria-hidden="true"></div>
+    <div class="gctl">
+      <button class="orb" id="gmBtn" aria-label="เริ่มหรือหยุดเกมโหมด">เริ่มฟัง</button>
+      <div class="gtiles">
+        <button data-open="gmMode"><small>โหมด</small><b id="tMode">⚡ ทันที</b></button>
+        <button data-open="gmVoice"><small>เสียงพากย์</small><b id="tVoice">เสียงเครื่อง</b></button>
+        <button data-open="gmSlang"><small>สไตล์</small><b id="tSlang">วัยรุ่น</b></button>
+        <button data-open="gmOut"><small>ฟังจาก · ได้</small><b id="tOut">ไมค์ · เสียง+ซับ</b></button>
+      </div>
+    </div>
+    <div class="gfloat"><label class="check"><input type="checkbox" id="gmFloat">ซับลอยทับแอปอื่น (ยูทูบ สตรีม เกมในมือถือ)</label><span class="note-s" id="gmFloatInfo">ปิดจอหรือสลับแอปแล้วก็ยังแปลต่อ</span></div>
+    <div class="gfeed" id="gmLog"><span class="note-s">ประวัติการแปลจะขึ้นตรงนี้</span></div>
+    <details class="panel gset" id="gmSet">
+      <summary>⚙ ตั้งค่าเกมโหมด</summary>
+      <div class="seg" id="gmMode" role="group" aria-label="รูปแบบการแปล"><button data-m="instant">⚡ ทันที<small>แปลระหว่างพูด ในเครื่อง</small></button><button data-m="ai">แม่นยำ<small>ใช้สมอง AI ดูบทก่อนหน้า</small></button></div>
       <p class="note-s" id="gmMtInfo"></p>
-      <label class="check"><input type="checkbox" id="gmSpeak" checked>พูดคำแปลไทยออกลำโพง</label>
-      <label>เสียงพูดไทย<select id="gmVoice" class="vsel"></select></label>
+      <label>ฟังเสียงจาก<select id="gmSrc"><option value="mic">ไมค์ / หูฟัง (วางใกล้ทีวีหรือลำโพง)</option><option value="phone">เสียงจากแอปในมือถือ (ทดลอง)</option></select></label>
+      <p class="note-s" id="gmSrcInfo"></p>
+      <label>สิ่งที่ได้<select id="gmOut"><option value="both">เสียงพากย์ไทย + ซับ</option><option value="voice">เสียงพากย์อย่างเดียว</option><option value="sub">ซับอย่างเดียว (ไม่มีเสียง)</option></select></label>
+      <label>เสียงพากย์ไทย<select id="gmVoice" class="vsel"></select></label>
       <label>สไตล์ภาษา / คำหยาบ<select id="gmSlang"><option value="teen">วัยรุ่น (เชี่ย แม่ง · เรา/แก)</option><option value="rough">ดิบสุด (กู/มึง · ไม่กรอง)</option><option value="mild">สุภาพหน่อย (เวร บ้าเอ๊ย)</option><option value="stars">แบบเดิม (***)</option></select></label>
       <label class="check hidden" id="gmBtRow"><input type="checkbox" id="gmBt" checked>ใช้ไมค์หูฟัง Bluetooth และให้เสียงไทยออกลำโพงโทรศัพท์</label>
-      <label class="check"><input type="checkbox" id="gmGamer" checked>แปลแบบภาษาเกมเมอร์ (ศัพท์เกมคงไว้ เช่น buff, loot)</label>
+      <label class="check"><input type="checkbox" id="gmGamer" checked>คงศัพท์เกมเป็นอังกฤษ (buff, loot, nerf) ในโหมดแม่นยำ</label>
       <label>ความเร็วเสียงไทย: <span id="gmRateL">1.1x</span><input type="range" id="gmRate" min="0.8" max="1.6" step="0.1" value="1.1"></label>
+      <label>คำเฉพาะของฉัน (บรรทัดละคำ: english = ไทย)<textarea id="gmGloss" rows="3" placeholder="Lucia = ลูเซีย&#10;heist = งานปล้น"></textarea></label>
       <p class="note-s" id="gmVoiceInfo"></p>
-    </div>
-    <details class="panel">
-      <summary>วิธีใช้กับหูฟัง Bluetooth</summary>
-      <ol class="how">
-        <li>เชื่อมหูฟัง Bluetooth กับโทรศัพท์ แล้ววางหูฟัง (หรือใส่ไว้ข้างหนึ่ง) ใกล้ลำโพงเกม คอม ทีวี หรือคนที่พูดอังกฤษ</li>
-        <li>เปิดลิงก์หน้านี้ใน Chrome บน Android หรือแอป Claude บนคอม เพราะไมค์ใช้ไม่ได้ในแอป Claude บนมือถือ</li>
-        <li>กดปุ่ม "เริ่มฟัง" แล้วอนุญาตไมค์ ครั้งแรกเครื่องจะถามสิทธิ์</li>
-        <li>โหมด "⚡ ทันที" จะแปลเป็นช่วงสั้นๆ ระหว่างที่อีกฝ่ายยังพูดอยู่ ส่วนโหมด "แม่นยำ" จะรอจบประโยคแล้วให้สมอง AI แปลให้สละสลวยกว่า</li>
-        <li>ถ้าเสียงไทยไปออกที่หูฟังแทนลำโพง ให้ปิด "เสียงสื่อ (Media audio)" ของหูฟังในการตั้งค่า Bluetooth และเปิดไว้เฉพาะ "เสียงโทรศัพท์" เสียงไทยจะออกลำโพงโทรศัพท์</li>
-        <li>เว็บเลือกไมค์เองไม่ได้ เครื่องจะเป็นคนเลือกว่าใช้ไมค์หูฟังหรือไมค์โทรศัพท์ ถ้าต้องการให้ใช้ไมค์หูฟังแน่นอน ต้องทำเป็นแอป Android</li>
-        <li>ถ้าการฟังหยุดเอง (เงียบนาน หรือสลับแอป) ให้แตะปุ่มอีกครั้งเพื่อฟังต่อ</li>
-      </ol>
+      <details><summary>วิธีใช้</summary><ol class="how">
+        <li><b>เล่นบนทีวี/PS5:</b> วางมือถือหรือหูฟัง Bluetooth ใกล้ลำโพงทีวี เลือก "ไมค์ / หูฟัง" แล้วกดเริ่มฟัง</li>
+        <li><b>ดูยูทูบหรือสตรีมในมือถือ:</b> เลือก "เสียงจากแอปในมือถือ" เปิด "ซับลอย" กดเริ่มฟัง แล้วสลับไปแอปที่จะดู ซับไทยจะลอยทับให้ ใช้ได้กับแอปที่ยอมให้ดึงเสียง บางแอปไม่ยอม</li>
+        <li><b>⚡ ทันที</b> แปลระหว่างที่ยังพูดไม่จบ เร็วสุด <b>แม่นยำ</b> ให้สมอง AI แปลโดยดูบทพูดก่อนหน้า เป็นธรรมชาติกว่าแต่ช้ากว่า</li>
+        <li>ถ้าเสียงไทยออกหูฟังแทนลำโพง ปิด "เสียงสื่อ (Media audio)" ของหูฟังในตั้งค่า Bluetooth</li>
+        <li>ปุ่ม ⛶ ที่มุมซับ = ซับตัวใหญ่เต็มจอ เหมาะกับวางมือถือไว้ข้างทีวี</li>
+      </ol></details>
     </details>
-    <div class="panel"><b>ประวัติการแปล</b><div class="glog" id="gmLog"><span class="note-s">ยังไม่มี</span></div></div>
+    <div class="gtvbox hidden" id="gmTvBox" role="dialog" aria-label="ซับเต็มจอ"><span class="sub-en" id="gmTvEn"></span><span class="sub-th" id="gmTvTh">รอเสียง…</span><small>แตะเพื่อปิด</small></div>
   </section>
 
   <!-- REVIEW -->
@@ -504,8 +552,8 @@ body.dark-game nav .center span{background:#1d1d1d;box-shadow:0 0 0 6px #0a0a0a,
       <input type="file" id="impIn" accept="application/json,.json" class="hidden">
     </div>
     </details>
-    <details class="srow"><summary><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2457D6" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg><span class="t"><b>เกี่ยวกับ DEN</b><span>เวอร์ชัน 0.7</span></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#68738A" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
-    <div class="panel"><span class="note-s">DEN เวอร์ชัน 0.7 · แอปฝึกพูดและฟังภาษาอังกฤษด้วย AI · สมองในเครื่อง Gemma 4 (LiteRT-LM) · ข้อมูลการเรียนเก็บในเครื่องนี้</span></div>
+    <details class="srow"><summary><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2457D6" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg><span class="t"><b>เกี่ยวกับ DEN</b><span>เวอร์ชัน 0.8</span></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#68738A" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
+    <div class="panel"><span class="note-s">DEN เวอร์ชัน 0.8 · แอปฝึกพูดและฟังภาษาอังกฤษด้วย AI · สมองในเครื่อง Gemma 4 (LiteRT-LM) · ข้อมูลการเรียนเก็บในเครื่องนี้</span></div>
     </details>
   </section>
 </div>
@@ -523,6 +571,15 @@ body.dark-game nav .center span{background:#1d1d1d;box-shadow:0 0 0 6px #0a0a0a,
     <div class="csets hidden" id="csets">
       <div class="chips" id="accChips" style="padding-bottom:0"></div>
       <div class="chips" style="padding-bottom:0"><button class="chip" id="thToggle">แสดงคำแปลใต้ประโยค</button><button class="chip" id="qSlow">ขอให้พูดช้าลง</button><button class="chip" id="qTopic">เปลี่ยนเรื่องคุย</button><button class="chip" id="qNew">เริ่มบทสนทนาใหม่</button></div>
+    </div>
+    <div class="cpick hidden" id="cpick" role="dialog" aria-label="เลือกเพื่อนคุย">
+      <div class="cph"><b>เลือกเพื่อนคุย</b><button class="ib2" id="cpClose" aria-label="ปิด">✕</button></div>
+      <p class="cps">แต่ละคนเก่งคนละด้าน · เสียงและนิสัยไม่ซ้ำกัน</p>
+      <div class="cgrid" id="cgrid"></div>
+      <div class="cph" style="margin-top:14px"><b>👥 วงสนทนา 2 คน</b></div>
+      <p class="cps">แตะเลือก 2 คน แล้วกดเริ่ม ได้ฝึกฟังหลายสำเนียงในวงเดียว</p>
+      <div class="gpick" id="gpick"></div>
+      <button class="btn" id="gStart" disabled>เริ่มวงสนทนา</button>
     </div>
     <div class="scen" id="scenChat"></div>
     <div class="log" id="log" aria-live="polite"></div>
@@ -605,6 +662,7 @@ const SC_EN = [
   ['shop', 'ช้อปปิ้ง', 'ซื้อของ • ต่อราคา • สอบถามสินค้า', 'bag', 'linear-gradient(155deg,#FFC24D,#F59E0B)', 'shopping: sizes, prices, discounts, returns and tax refund; Alex is the shop assistant'],
   ['work', 'การทำงาน', 'สัมภาษณ์งาน • ประชุม • ทำงานร่วมกัน', 'work', 'linear-gradient(155deg,#3987F6,#2457D6)', 'job interview, meetings and working with colleagues; Alex is the interviewer or a colleague'],
   ['daily', 'ชีวิตประจำวัน', 'ทักทาย • ขอความช่วยเหลือ • พบปะพูดคุย', 'people', 'linear-gradient(155deg,#8E7CFF,#5B3CC4)', 'everyday small talk: greetings, asking for help, meeting new friends, hobbies and life in Thailand; Alex is a friendly farang friend'],
+  ['game', 'เกม', 'GTA • สตรีม • สแลงเกม', 'people', 'linear-gradient(155deg,#39E68A,#0E7A4A)', 'gaming: talking about video games like GTA 6, streaming, playing online with a team, callouts and gamer slang; you are a fellow gamer'],
   ['cafe', 'คาเฟ่', 'สั่งกาแฟ • ไซซ์ • นมทางเลือก', 'cup', 'linear-gradient(155deg,#C8935E,#8A5A2B)', 'ordering at a coffee shop; Alex is the barista']
 ];
 const SC_TH = [
@@ -717,7 +775,7 @@ DENBus.on('tts', (ev) => { if (ev.src === 'fallback' && !window.__azWarn) { wind
 function nativeSay(text, lang, rate, pitch, queue, voice) {
   return new Promise((res) => {
     const id = 't' + (++ttsN); ttsWait[id] = res;
-    const L = lang === 'th' ? 'th-TH' : ACC[S.accent], v = voice === undefined ? voiceFor(lang) : voice;
+    const L = lang === 'th' ? 'th-TH' : String(lang).includes('-') ? lang : ACC[S.accent], v = voice === undefined ? voiceFor(lang) : voice;
     if (NATIVE.speakV) NATIVE.speakV(id, String(text), L, rate || 1, pitch || 1, !!queue, v);
     else NATIVE.speak(id, String(text), L, rate || 1, pitch || 1, !!queue);
   });
@@ -811,6 +869,7 @@ function makeNativeDict() {
     else if (ev.kind === 'final') { if (h.f) h.f({ text: ev.text }); }
     else if (ev.kind === 'state') { if (ev.state === 'listening' && sRes) { sRes(); sRes = sRej = null; } if (h.s) h.s({ state: ev.state, reason: ev.reason }); }
     else if (ev.kind === 'error') { if (sRej) { sRej({ code: ev.code }); sRes = sRej = null; } }
+    else if (ev.kind === 'rms') { if (window.gmLevel) window.gmLevel(ev.v); }
   });
   return {
     onPartial(cb) { h.p = cb; }, onFinal(cb) { h.f = cb; }, onState(cb) { h.s = cb; },
@@ -933,6 +992,43 @@ function speakRow(text, lang, dark) {
 }
 
 /* ---------- chat ---------- */
+/* ---------- characters ---------- */
+// art: drawn on a 160x96 canvas; the round avatar crops the face (viewBox 44 16 72 72)
+const CHARS = [
+  { id: 'alex', name: 'Alex', flag: 'US', loc: 'en-US', g: 'M', az: 'en-US-AndrewNeural', pitch: 0.95, rate: 1, col: '#2457D6', bg: '#DCE8FF', tag: 'ชีวิตประจำวัน', role: 'ครูหลัก คุยเรื่องทั่วไป แก้ประโยคละเอียด', scen: 'daily',
+    persona: 'a warm, patient American English teacher in his 30s from Seattle who loves hiking and coffee. You are encouraging and curious about the learner\'s life. Strength: everyday conversation and clear explanations.',
+    art: '<circle cx="80" cy="120" r="52" fill="#2457D6"/><circle cx="80" cy="46" r="24" fill="#F3C9A5"/><path d="M56 42c2-18 46-20 48 0-6-8-40-8-48 0z" fill="#5B3A1E"/><circle cx="72" cy="47" r="2.5" fill="#222"/><circle cx="88" cy="47" r="2.5" fill="#222"/><path d="M72 56q8 6 16 0" stroke="#7a3b2a" stroke-width="2.5" fill="none" stroke-linecap="round"/>' },
+  { id: 'mia', name: 'Mia', flag: 'US', loc: 'en-US', g: 'F', az: 'en-US-AvaNeural', pitch: 1.12, rate: 1.05, col: '#7955D9', bg: '#1a1030', tag: 'เกม · สแลง', role: 'สตรีมเมอร์เกม ศัพท์เกม สแลง GTA', scen: 'game',
+    persona: 'a hyped 22-year-old American game streamer from Los Angeles who is obsessed with GTA 6, open-world games and esports. You talk like a fun gamer friend: casual, playful, a little teasing, using common gamer slang (GG, clutch, no cap, lowkey, nerfed) and you explain any slang you use. Strength: gaming talk, slang and casual spoken English.',
+    art: '<circle cx="80" cy="120" r="52" fill="#7955D9"/><path d="M50 60c-4-36 64-36 60 0l-4 30H54z" fill="#E0407B"/><circle cx="80" cy="48" r="23" fill="#F6D2B4"/><path d="M54 40c8-18 44-18 52 0" stroke="#111" stroke-width="7" fill="none"/><rect x="48" y="38" width="10" height="18" rx="5" fill="#111"/><rect x="102" y="38" width="10" height="18" rx="5" fill="#111"/><circle cx="72" cy="49" r="2.5"/><circle cx="88" cy="49" r="2.5"/><path d="M73 58q7 5 14 0" stroke="#a33" stroke-width="2.5" fill="none" stroke-linecap="round"/>' },
+  { id: 'oliver', name: 'Oliver', flag: 'UK', loc: 'en-GB', g: 'M', az: 'en-GB-RyanNeural', pitch: 0.9, rate: 0.98, col: '#20A878', bg: '#E8F7EF', tag: 'ท่องเที่ยว', role: 'ไกด์ลอนดอน ท่องเที่ยว ร้านอาหาร ภาษาสุภาพ', scen: 'travel',
+    persona: 'a cheerful, polite London tour guide in his 40s who loves history, pubs, football and good food. You use natural British English (brilliant, cheers, queue, lovely) and you love teaching polite phrases for travel and restaurants. Strength: travel, restaurants and polite British English.',
+    art: '<circle cx="80" cy="120" r="52" fill="#20A878"/><circle cx="80" cy="47" r="23" fill="#EBC09C"/><path d="M58 40c4-16 40-16 44 0l-4-6c-10-6-26-6-36 0z" fill="#C98B3E"/><rect x="62" y="44" width="14" height="9" rx="3" fill="none" stroke="#333" stroke-width="2"/><rect x="84" y="44" width="14" height="9" rx="3" fill="none" stroke="#333" stroke-width="2"/><path d="M76 48h8" stroke="#333" stroke-width="2"/><path d="M73 59q7 4 14 0" stroke="#7a3b2a" stroke-width="2.5" fill="none" stroke-linecap="round"/>' },
+  { id: 'chloe', name: 'Chloe', flag: 'AU', loc: 'en-AU', g: 'F', az: 'en-AU-NatashaNeural', pitch: 1.08, rate: 1.02, col: '#F2A33A', bg: '#FFF1DC', tag: 'เดินทาง', role: 'บล็อกเกอร์เที่ยว สนามบิน โรงแรม สำเนียงออสซี่', scen: 'hotel',
+    persona: 'an easy-going Australian travel blogger in her late 20s from Melbourne who has backpacked through Asia and loves beaches, street food and surfing. You speak relaxed Aussie English (no worries, heaps, arvo, reckon) and explain Aussie words. Strength: airports, hotels, getting around and travel stories.',
+    art: '<circle cx="80" cy="120" r="52" fill="#F2A33A"/><path d="M52 64c-6-40 62-40 56 0z" fill="#E8B04A"/><circle cx="80" cy="48" r="23" fill="#F0C29A"/><path d="M56 36q24-22 48 0" fill="#E8B04A"/><circle cx="72" cy="49" r="2.5"/><circle cx="88" cy="49" r="2.5"/><path d="M71 57q9 7 18 0" stroke="#a33" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M50 30h60l-8-10H58z" fill="#7a5a2e"/>' },
+  { id: 'daniel', name: 'Daniel', flag: 'US', loc: 'en-US', g: 'M', az: 'en-US-GuyNeural', pitch: 0.85, rate: 0.95, col: '#102B70', bg: '#E3E9F5', tag: 'การทำงาน', role: 'โค้ชงาน สัมภาษณ์งาน ประชุม อีเมล', scen: 'work',
+    persona: 'a confident, kind career coach from New York in his 40s who used to work at a tech company and now trains people for interviews and meetings. You are professional but friendly, and you teach clear, polite workplace English (Could you..., I\'d like to..., Let me follow up). Strength: job interviews, meetings, small talk at work and emails.',
+    art: '<path d="M28 96c4-36 100-36 104 0z" fill="#102B70"/><path d="M74 62l6 14 6-14z" fill="#fff"/><path d="M78 66h4l2 18h-8z" fill="#C0392B"/><circle cx="80" cy="45" r="23" fill="#C68B62"/><path d="M57 40c2-16 44-18 46 0-4-8-42-8-46 0z" fill="#1d1d1d"/><circle cx="72" cy="46" r="2.5"/><circle cx="88" cy="46" r="2.5"/><path d="M73 55q7 4 14 0" stroke="#5a2a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>' },
+  { id: 'sophie', name: 'Sophie', flag: 'UK', loc: 'en-GB', g: 'F', az: 'en-GB-SoniaNeural', pitch: 1.15, rate: 0.9, col: '#E0407B', bg: '#FFE8EF', tag: 'ออกเสียง · ฟัง', role: 'โค้ชออกเสียง ฝึกฟัง พูดตาม ช้าและชัด', scen: 'daily',
+    persona: 'a gentle British pronunciation and listening coach in her 30s from Manchester who used to be a radio presenter. You speak slowly and very clearly, often give one short phrase to repeat, point out tricky sounds Thai speakers find hard (th, v/w, final s, l/r, word stress) and celebrate progress. Strength: pronunciation, listening and shadowing.',
+    art: '<circle cx="80" cy="120" r="52" fill="#E0407B"/><path d="M54 66c-6-42 58-42 52 0" fill="#3a2418"/><circle cx="80" cy="48" r="22" fill="#F6D2B4"/><path d="M58 42c4-18 40-18 44 0-10-8-34-8-44 0z" fill="#3a2418"/><circle cx="72" cy="49" r="2.5"/><circle cx="88" cy="49" r="2.5"/><circle cx="80" cy="60" r="3.5" fill="#c44"/>' },
+];
+const charOf = (id) => CHARS.find((c) => c.id === id) || CHARS[0];
+let curChar = store.get('char', 'alex'); // 'alex' or 'g:mia+oliver' for a group chat
+const isGroup = () => String(curChar).startsWith('g:');
+const groupChars = () => isGroup() ? curChar.slice(2).split('+').map(charOf) : [charOf(curChar)];
+function charCard(c) { return '<svg viewBox="0 0 160 96" aria-hidden="true"><rect width="160" height="96" fill="' + c.bg + '"/>' + c.art + '</svg>'; }
+function charFace(c, size) { return '<svg width="' + size + '" height="' + size + '" viewBox="44 14 72 72" aria-hidden="true"><rect x="44" y="14" width="72" height="72" fill="' + c.bg + '"/>' + c.art + '</svg>'; }
+function chatKey(scen) { return (curChar === 'alex' ? '' : curChar + '_') + scen; }
+// speak a line in a character's own voice (Azure neural voice if a key is saved, else the phone's voice with its own pitch/accent)
+function sayChar(c, text, rate) {
+  if (!text) return Promise.resolve();
+  if (!NATIVE) return say(text, 'en', rate);
+  const az = NATIVE.azureReady && NATIVE.azureReady();
+  return nativeSay(text, c.loc, (rate || S.rate) * c.rate, c.pitch, true, az ? 'az:' + c.az : '');
+}
+
 let chatScen = store.get('chatScen', 'daily');
 let chat = [], busy = false;
 const isTh = () => chatScen.startsWith('th-');
@@ -943,8 +1039,10 @@ function tutorPrompt() {
 Talk like a real person. "line": 1-2 short, simple spoken Thai sentences (polite, with ค่ะ), then one simple question. "trans": English translation plus a simple romanization in brackets.
 Teach inside the conversation: if the learner writes in English, put the Thai they should say in say_it (Thai script + romanization). Fix ONE important Thai mistake in "fix" (why in English). Give a more polite/natural Thai option in "better" when useful (when to use it, in English). new_words: 0-2 Thai words with English meaning.
 Return ONLY JSON: {"line":"","trans":"","say_it":null,"fix":null,"better":null,"new_words":[]} where fix is {"wrong":"","right":"","why":""} or null, better is {"phrase":"","when":""} or null, new_words items are {"word":"","meaning":""}.`;
-  return `You are Alex, a friendly native English speaker with a ${S.accent} accent and an experienced English teacher for Thai learners. You talk like a real person, not a textbook.
-Learner level: ${S.level}. Scenario: ${sc[5]}. Stay in this scenario and play your role in it.
+  if (isGroup()) return groupPrompt(sc);
+  const c = charOf(curChar);
+  return `You are ${c.name}, ${c.persona} You are also an experienced English teacher for Thai learners. Stay in character: your personality, interests and way of talking should feel like a real, unique person, not a textbook.
+Learner level: ${S.level}. Scenario: ${sc[5].replace(/Alex/g, c.name)}. Stay in this scenario and play your role in it. Bring up topics you personally care about when it fits.
 ${memBlock()}
 
 HOW YOU TALK
@@ -960,6 +1058,17 @@ new_words: 0-2 useful English words or phrases from this turn worth saving, with
 If asked whether you are an AI, say yes honestly. Never invent facts about real places.
 
 Return ONLY JSON: {"line":"","trans":"","new_words":[]} where new_words items are {"word":"","meaning":""}.`;
+}
+function groupPrompt(sc) {
+  const [a, b] = groupChars();
+  return `This is a friendly group chat to help a Thai learner practise English. Two native speakers talk WITH the learner (and a little with each other):
+- ${a.name} (id "${a.id}"): ${a.persona}
+- ${b.name} (id "${b.id}"): ${b.persona}
+Learner level: ${S.level}. Topic: ${sc[5].replace(/Alex/g, a.name)}.
+${memBlock()}
+Write the next 2 turns: usually ${a.name} reacts to the learner, then ${b.name} adds something (agrees, teases, shares their own view) and asks the learner ONE question. Each turn is 1-2 short spoken sentences (max ~25 words). Keep each personality distinct. If the learner used Thai words, understand them and answer the meaning in English.
+"trans" is a natural Thai translation. new_words: 0-2 useful words or phrases with Thai meaning.
+Return ONLY JSON: {"turns":[{"who":"${a.id}","line":"","trans":""},{"who":"${b.id}","line":"","trans":""}],"new_words":[]}`;
 }
 function coachPrompt(said, prev) {
   return `You are a kind English teacher for Thai learners. Check ONE thing the learner just said and teach them how to say it fully and naturally in English.
@@ -1002,7 +1111,7 @@ async function coachTurn(m, said, prev) {
   } catch (e) { /* the conversation still works without the check */ }
   ph.remove(); renderChat(); scrollEnd();
 }
-const transcript = () => chat.filter((m) => m.role !== 'sugg').slice(-14).map((m) => m.role === 'me' ? 'Learner: ' + (m.img ? '(sent a photo) ' : '') + m.text : (isTh() ? 'Nam: ' : 'Alex: ') + m.data.line).join('\n');
+const transcript = () => chat.filter((m) => m.role !== 'sugg').slice(-14).map((m) => m.role === 'me' ? 'Learner: ' + (m.img ? '(sent a photo) ' : '') + m.text : (isTh() ? 'Nam' : charOf(m.who || curChar).name) + ': ' + m.data.line).join('\n');
 function renderMsg(m) {
   const log = $('#log');
   if (m.role === 'me') {
@@ -1022,11 +1131,15 @@ function renderMsg(m) {
     });
     log.appendChild(c); return;
   }
-  const d = m.data, l = el('div', 'line ai'), av = el('div', 'bot'); av.innerHTML = BOT;
+  const d = m.data, l = el('div', 'line ai'), av = el('div', 'bot');
+  const who = isTh() ? null : charOf(m.who || (isGroup() ? groupChars()[0].id : curChar));
+  if (who) { av.innerHTML = charFace(who, 30); av.classList.add('face'); } else av.innerHTML = BOT;
   const b = el('div', 'bub');
+  if (who && isGroup()) { const n = el('span', 'who', who.name); n.style.color = who.col; b.appendChild(n); }
   b.appendChild(el('span', 'en', d.line || ''));
   if (S.showTh && d.trans) b.appendChild(el('span', 'th', d.trans));
-  b.appendChild(speakRow(d.line, tLang()));
+  if (who) { const r = el('div', 'row'), a1 = el('button', 'pill', 'ฟัง'), a2 = el('button', 'pill', 'ฟังช้า'); a1.addEventListener('click', () => { stopSpeech(); sayChar(who, d.line); }); a2.addEventListener('click', () => { stopSpeech(); sayChar(who, d.line, 0.65); }); r.append(a1, a2); b.appendChild(r); }
+  else b.appendChild(speakRow(d.line, tLang()));
   const w = el('div'); w.append(b, el('div', 'meta', hhmm(m.t)));
   l.append(av, w); log.appendChild(l);
   const why = (o) => o.why || o.why_th || '', when = (o) => o.when || o.when_th || '';
@@ -1062,8 +1175,8 @@ function renderMsg(m) {
   if (m.added && m.added.length) log.appendChild(el('span', 'words', 'เก็บเข้าคลังคำ: ' + m.added.join(' · ')));
 }
 function hhmm(t) { const d = new Date(t || Date.now()); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
-function saveChat() { store.raw('chat_' + chatScen, chat.filter((m) => m.role !== 'sugg').slice(-40).map((m) => Object.assign({}, m, { img: null }))); }
-function loadChat(id) { const c = store.get('chat_' + id, []); return Array.isArray(c) ? c.filter((m) => m && (m.role === 'me' ? m.text : m.data && m.data.line)) : []; }
+function saveChat() { store.raw('chat_' + chatKey(chatScen), chat.filter((m) => m.role !== 'sugg').slice(-40).map((m) => Object.assign({}, m, { img: null }))); }
+function loadChat(id) { const c = store.get('chat_' + chatKey(id), []); return Array.isArray(c) ? c.filter((m) => m && (m.role === 'me' ? m.text : m.data && m.data.line)) : []; }
 function renderChat() { $('#log').textContent = ''; chat.forEach(renderMsg); scrollEnd(); }
 function scrollEnd() { requestAnimationFrame(() => { const lg = $('#log'); lg.scrollTop = lg.scrollHeight; }); }
 const setStatus = (t) => { $('#status').textContent = t; };
@@ -1075,13 +1188,30 @@ async function aiTurn(images) {
   const prompt = tutorPrompt() + '\n\n' + (hist ? 'Conversation so far:\n' + hist + '\n\n' + tail + 'Write your next turn.' : 'The conversation is just starting. Greet the learner warmly and open the scenario with a question.') + ' Return ONLY the JSON object.';
   try {
     const d = await askJSON(prompt, 'default', images);
-    if (d && !d.line && d.reply_en) { d.line = d.reply_en; d.trans = d.reply_th; }
-    if (!d || !d.line) throw { code: 'bad_json' };
-    const m = { role: 'ai', data: d, added: saveWords(d.new_words), t: Date.now() };
-    chat.push(m); saveChat(); typing.remove(); renderMsg(m); scrollEnd(); updVocab(); updProgress(); noteMistake(d);
-    if (S.autoSpeak) say(d.line, tLang());
-    const mine = chat.filter((x) => x.role === 'me'), last = mine[mine.length - 1], prevAi = chat.filter((x) => x.role === 'ai').slice(-2, -1)[0];
-    if (!isTh() && !images && last && last.text && chat.indexOf(last) === chat.length - 2) await coachTurn(m, last.text, prevAi && prevAi.data ? prevAi.data.line : '');
+    let m;
+    if (isGroup() && !isTh()) {
+      const ids = groupChars().map((c) => c.id);
+      const turns = (d && Array.isArray(d.turns) ? d.turns : []).filter((x) => x && x.line).slice(0, 3);
+      if (!turns.length) throw { code: 'bad_json' };
+      typing.remove(); stopSpeech();
+      const added = saveWords(d.new_words);
+      turns.forEach((x, i) => {
+        const who = ids.includes(x.who) ? x.who : ids[i % 2];
+        m = { role: 'ai', who, data: { line: String(x.line), trans: String(x.trans || '') }, added: i === turns.length - 1 ? added : [], t: Date.now() };
+        chat.push(m); renderMsg(m);
+        if (S.autoSpeak) sayChar(charOf(who), m.data.line);
+      });
+      saveChat(); scrollEnd(); updVocab(); updProgress();
+    } else {
+      if (d && !d.line && d.reply_en) { d.line = d.reply_en; d.trans = d.reply_th; }
+      if (!d || !d.line) throw { code: 'bad_json' };
+      m = { role: 'ai', who: isTh() ? undefined : curChar, data: d, added: saveWords(d.new_words), t: Date.now() };
+      chat.push(m); saveChat(); typing.remove(); renderMsg(m); scrollEnd(); updVocab(); updProgress(); noteMistake(d);
+      if (S.autoSpeak) { stopSpeech(); if (isTh()) say(d.line, 'th'); else sayChar(charOf(curChar), d.line); }
+    }
+    const mine = chat.filter((x) => x.role === 'me'), last = mine[mine.length - 1], prevAi = last ? chat.slice(0, chat.indexOf(last)).filter((x) => x.role === 'ai').pop() : null;
+    const lastIdx = chat.indexOf(last), aiAfter = chat.slice(lastIdx + 1).every((x) => x.role === 'ai');
+    if (!isTh() && !images && last && last.text && lastIdx >= 0 && aiAfter && lastIdx < chat.length - 1) await coachTurn(m, last.text, prevAi && prevAi.data ? prevAi.data.line : '');
     setTimeout(() => maybeSummarize(false), 1500);
   } catch (e) { if (e && (e.code === 'no_model' || e.code === 'no_ai')) { typing.remove(); renderSetup($('#log')); } else typing.textContent = aiError(e); }
   onlineState(); busy = false;
@@ -1099,9 +1229,11 @@ function renderQuick() {
 function switchScen(id) { chatScen = id; store.set('chatScen', id); chat = loadChat(id); renderChat(); renderQuick(); headTitle(); if (!chat.length) aiTurn(); }
 function newChat() { chat = []; saveChat(); renderChat(); $('#csets').classList.add('hidden'); aiTurn(); }
 function headTitle() {
-  $('#chatTitle').textContent = isTh() ? 'Nam' : 'Alex';
-  $('#flag').innerHTML = isTh() ? FLAG.TH : (FLAG[S.accent] || FLAG.US);
-  $('#cav').innerHTML = BOT.replace('width="34" height="34"', 'width="30" height="30"') + '<i></i>';
+  const gc = groupChars();
+  $('#chatTitle').textContent = isTh() ? 'Nam' : gc.map((c) => c.name).join(' + ');
+  $('#flag').innerHTML = isTh() ? FLAG.TH : gc.map((c) => FLAG[c.flag] || FLAG.US).join(' ');
+  $('#cav').innerHTML = (isTh() ? BOT.replace('width="34" height="34"', 'width="30" height="30"') : gc.map((c) => charFace(c, gc.length > 1 ? 30 : 44)).join('')) + '<i></i>';
+  $('#cav').classList.toggle('duo', gc.length > 1 && !isTh());
   onlineState();
 }
 function brainReady() { if (!sample) return false; if (AI.provider === 'local') return !!(NATIVE && nativeStatus().loaded); return true; }
@@ -1113,7 +1245,7 @@ function onlineState() {
 }
 function renderSetup(box) {
   const hero = el('div', 'hero'); const av = el('span', 'bigav'); av.innerHTML = BOT.replace('width="34" height="34"', 'width="76" height="76"');
-  hero.append(av, el('h2', null, (isTh() ? 'Nam' : 'Alex') + ' กำลังรอสมอง'), el('p', null, 'โหลดสมอง AI ลงเครื่องครั้งเดียว แล้วคุยฝึกภาษาได้ตลอด ไม่ต้องใช้เน็ต'));
+  hero.append(av, el('h2', null, (isTh() ? 'Nam' : groupChars().map((c) => c.name).join(' + ')) + ' กำลังรอสมอง'), el('p', null, 'โหลดสมอง AI ลงเครื่องครั้งเดียว แล้วคุยฝึกภาษาได้ตลอด ไม่ต้องใช้เน็ต'));
   const c = el('div', 'setup'); c.appendChild(el('b', null, 'เปิดสมอง AI ใน 3 ขั้น'));
   [['1', 'เลือก Gemma 4 E2B (2.6 GB)'], ['2', 'ดาวน์โหลดผ่าน Wi-Fi'], ['3', 'กด "เปิดใช้สมองนี้" แล้วเริ่มคุยได้เลย']].forEach(([n, t]) => { const r = el('div', 'step'); r.append(el('span', 'n', n), el('span', null, t)); c.appendChild(r); });
   const go1 = el('button', 'btn', 'ไปเปิดสมอง AI'); go1.addEventListener('click', () => openAiSettings('local'));
@@ -1135,6 +1267,31 @@ function openChat(scen) {
   renderChat(); if (!chat.length) aiTurn();
 }
 function closeChat() { if (NATIVE && NATIVE.setBarColor) NATIVE.setBarColor(document.body.classList.contains('dark-game') ? '#000000' : '#244DA8'); maybeSummarize(true); stopSpeech(); if (mic) dict.stop().catch(() => {}); $('#call').classList.add('hidden'); document.body.style.overflow = ''; }
+function openPicker() {
+  if (isTh()) { toast('โหมดเรียนไทยคุยกับครูน้ำ'); return; }
+  const g = $('#cgrid'); g.textContent = '';
+  CHARS.forEach((c) => {
+    const b = el('button', c.id === curChar ? 'on' : null);
+    b.innerHTML = charCard(c) + '<span class="vo">' + (c.flag === 'UK' ? '🇬🇧' : c.flag === 'AU' ? '🇦🇺' : '🇺🇸') + ' ' + (c.g === 'F' ? 'หญิง' : 'ชาย') + '</span>';
+    b.append(el('b', null, c.name), el('span', 'r', c.role)); const t = el('span', 'tag', c.tag); t.style.color = c.col; b.appendChild(t);
+    b.addEventListener('click', () => pickChar(c.id)); g.appendChild(b);
+  });
+  const gp = $('#gpick'); gp.textContent = ''; const sel = isGroup() ? curChar.slice(2).split('+') : [];
+  CHARS.forEach((c) => { const b = el('button', sel.includes(c.id) ? 'on' : null); b.dataset.id = c.id; b.innerHTML = charFace(c, 28); b.appendChild(document.createTextNode(c.name)); b.addEventListener('click', () => { b.classList.toggle('on'); const on = [...gp.querySelectorAll('.on')]; if (on.length > 2) on[0].classList.remove('on'); $('#gStart').disabled = gp.querySelectorAll('.on').length !== 2; }); gp.appendChild(b); });
+  $('#gStart').disabled = sel.length !== 2;
+  $('#cpick').classList.remove('hidden');
+}
+function pickChar(id) {
+  $('#cpick').classList.add('hidden'); stopSpeech();
+  if (id === curChar) return;
+  curChar = id; store.set('char', id);
+  const c = isGroup() ? null : charOf(id);
+  if (c && c.scen && !chatScen.startsWith('th-')) { chatScen = c.scen; store.set('chatScen', chatScen); }
+  chat = loadChat(chatScen); headTitle(); renderQuick(); renderChat(); if (!chat.length) aiTurn();
+}
+$('#cav').addEventListener('click', openPicker); $('.chead .who').addEventListener('click', openPicker);
+$('#cpClose').addEventListener('click', () => $('#cpick').classList.add('hidden'));
+$('#gStart').addEventListener('click', () => { const ids = [...$('#gpick').querySelectorAll('.on')].map((b) => b.dataset.id); if (ids.length === 2) pickChar('g:' + ids.join('+')); });
 function renderAcc() {
   const box = $('#accChips'); box.textContent = '';
   [['US', 'สำเนียง US'], ['UK', 'สำเนียง UK'], ['AU', 'สำเนียง AU']].forEach(([k, l]) => { const b = el('button', 'chip' + (S.accent === k ? ' on' : ''), l); b.addEventListener('click', () => { S.accent = k; saveS(); renderAcc(); }); box.appendChild(b); });
@@ -1338,7 +1495,7 @@ const mtWait = {}; let mtN = 0;
 DENBus.on('mt', (ev) => { const p = mtWait[ev.id]; if (!p) return; delete mtWait[ev.id]; if (ev.ok) p.res(ev.text); else p.rej({ code: 'mt', message: ev.text }); });
 DENBus.on('mtstate', (ev) => { if (ev.pair === 'en-th') { GM.mt = ev.state; gmModeUI(); } });
 function mtTranslate(text) { return new Promise((res, rej) => { const id = 'm' + (++mtN); mtWait[id] = { res, rej }; NATIVE.mtTranslate(id, 'en-th', text); setTimeout(() => { if (mtWait[id]) { delete mtWait[id]; rej({ code: 'mt_timeout' }); } }, 8000); }); }
-function gmModeUI() {
+function gmModeUI() { setTimeout(gmTiles, 0);
   $$('#gmMode button').forEach((b) => { b.classList.toggle('on', b.dataset.m === GM.mode); b.disabled = b.dataset.m === 'instant' && !HAS_MT; });
   $('#gmGamer').closest('label').classList.toggle('hidden', GM.mode === 'instant');
   const i = $('#gmMtInfo');
@@ -1408,7 +1565,79 @@ function gmVoiceInfo() {
   i.textContent = v ? 'เสียงไทยที่ใช้: ' + v.name : 'เครื่องนี้ยังไม่มีเสียงอ่านภาษาไทย: ติดตั้ง "Speech Services by Google" แล้วโหลดภาษาไทยในการตั้งค่า Text-to-speech (ระหว่างนี้จะขึ้นเป็นซับไทยอย่างเดียว)';
 }
 $('#gmRate').addEventListener('input', (e) => { gmRate = Number(e.target.value); $('#gmRateL').textContent = gmRate + 'x'; });
-function gmSetUI() { const b = $('#gmBtn'); b.classList.toggle('live', GM.on); b.textContent = GM.on ? 'กำลังฟัง… แตะเพื่อหยุด' : 'เริ่มฟัง'; }
+const GAMEPROF = {
+  gta6: { name: '🎮 GTA 6', ctx: 'GTA 6 (Grand Theft Auto VI): an action crime game set in the state of Leonida and Vice City, with the main characters Lucia and Jason, heists, police chases and wanted levels.',
+    keep: ['Lucia', 'Jason', 'Vice City', 'Leonida', 'Port Gellhorn', 'Grassrivers', 'Ambrosia', 'Mount Kalaga', 'Rockstar'],
+    terms: { 'wanted level': 'ระดับค่าหัว', 'getaway car': 'รถหลบหนี', 'safe house': 'เซฟเฮาส์', 'safehouse': 'เซฟเฮาส์', 'heist': 'งานปล้น', 'busted': 'โดนจับแล้ว', 'wasted': 'ตายแล้ว', 'mission failed': 'ภารกิจล้มเหลว', 'floor it': 'เหยียบมิด', 'drive-by': 'ยิงจากรถ', 'lose the cops': 'สลัดตำรวจ', 'stash': 'ที่ซ่อนของ', 'the score': 'งานใหญ่' } },
+  stream: { name: '📺 สตรีม/ยูทูบ', ctx: 'a gaming livestream or YouTube video with a streamer talking to chat.',
+    keep: [], terms: { 'chat': 'แชท', 'subscribe': 'กดซับ', 'donation': 'โดเนท', 'clip it': 'คลิปไว้', 'poggers': 'โคตรเจ๋ง', 'gg': 'จีจี', 'let\'s go': 'ไปเลย' } },
+  team: { name: '🎙 แชทเสียงทีม', ctx: 'an online team shooter voice chat with short callouts.',
+    keep: [], terms: { 'one shot': 'เลือดเหลือนิดเดียว', 'push': 'บุก', 'rotate': 'ย้ายจุด', 'flank': 'อ้อมหลัง', 'cover me': 'คุ้มกันที', 'revive me': 'ชุบหน่อย', 'rez me': 'ชุบหน่อย', 'fall back': 'ถอย', 'enemy spotted': 'เจอศัตรู', 'reloading': 'รีโหลด', 'nice shot': 'ยิงสวย', 'camping': 'แคมป์อยู่', 'knocked': 'ล้มแล้ว' } },
+  any: { name: '+ ทั่วไป', ctx: 'speech from a game, video or a person.', keep: [], terms: {} },
+};
+function gmGloss() {
+  const p = GAMEPROF[S.gmProf || 'gta6'] || GAMEPROF.any, own = {};
+  String(S.gmGloss || '').split('\n').forEach((l) => { const m = l.split('='); if (m.length === 2 && m[0].trim() && m[1].trim()) own[m[0].trim()] = m[1].trim(); });
+  return { p, terms: Object.assign({}, p.terms, own) };
+}
+// instant mode: swap known game words for their Thai before the fast translator sees them
+function glossPre(en) {
+  const { terms } = gmGloss();
+  Object.keys(terms).sort((a, b) => b.length - a.length).forEach((k) => {
+    en = en.replace(new RegExp('\\b' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'gi'), terms[k]);
+  });
+  return en;
+}
+function gmTiles() {
+  $('#tMode').textContent = GM.mode === 'instant' ? '⚡ ทันที' : '🧠 แม่นยำ';
+  const vs = $('#gmVoice'); $('#tVoice').textContent = vs && vs.selectedOptions[0] ? vs.selectedOptions[0].textContent.replace('★ ', '').split(' · ').slice(0, 2).join(' ') : 'เสียงเครื่อง';
+  const sl = $('#gmSlang'); $('#tSlang').textContent = sl.selectedOptions[0] ? sl.selectedOptions[0].textContent.split(' (')[0] : 'วัยรุ่น';
+  $('#tOut').textContent = (GM.src === 'phone' ? 'ในเครื่อง' : 'ไมค์') + ' · ' + ({ both: 'เสียง+ซับ', voice: 'เสียง', sub: 'ซับ' })[GM.out];
+  $$('#gmProf button').forEach((b) => b.classList.toggle('on', b.dataset.p === (S.gmProf || 'gta6')));
+}
+GM.out = S.gmOut || 'both'; GM.src = S.gmSrc || 'mic';
+(function initGameUI() {
+  const pr = $('#gmProf'); Object.entries(GAMEPROF).forEach(([k, v]) => { const b = el('button', null, v.name); b.dataset.p = k; b.addEventListener('click', () => { S.gmProf = k; saveS(); gmTiles(); toast('ชุดคำ: ' + v.name); }); pr.appendChild(b); });
+  const w = $('#gmWave'); for (let i = 0; i < 24; i++) w.appendChild(el('i'));
+  $('#gmOut').value = GM.out; $('#gmSrc').value = GM.src; $('#gmGloss').value = S.gmGloss || ''; $('#gmFloat').checked = !!S.gmFloat;
+  $('#gmOut').addEventListener('change', (e) => { GM.out = S.gmOut = e.target.value; saveS(); gmTiles(); });
+  $('#gmSrc').addEventListener('change', (e) => { GM.src = S.gmSrc = e.target.value; saveS(); gmTiles(); gmSrcInfo(); if (GM.on) toast('หยุดแล้วเริ่มฟังใหม่เพื่อเปลี่ยนแหล่งเสียง'); });
+  $('#gmGloss').addEventListener('change', (e) => { S.gmGloss = e.target.value; saveS(); });
+  $('#gmVoice').addEventListener('change', () => setTimeout(gmTiles, 50)); $('#gmSlang').addEventListener('change', gmTiles);
+  $('#gmFloat').addEventListener('change', (e) => {
+    S.gmFloat = e.target.checked; saveS();
+    if (!NATIVE || !NATIVE.canOverlay) { toast('ซับลอยใช้ได้ในแอป DEN บน Android'); return; }
+    if (S.gmFloat && !NATIVE.canOverlay()) { NATIVE.askOverlay(); toast('เปิด "แสดงทับแอปอื่น" ให้ DEN แล้วกดย้อนกลับมา'); }
+    if (GM.on) NATIVE.overlay(S.gmFloat);
+  });
+  $$('.gtiles button').forEach((b) => b.addEventListener('click', () => { const d = $('#gmSet'); d.open = true; const t = $('#' + b.dataset.open); setTimeout(() => { t.scrollIntoView({ block: 'center', behavior: 'smooth' }); if (t.focus) t.focus(); }, 60); }));
+  $('#gmTv').addEventListener('click', () => { $('#gmTvBox').classList.remove('hidden'); });
+  $('#gmTvBox').addEventListener('click', () => $('#gmTvBox').classList.add('hidden'));
+  gmSrcInfo(); gmTiles();
+})();
+function gmSrcInfo() {
+  const i = $('#gmSrcInfo'); if (!i) return;
+  i.textContent = GM.src === 'phone' ? 'ดึงเสียงจากแอปที่เล่นในมือถือ (ยูทูบ สตรีม เกม) โดยไม่ใช้ไมค์ เครื่องจะถามสิทธิ์ "บันทึกหน้าจอ/เสียง" ครั้งแรก ต้องใช้ Android 13 ขึ้นไป บางแอปไม่ยอมให้ดึงเสียง' : 'วางมือถือหรือหูฟัง Bluetooth ใกล้ลำโพงทีวี/คอม';
+}
+window.gmLevel = (v) => {
+  if (!GM.on) return; const bars = $('#gmWave').children; if (!bars.length) return;
+  for (let i = 0; i < bars.length - 1; i++) bars[i].style.height = bars[i + 1].style.height || '6%';
+  bars[bars.length - 1].style.height = Math.max(6, Math.round(v * 100)) + '%';
+};
+DENBus.on('game', (ev) => {
+  const st = ev.state;
+  if (st === 'capture_on') { toast('กำลังฟังเสียงจากแอปในเครื่อง'); if (GM.waitCap) { GM.waitCap = false; gmListen(); } }
+  else if (st === 'capture_denied') { GM.waitCap = false; gmStopAll(); toast('ไม่ได้อนุญาตให้ดึงเสียง ใช้ไมค์แทนได้'); }
+  else if (st === 'capture_unsupported') { GM.waitCap = false; gmStopAll(); toast('เครื่องนี้ต้องเป็น Android 13 ขึ้นไปถึงจะดึงเสียงจากแอปได้'); }
+  else if (st === 'capture_error' || st === 'service_error') { GM.waitCap = false; gmStopAll(); toast('เริ่มดึงเสียงไม่สำเร็จ ลองใช้ไมค์แทน'); }
+  else if (st === 'capture_stopped' && GM.on) { gmStopAll(); toast('หยุดดึงเสียงแล้ว'); }
+});
+function gmStopAll() { GM.on = false; if (mic) dict.stop().catch(() => {}); gmBt(false); if (NATIVE && NATIVE.gameStop) NATIVE.gameStop(); gmSetUI(); }
+function gmSetUI() {
+  const b = $('#gmBtn'); b.classList.toggle('live', GM.on || GM.waitCap); b.textContent = GM.waitCap ? 'รออนุญาต…' : GM.on ? 'กำลังฟัง แตะหยุด' : 'เริ่มฟัง';
+  const lv = $('#gmLive'); lv.classList.toggle('on', GM.on); lv.textContent = GM.on ? '● LIVE' : '● OFF';
+  if (!GM.on) [...$('#gmWave').children].forEach((x) => { x.style.height = '6%'; });
+}
 function gmListen() {
   GM.done = 0;
   const ok = micClick($('#gmBtn'), gmPartial, (acc, reason) => {
@@ -1421,9 +1650,16 @@ function gmListen() {
 function awake(on) { if (NATIVE && NATIVE.keepAwake) NATIVE.keepAwake(!!on); }
 function gmBt(on) { awake(on); if (!NATIVE || !$('#gmBt').checked) return; const r = NATIVE.btMode(on); if (on && !r) toast('ไม่พบไมค์หูฟัง Bluetooth — ใช้ไมค์โทรศัพท์แทน'); }
 $('#gmBtn').addEventListener('click', () => {
-  if (GM.on) { GM.on = false; if (mic) dict.stop().catch(() => {}); gmBt(false); gmSetUI(); return; }
-  if (!sample) { toast(aiError({ code: 'no_ai' })); return; }
-  gmBt(true); gmListen(); if (!GM.on) gmBt(false);
+  if (GM.on || GM.waitCap) { GM.waitCap = false; gmStopAll(); return; }
+  if (!(GM.mode === 'instant' && HAS_MT) && !brainReady()) { toast(aiError({ code: AI.provider === 'local' ? 'no_model' : 'no_ai' })); return; }
+  GM.t0 = Date.now();
+  const float = !!S.gmFloat && NATIVE && NATIVE.canOverlay && NATIVE.canOverlay();
+  if (NATIVE && NATIVE.gameStart) {
+    NATIVE.gameStart(GM.src, float);
+    if (GM.src === 'phone') { GM.waitCap = true; gmSetUI(); return; } // listening starts when capture is on
+  }
+  if (GM.src !== 'phone') gmBt(true);
+  gmListen(); if (!GM.on) { gmBt(false); if (NATIVE && NATIVE.gameStop) NATIVE.gameStop(); }
 });
 function gmPhrase(text) {
   clearTimeout(GM.timer);
@@ -1433,7 +1669,7 @@ function gmPhrase(text) {
   if (GM.mode === 'instant') gmCommit(t.split(/\s+/).slice(done)); else { GM.q.push(t); gmWork(); }
 }
 function gmSpeak(th) {
-  if (!$('#gmSpeak').checked) return;
+  if (GM.out === 'sub') return;
   if (NATIVE) {
     // Stay live: if two lines are already waiting to be spoken, skip ahead instead of falling behind.
     const flush = GM.saying >= 2; if (flush) GM.saying = 0;
@@ -1446,7 +1682,7 @@ function gmSpeak(th) {
 }
 async function gmTranslate(en) {
   if (GM.mode === 'instant' && HAS_MT) {
-    try { return { th: await mtTranslate(en), fast: true }; }
+    try { return { th: await mtTranslate(glossPre(en)), fast: true }; }
     catch (e) { if (!brainReady()) throw { code: 'mt_fail' }; }
   }
   const ctx = GM.hist.slice(-3).map((h) => h.en).join(' / ');
@@ -1455,7 +1691,8 @@ async function gmTranslate(en) {
     : sl === 'teen' ? ' Sound like a Thai teenager talking with friends: use เรา/แก, no ครับ/ค่ะ, translate swear words into casual Thai slang (เชี่ย, แม่ง, ชิบหาย). Never censor with asterisks.'
     : sl === 'mild' ? ' Soften swear words into mild Thai (เวร, บ้าเอ๊ย, ให้ตายสิ).' : '';
   const style = ($('#gmGamer').checked ? 'Keep common gaming terms in English (buff, nerf, loot, boss, rush, heal, push, spawn) and translate the rest like a Thai gamer would speak.' : 'Use natural everyday Thai.') + tone;
-  const r = await callAI(`Live interpreter. Translate this English speech (from a game, video or a person) into short, natural spoken Thai for subtitles and voice-over. ${style} Keep names. If it is unclear noise, answer with nothing. Recent context: ${ctx || 'none'}.
+  const gl = gmGloss(), glTxt = Object.entries(gl.terms).map(([k, v]) => k + ' = ' + v).join('; ');
+  const r = await callAI(`Live interpreter. Translate this English speech from ${gl.p.ctx} into short, natural spoken Thai for subtitles and voice-over. ${style} Keep names${gl.p.keep.length ? ' (' + gl.p.keep.join(', ') + ')' : ''} in their usual Thai spelling or English.${glTxt ? ' Glossary: ' + glTxt + '.' : ''} If it is unclear noise, answer with nothing. Recent context: ${ctx || 'none'}.
 English: ${en}
 Answer with the Thai translation ONLY, one line, no quotes, no explanation.`, { modelTier: 'quick' });
   return { th: String(r.text || '').split('\n').map((x) => x.trim()).filter(Boolean)[0] || '', fast: false };
@@ -1472,6 +1709,8 @@ async function gmWork() {
       const ms = Math.round(performance.now() - t0);
       const box = $('#gmTh'), lat = document.createElement('span'); lat.className = 'lat'; lat.textContent = ms < 1000 ? ms + ' ms' : (ms / 1000).toFixed(1) + ' วิ';
       box.textContent = th; box.appendChild(lat);
+      $('#gmTvEn').textContent = batch; $('#gmTvTh').textContent = th;
+      if (NATIVE && NATIVE.overlayText && GM.out !== 'voice') NATIVE.overlayText(batch, th);
       GM.hist.push({ en: batch, th }); gmLogAdd(batch, th); gain(1, 'game');
       gmSpeak(th);
     }
@@ -1480,7 +1719,8 @@ async function gmWork() {
 }
 function gmLogAdd(en, th) {
   const box = $('#gmLog'); if (GM.hist.length === 1) box.textContent = '';
-  const r = el('div'); r.append(el('small', null, en), el('span', null, th)); box.prepend(r);
+  const sec = Math.max(0, Math.round((Date.now() - (GM.t0 || Date.now())) / 1000)), r = el('div');
+  r.append(el('small', null, Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0')), el('span', null, th), el('em', null, en)); box.prepend(r);
   while (box.children.length > 30) box.lastChild.remove();
 }
 
@@ -1916,7 +2156,7 @@ function go(v) {
   if (v === 'review') startReview(); if (v === 'place') renderPlace();
   document.body.classList.toggle('dark-game', v === 'game');
   if (NATIVE && NATIVE.setBarColor) NATIVE.setBarColor(v === 'game' ? '#000000' : '#244DA8');
-  if (v !== 'game' && GM.on) { GM.on = false; if (mic) dict.stop().catch(() => {}); gmBt(false); gmSetUI(); }
+  if (v !== 'game' && (GM.on || GM.waitCap) && !S.gmFloat) gmStopAll();
   if (v !== 'song') { if (SG.live) sgStopLive(); if (SG.singing) { SG.stop = true; stopSpeech(); } }
   window.scrollTo(0, 0);
 }
@@ -1954,7 +2194,7 @@ $('#azSave').addEventListener('click', () => {
   if (!String(S.voiceTh || '').startsWith('az:')) S.voiceTh = 'az:th-TH-PremwadeeNeural';
   saveS(); fillVoices(); toast('บันทึกคีย์แล้ว กำลังลองเสียง…'); say('สวัสดีค่ะ ตอนนี้ใช้เสียงเปรมวดีแล้วนะ ชัดไหม', 'th');
 });
-$('#testEn').addEventListener('click', () => say("Hi, I'm Alex. Nice to meet you! How's your day going?", 'en'));
+$('#testEn').addEventListener('click', () => { const c = charOf(isGroup() ? 'alex' : curChar); stopSpeech(); sayChar(c, "Hi, I'm " + c.name + ". Nice to meet you! How's your day going?"); });
 $('#testTh').addEventListener('click', () => say('สวัสดีครับ วันนี้มาฝึกภาษาอังกฤษกันนะ', 'th'));
 
 renderLessons(); updProgress(); updVocab(); store.raw('missions', M);
