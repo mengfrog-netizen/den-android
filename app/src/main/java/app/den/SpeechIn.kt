@@ -42,17 +42,21 @@ class SpeechIn(private val act: Activity, private val emit: (String) -> Unit) {
                 send(JSONObject().put("kind", "error").put("code", "unavailable"))
                 return@post
             }
+            recognizer?.cancel()
             begin()
         }
     }
 
     private fun begin() {
-        recognizer?.destroy()
-        recognizer = SpeechRecognizer.createSpeechRecognizer(act).apply { setRecognitionListener(listener) }
+        if (recognizer == null) {
+            recognizer = SpeechRecognizer.createSpeechRecognizer(act).apply { setRecognitionListener(listener) }
+        }
         val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
             .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
             .putExtra(RecognizerIntent.EXTRA_LANGUAGE, lang)
             .putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
+            .putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 700L)
+            .putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 500L)
         recognizer?.startListening(intent)
     }
 
@@ -62,7 +66,7 @@ class SpeechIn(private val act: Activity, private val emit: (String) -> Unit) {
     }
 
     private fun next() {
-        if (keep && !stopping) main.postDelayed({ if (!stopping) begin() }, 150)
+        if (keep && !stopping) main.postDelayed({ if (!stopping) begin() }, 40)
         else finish(if (stopping) "stopped" else "ended")
     }
 
@@ -86,17 +90,19 @@ class SpeechIn(private val act: Activity, private val emit: (String) -> Unit) {
         }
 
         override fun onError(error: Int) {
+            val silenceErr = error == SpeechRecognizer.ERROR_NO_MATCH || error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT
+            if (!silenceErr) { recognizer?.destroy(); recognizer = null } // rebuild after a real failure
             if (!started) {
                 val code = if (error == SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS) "not_granted" else "error"
                 if (keep && !stopping && code != "not_granted") {
-                    main.postDelayed({ if (!stopping) begin() }, 300)
+                    main.postDelayed({ if (!stopping) begin() }, 400)
                 } else {
                     send(JSONObject().put("kind", "error").put("code", code))
                 }
                 return
             }
             val silence = error == SpeechRecognizer.ERROR_NO_MATCH || error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT
-            if (keep && !stopping && silence) main.postDelayed({ if (!stopping) begin() }, 250)
+            if (keep && !stopping && silence) main.postDelayed({ if (!stopping) begin() }, 40)
             else finish(if (stopping) "stopped" else if (silence) "ended" else "error")
         }
 

@@ -247,6 +247,7 @@ body.dark-game #v-game input{accent-color:#39E68A}
 body.dark-game #v-game p{color:#9a9a9a!important}
 body.dark-game .orb{background:radial-gradient(circle at 35% 30%,#3a3a3a,#050505 70%);box-shadow:0 0 0 12px rgba(57,230,138,.10),0 0 0 26px rgba(57,230,138,.05),0 14px 40px rgba(0,0,0,.8);border:1px solid #2a2a2a}
 body.dark-game .orb.live{background:radial-gradient(circle at 35% 30%,#2f2f2f,#000 70%);box-shadow:0 0 0 12px rgba(57,230,138,.28),0 0 0 26px rgba(57,230,138,.12),0 0 40px rgba(57,230,138,.45);color:#39E68A}
+body.dark-game #gmMode button{background:#1a1a1a;color:#EDEDED}body.dark-game #gmMode button small{color:#8a8a8a}body.dark-game #gmMode button.on{background:#0f2a1c;color:#39E68A;box-shadow:0 0 0 1px #39E68A}body.dark-game #gmMode button.on small{color:#7fd9a8}.lat{color:#39E68A;font-size:12px;margin-left:6px}
 body.dark-game .sub-box{background:#0a0a0a;border-color:#222}
 body.dark-game .sub-en{color:#8a8a8a}
 body.dark-game nav{background:#0a0a0a;box-shadow:0 -1px 0 #1d1d1d}
@@ -352,6 +353,8 @@ body.dark-game nav .center span{background:#1d1d1d;box-shadow:0 0 0 6px #0a0a0a,
     <button class="orb" id="gmBtn" aria-label="เริ่มหรือหยุดเกมโหมด">เริ่มฟัง</button>
     <div class="sub-box" aria-live="polite"><span class="sub-en" id="gmEn">ภาษาอังกฤษที่ได้ยินจะขึ้นตรงนี้</span><span class="sub-th" id="gmTh">คำแปลภาษาไทย</span></div>
     <div class="panel">
+      <div class="seg" id="gmMode" role="group" aria-label="รูปแบบการแปล"><button data-m="instant">⚡ ทันที<small>แปลระหว่างพูด ในเครื่อง</small></button><button data-m="ai">แม่นยำ<small>ใช้สมอง AI รอจบประโยค</small></button></div>
+      <p class="note-s" id="gmMtInfo"></p>
       <label class="check"><input type="checkbox" id="gmSpeak" checked>พูดคำแปลไทยออกลำโพง</label>
       <label class="check hidden" id="gmBtRow"><input type="checkbox" id="gmBt" checked>ใช้ไมค์หูฟัง Bluetooth และให้เสียงไทยออกลำโพงโทรศัพท์</label>
       <label class="check"><input type="checkbox" id="gmGamer" checked>แปลแบบภาษาเกมเมอร์ (ศัพท์เกมคงไว้ เช่น buff, loot)</label>
@@ -364,7 +367,7 @@ body.dark-game nav .center span{background:#1d1d1d;box-shadow:0 0 0 6px #0a0a0a,
         <li>เชื่อมหูฟัง Bluetooth กับโทรศัพท์ แล้ววางหูฟัง (หรือใส่ไว้ข้างหนึ่ง) ใกล้ลำโพงเกม คอม ทีวี หรือคนที่พูดอังกฤษ</li>
         <li>เปิดลิงก์หน้านี้ใน Chrome บน Android หรือแอป Claude บนคอม เพราะไมค์ใช้ไม่ได้ในแอป Claude บนมือถือ</li>
         <li>กดปุ่ม "เริ่มฟัง" แล้วอนุญาตไมค์ ครั้งแรกเครื่องจะถามสิทธิ์</li>
-        <li>แอปจะแปลทีละประโยค แล้วพูดไทยออกมา พร้อมขึ้นซับไทยบนจอ</li>
+        <li>โหมด "⚡ ทันที" จะแปลเป็นช่วงสั้นๆ ระหว่างที่อีกฝ่ายยังพูดอยู่ ส่วนโหมด "แม่นยำ" จะรอจบประโยคแล้วให้สมอง AI แปลให้สละสลวยกว่า</li>
         <li>ถ้าเสียงไทยไปออกที่หูฟังแทนลำโพง ให้ปิด "เสียงสื่อ (Media audio)" ของหูฟังในการตั้งค่า Bluetooth และเปิดไว้เฉพาะ "เสียงโทรศัพท์" เสียงไทยจะออกลำโพงโทรศัพท์</li>
         <li>เว็บเลือกไมค์เองไม่ได้ เครื่องจะเป็นคนเลือกว่าใช้ไมค์หูฟังหรือไมค์โทรศัพท์ ถ้าต้องการให้ใช้ไมค์หูฟังแน่นอน ต้องทำเป็นแอป Android</li>
         <li>ถ้าการฟังหยุดเอง (เงียบนาน หรือสลับแอป) ให้แตะปุ่มอีกครั้งเพื่อฟังต่อ</li>
@@ -480,8 +483,8 @@ body.dark-game nav .center span{background:#1d1d1d;box-shadow:0 0 0 6px #0a0a0a,
       <input type="file" id="impIn" accept="application/json,.json" class="hidden">
     </div>
     </details>
-    <details class="srow"><summary><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2457D6" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg><span class="t"><b>เกี่ยวกับ DEN</b><span>เวอร์ชัน 0.4</span></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#68738A" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
-    <div class="panel"><span class="note-s">DEN เวอร์ชัน 0.4 · แอปฝึกพูดและฟังภาษาอังกฤษด้วย AI · สมองในเครื่อง Gemma 4 (LiteRT-LM) · ข้อมูลการเรียนเก็บในเครื่องนี้</span></div>
+    <details class="srow"><summary><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2457D6" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg><span class="t"><b>เกี่ยวกับ DEN</b><span>เวอร์ชัน 0.5</span></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#68738A" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
+    <div class="panel"><span class="note-s">DEN เวอร์ชัน 0.5 · แอปฝึกพูดและฟังภาษาอังกฤษด้วย AI · สมองในเครื่อง Gemma 4 (LiteRT-LM) · ข้อมูลการเรียนเก็บในเครื่องนี้</span></div>
     </details>
   </section>
 </div>
@@ -1222,7 +1225,40 @@ function renderPr() {
 }
 
 /* ---------- game mode ---------- */
-const GM = { on: false, q: [], working: false, hist: [], warned: false };
+const GM = { on: false, q: [], working: false, hist: [], warned: false, done: 0, timer: 0, saying: 0, mode: store.get('gmMode', 'instant'), mt: 'none' };
+const HAS_MT = !!(NATIVE && NATIVE.mtTranslate);
+if (!HAS_MT) GM.mode = 'ai';
+const mtWait = {}; let mtN = 0;
+DENBus.on('mt', (ev) => { const p = mtWait[ev.id]; if (!p) return; delete mtWait[ev.id]; if (ev.ok) p.res(ev.text); else p.rej({ code: 'mt', message: ev.text }); });
+DENBus.on('mtstate', (ev) => { if (ev.pair === 'en-th') { GM.mt = ev.state; gmModeUI(); } });
+function mtTranslate(text) { return new Promise((res, rej) => { const id = 'm' + (++mtN); mtWait[id] = { res, rej }; NATIVE.mtTranslate(id, 'en-th', text); setTimeout(() => { if (mtWait[id]) { delete mtWait[id]; rej({ code: 'mt_timeout' }); } }, 8000); }); }
+function gmModeUI() {
+  $$('#gmMode button').forEach((b) => { b.classList.toggle('on', b.dataset.m === GM.mode); b.disabled = b.dataset.m === 'instant' && !HAS_MT; });
+  $('#gmGamer').closest('label').classList.toggle('hidden', GM.mode === 'instant');
+  const i = $('#gmMtInfo');
+  if (GM.mode === 'instant') i.textContent = !HAS_MT ? 'โหมดทันทีใช้ได้เฉพาะในแอป DEN บน Android' : GM.mt === 'ready' ? 'ตัวแปลในเครื่องพร้อม แปลได้ทันทีแม้ไม่มีเน็ต' : GM.mt === 'downloading' ? 'กำลังโหลดชุดภาษาไทยสำหรับแปลทันที (ประมาณ 30 MB ครั้งเดียว)…' : GM.mt === 'error' ? 'โหลดชุดภาษาไม่สำเร็จ ต่อเน็ตแล้วแตะ "⚡ ทันที" อีกครั้ง' : '';
+  else i.textContent = brainReady() ? 'ใช้สมอง AI แปล ช้ากว่าแต่เป็นธรรมชาติกว่า' : 'ยังไม่ได้เปิดสมอง AI ไปที่ ฉัน > สมอง AI ก่อน';
+}
+function gmPrepare() { if (HAS_MT && GM.mt !== 'ready' && GM.mt !== 'downloading') NATIVE.mtPrepare('en-th'); gmModeUI(); }
+$$('#gmMode button').forEach((b) => b.addEventListener('click', () => { GM.mode = b.dataset.m; store.set('gmMode', GM.mode); if (GM.mode === 'instant') GM.mt = GM.mt === 'error' ? 'none' : GM.mt; gmPrepare(); }));
+const BREAK_W = new Set(['and', 'but', 'so', 'because', 'then', 'if', 'when', 'or', 'while', 'after', 'before', 'until', 'which', 'who', 'that', 'we', 'i', 'you', 'they', 'he', 'she', 'let\'s']);
+function isEnglish(t) { const latin = (t.match(/[A-Za-z]/g) || []).length, thai = (t.match(/[\u0E00-\u0E7F]/g) || []).length; return latin >= 3 && thai <= latin; }
+// Live chunking: translate pieces of a sentence while it is still being spoken (instant mode only).
+function gmCommit(words) { const t = words.join(' ').trim(); if (t) { GM.q.push(t); gmWork(); } }
+function gmPartial(t) {
+  t = String(t || '').trim(); if (!t || !isEnglish(t)) return;
+  $('#gmEn').textContent = t;
+  if (GM.mode !== 'instant') return;
+  const w = t.split(/\s+/); if (w.length < GM.done) GM.done = w.length;
+  clearTimeout(GM.timer);
+  const pend = w.length - GM.done;
+  if (pend >= 7) { // long run of speech: cut at a natural break, keep the last word (it may still change)
+    let cut = w.length - 1;
+    for (let i = w.length - 2; i >= GM.done + 3; i--) { if (/[,.!?;]$/.test(w[i - 1]) || BREAK_W.has(w[i].toLowerCase())) { cut = i; break; } }
+    gmCommit(w.slice(GM.done, cut)); GM.done = cut; return;
+  }
+  if (pend >= 3) GM.timer = setTimeout(() => { gmCommit(w.slice(GM.done)); GM.done = w.length; }, 600); // short pause in speech
+}
 let gmRate = 1.1;
 function gmVoiceInfo() {
   if (NATIVE) { const i = $('#gmVoiceInfo'); if (i) i.textContent = NATIVE.hasVoice('th-TH') ? 'เสียงไทย: พร้อม (เสียงของเครื่อง)' : 'ยังไม่มีเสียงอ่านภาษาไทย: ติดตั้ง "Speech Services by Google" แล้วโหลดภาษาไทยในการตั้งค่า Text-to-speech'; return; }
@@ -1233,7 +1269,8 @@ function gmVoiceInfo() {
 $('#gmRate').addEventListener('input', (e) => { gmRate = Number(e.target.value); $('#gmRateL').textContent = gmRate + 'x'; });
 function gmSetUI() { const b = $('#gmBtn'); b.classList.toggle('live', GM.on); b.textContent = GM.on ? 'กำลังฟัง… แตะเพื่อหยุด' : 'เริ่มฟัง'; }
 function gmListen() {
-  const ok = micClick($('#gmBtn'), (t) => { if (t) $('#gmEn').textContent = t; }, (acc, reason) => {
+  GM.done = 0;
+  const ok = micClick($('#gmBtn'), gmPartial, (acc, reason) => {
     if (!GM.on) { gmSetUI(); return; }
     if (reason === 'viewer_stopped' || reason === 'stopped') { GM.on = false; gmSetUI(); return; }
     GM.on = false; gmSetUI(); $('#gmEn').textContent = 'การฟังหยุดไป (' + (reason || 'idle') + ') แตะปุ่มเพื่อฟังต่อ';
@@ -1248,31 +1285,52 @@ $('#gmBtn').addEventListener('click', () => {
   gmBt(true); gmListen(); if (!GM.on) gmBt(false);
 });
 function gmPhrase(text) {
-  const t = String(text || '').trim(); if (!t) return;
-  const latin = (t.match(/[A-Za-z]/g) || []).length, thai = (t.match(/[฀-๿]/g) || []).length;
-  if (latin < 3 || thai > latin) return; // skip our own Thai voice or noise
-  $('#gmEn').textContent = t; GM.q.push(t); gmWork();
+  clearTimeout(GM.timer);
+  const t = String(text || '').trim(); const done = GM.done; GM.done = 0;
+  if (!t || !isEnglish(t)) return; // skip our own Thai voice or noise
+  $('#gmEn').textContent = t;
+  if (GM.mode === 'instant') gmCommit(t.split(/\s+/).slice(done)); else { GM.q.push(t); gmWork(); }
+}
+function gmSpeak(th) {
+  if (!$('#gmSpeak').checked) return;
+  if (NATIVE) {
+    // Stay live: if two lines are already waiting to be spoken, skip ahead instead of falling behind.
+    const flush = GM.saying >= 2; if (flush) GM.saying = 0;
+    GM.saying++; nativeSay(th, 'th', gmRate, 1, !flush).then(() => { GM.saying = Math.max(0, GM.saying - 1); });
+    return;
+  }
+  const v = window.speechSynthesis ? pickVoice('th-TH') : null;
+  if (v) deviceSay(th, v, gmRate, true);
+  else if (!GM.warned) { GM.warned = true; toast('ยังไม่มีเสียงไทยในเครื่อง — แสดงเป็นซับไทยแทน'); }
+}
+async function gmTranslate(en) {
+  if (GM.mode === 'instant' && HAS_MT) {
+    try { return { th: await mtTranslate(en), fast: true }; }
+    catch (e) { if (!brainReady()) throw { code: 'mt_fail' }; }
+  }
+  const ctx = GM.hist.slice(-3).map((h) => h.en).join(' / ');
+  const style = $('#gmGamer').checked ? 'Keep common gaming terms in English (buff, nerf, loot, boss, rush, heal, push, spawn) and translate the rest like a Thai gamer would speak.' : 'Use natural everyday Thai.';
+  const r = await callAI(`Live interpreter. Translate this English speech (from a game, video or a person) into short, natural spoken Thai for subtitles and voice-over. ${style} Keep names. If it is unclear noise, answer with nothing. Recent context: ${ctx || 'none'}.
+English: ${en}
+Answer with the Thai translation ONLY, one line, no quotes, no explanation.`, { modelTier: 'quick' });
+  return { th: String(r.text || '').split('\n').map((x) => x.trim()).filter(Boolean)[0] || '', fast: false };
 }
 async function gmWork() {
   if (GM.working || !GM.q.length) return; GM.working = true;
-  const batch = GM.q.splice(0, GM.q.length).join(' ');
-  const ctx = GM.hist.slice(-3).map((h) => h.en).join(' / ');
-  const style = $('#gmGamer').checked ? 'Keep common gaming terms in English (buff, nerf, loot, boss, rush, heal, push, spawn) and translate the rest like a Thai gamer would speak.' : 'Use natural everyday Thai.';
+  // instant mode translates each piece as it comes; AI mode joins whatever piled up while it was busy
+  const batch = GM.mode === 'instant' ? GM.q.shift() : GM.q.splice(0, GM.q.length).join(' ');
+  const t0 = performance.now();
   try {
-    const d = await askJSON(`Live interpreter. Translate this English speech (from a game, video or a person) into short, natural spoken Thai for subtitles and voice-over. ${style} Keep names. If it is unclear noise, return an empty string. Recent context: ${ctx || 'none'}.
-English: """${batch.replace(/"""/g, '"')}"""
-Return ONLY JSON {"th":""}`, 'quick');
-    const th = (d && d.th ? String(d.th) : '').trim();
+    const r = await gmTranslate(batch);
+    const th = String(r.th || '').replace(/^["“'\s]+|["”'\s]+$/g, '').trim();
     if (th) {
-      $('#gmTh').textContent = th; GM.hist.push({ en: batch, th }); gmLogAdd(batch, th); gain(1, 'game');
-      if ($('#gmSpeak').checked) {
-        const v = window.speechSynthesis ? pickVoice('th-TH') : null;
-        if (NATIVE) nativeSay(th, 'th', gmRate, 1, true);
-        else if (v) deviceSay(th, v, gmRate, true);
-        else if (!GM.warned) { GM.warned = true; toast('ยังไม่มีเสียงไทยในเครื่อง — แสดงเป็นซับไทยแทน'); }
-      }
+      const ms = Math.round(performance.now() - t0);
+      const box = $('#gmTh'), lat = document.createElement('span'); lat.className = 'lat'; lat.textContent = ms < 1000 ? ms + ' ms' : (ms / 1000).toFixed(1) + ' วิ';
+      box.textContent = th; box.appendChild(lat);
+      GM.hist.push({ en: batch, th }); gmLogAdd(batch, th); gain(1, 'game');
+      gmSpeak(th);
     }
-  } catch (e) { $('#gmTh').textContent = aiError(e); }
+  } catch (e) { $('#gmTh').textContent = e && e.code === 'mt_fail' ? 'แปลในเครื่องไม่สำเร็จ ลองแตะ "⚡ ทันที" ใหม่ หรือเปิดสมอง AI' : aiError(e); }
   GM.working = false; if (GM.q.length) gmWork();
 }
 function gmLogAdd(en, th) {
@@ -1709,7 +1767,7 @@ function go(v) {
   $$('.view').forEach((s) => s.classList.toggle('on', s.id === 'v-' + v));
   const navV = ['home', 'lessons', 'missions', 'profile'].includes(v) ? v : 'home';
   $$('nav button').forEach((b) => { if (b.dataset.go === navV) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
-  if (v === 'profile') { fillSet(); renderMem(); fillAI(); } if (v === 'missions') renderMissions(); if (v === 'game') gmVoiceInfo();
+  if (v === 'profile') { fillSet(); renderMem(); fillAI(); } if (v === 'missions') renderMissions(); if (v === 'game') { gmVoiceInfo(); gmPrepare(); }
   if (v === 'review') startReview(); if (v === 'place') renderPlace();
   document.body.classList.toggle('dark-game', v === 'game');
   if (NATIVE && NATIVE.setBarColor) NATIVE.setBarColor(v === 'game' ? '#000000' : '#244DA8');

@@ -21,6 +21,7 @@ class NativeBridge(private val act: MainActivity) {
     private val llm = LlmEngine(act)
     private val speechIn = SpeechIn(act) { act.emit(it) }
     private val speechOut = SpeechOut(act) { act.emit(it) }
+    private val mt = FastMT { act.emit(it) }
     @Volatile private var pickKey: String? = null
 
     private fun event(type: String) = JSONObject().put("type", type)
@@ -42,6 +43,17 @@ class NativeBridge(private val act: MainActivity) {
 
     @JavascriptInterface
     fun download(key: String): String = models.download(key)
+
+    // ---------- instant translation (ML Kit) ----------
+
+    @JavascriptInterface
+    fun mtPrepare(pair: String) = act.runOnUiThread { mt.prepare(pair) }
+
+    @JavascriptInterface
+    fun mtReady(pair: String): Boolean = mt.isReady(pair)
+
+    @JavascriptInterface
+    fun mtTranslate(id: String, pair: String, text: String) = act.runOnUiThread { mt.translate(id, pair, text) }
 
     /** Keep the screen on (Game Mode / Song Mode listening). */
     @JavascriptInterface
@@ -161,6 +173,7 @@ class NativeBridge(private val act: MainActivity) {
     fun release() {
         llm.close()
         speechIn.release()
+        mt.close()
         speechOut.release()
         scope.cancel()
     }

@@ -11,8 +11,8 @@ android {
         applicationId = "app.den"
         minSdk = 31
         targetSdk = 35
-        versionCode = 6
-        versionName = "0.4"
+        versionCode = 7
+        versionName = "0.5"
     }
 
     // Fixed debug key so every GitHub build can install over the previous one.
@@ -46,4 +46,6 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
     // On-device LLM runtime (Gemma 4)
     implementation("com.google.ai.edge.litertlm:litertlm-android:0.19.1") // 0.20.0 needs Java 25 tooling
+    // Instant on-device translation for Game Mode
+    implementation("com.google.mlkit:translation:17.0.3")
 }
