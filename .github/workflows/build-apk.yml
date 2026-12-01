@@ -22,15 +22,6 @@ jobs:
         with:
           gradle-version: '8.11.1'
 
-      - name: Check LiteRT-LM bytecode versions
-        run: |
-          for v in 0.20.0 0.19.1 0.18.1 0.17.1 0.16.1 0.15.0 0.14.0 0.13.1 0.12.0 0.11.0 0.10.2; do
-            curl -s -o l.aar https://dl.google.com/android/maven2/com/google/ai/edge/litertlm/litertlm-android/$v/litertlm-android-$v.aar
-            rm -rf x && mkdir x && (cd x && unzip -q ../l.aar classes.jar && unzip -q classes.jar)
-            c=$(find x -name '*.class' | head -1)
-            echo "litertlm $v -> class major $(python3 -c "import sys;d=open(sys.argv[1],'rb').read(8);print(d[6]*256+d[7])" $c)"
-          done
-
       - name: Build debug APK
         run: gradle assembleDebug --stacktrace
 
