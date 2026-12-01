@@ -42,6 +42,10 @@ class GameService : Service() {
 
     companion object {
         @Volatile var instance: GameService? = null
+        // floating subtitle look: "top" | "center" | "bottom", text size (sp), accent colour
+        @Volatile var oPos = "top"
+        @Volatile var oSize = 20f
+        @Volatile var oColor = Color.rgb(124, 255, 107)
         const val CH = "den_game"
         var onLevel: ((Float) -> Unit)? = null
         var onCaptureState: ((String) -> Unit)? = null
@@ -229,24 +233,27 @@ class GameService : Service() {
                 orientation = LinearLayout.VERTICAL
                 setPadding(dp(14f), dp(10f), dp(14f), dp(12f))
                 background = GradientDrawable().apply {
-                    setColor(Color.argb(215, 0, 0, 0)); cornerRadius = dp(16f).toFloat(); setStroke(dp(1.5f), Color.rgb(57, 230, 138))
+                    setColor(Color.argb(215, 0, 0, 0)); cornerRadius = dp(16f).toFloat(); setStroke(dp(1.5f), oColor)
                 }
             }
             val en = TextView(this).apply { setTextColor(Color.rgb(140, 170, 155)); textSize = 12f; maxLines = 2 }
-            val th = TextView(this).apply { setTextColor(Color.WHITE); textSize = 20f; setShadowLayer(12f, 0f, 0f, Color.rgb(57, 230, 138)); text = "DEN พร้อมแปล…" ; maxLines = 3 }
+            val th = TextView(this).apply { setTextColor(Color.WHITE); textSize = oSize; setShadowLayer(12f, 0f, 0f, oColor); text = "DEN พร้อมแปล…" ; maxLines = 3 }
             box.addView(en); box.addView(th)
             val lp = WindowManager.LayoutParams(
                 WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT,
                 WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
                 WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
                 PixelFormat.TRANSLUCENT
-            ).apply { gravity = Gravity.BOTTOM; y = dp(90f); horizontalMargin = 0.03f }
+            ).apply {
+                gravity = when (oPos) { "center" -> Gravity.CENTER; "bottom" -> Gravity.BOTTOM; else -> Gravity.TOP }
+                y = if (oPos == "center") 0 else dp(if (oPos == "top") 56f else 90f); horizontalMargin = 0.03f
+            }
             val wm = getSystemService(WindowManager::class.java)
             var startY = 0f; var startPos = 0
             box.setOnTouchListener { _, ev -> // drag up/down to move it out of the way
                 when (ev.action) {
                     MotionEvent.ACTION_DOWN -> { startY = ev.rawY; startPos = lp.y }
-                    MotionEvent.ACTION_MOVE -> { lp.y = (startPos - (ev.rawY - startY)).toInt().coerceAtLeast(0); wm.updateViewLayout(box, lp) }
+                    MotionEvent.ACTION_MOVE -> { val d = (ev.rawY - startY).toInt(); lp.y = (if (lp.gravity == Gravity.BOTTOM) startPos - d else startPos + d).coerceAtLeast(0); wm.updateViewLayout(box, lp) }
                 }
                 true
             }
@@ -262,6 +269,9 @@ class GameService : Service() {
     }
 
     fun setText(en: String, th: String) { main.post { enText?.text = en; thText?.text = th } }
+
+    /** New look for the floating subtitle: rebuild it if it's showing. */
+    fun restyle() { main.post { if (overlay != null) { hideOverlay(); showOverlay() } } }
 
     override fun onDestroy() {
         stopCapture()

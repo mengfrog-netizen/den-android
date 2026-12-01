@@ -22,6 +22,7 @@ class NativeBridge(private val act: MainActivity) {
     private val speechIn = SpeechIn(act) { act.emit(it) }
     private val speechOut = SpeechOut(act) { act.emit(it) }
     private val mt = FastMT { act.emit(it) }
+    private val textReader = TextReader { act.emit(it) }
     @Volatile private var pickKey: String? = null
 
     private fun event(type: String) = JSONObject().put("type", type)
@@ -86,6 +87,18 @@ class NativeBridge(private val act: MainActivity) {
 
     @JavascriptInterface
     fun overlayText(en: String, th: String) { GameService.instance?.setText(en, th) }
+
+    @JavascriptInterface
+    fun overlayStyle(pos: String, size: Double, color: String) {
+        val changed = pos != GameService.oPos || size.toFloat() != GameService.oSize
+        GameService.oPos = pos; GameService.oSize = size.toFloat()
+        runCatching { GameService.oColor = android.graphics.Color.parseColor(color) }
+        if (changed) GameService.instance?.restyle()
+    }
+
+    /** Read text in a picture (photo of a TV / screenshot). lang = "en" | "zh" | "ja". */
+    @JavascriptInterface
+    fun ocr(id: String, base64: String, lang: String) = textReader.read(id, base64, lang)
 
     // ---------- in-app updates ----------
     @JavascriptInterface

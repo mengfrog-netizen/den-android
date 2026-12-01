@@ -11,8 +11,8 @@ android {
         applicationId = "app.den"
         minSdk = 31
         targetSdk = 35
-        versionCode = 17
-        versionName = "1.0.1"
+        versionCode = 18
+        versionName = "1.1"
         ndk { abiFilters += "arm64-v8a" } // modern phones only; keeps the APK small
     }
 
@@ -49,4 +49,8 @@ dependencies {
     implementation("com.google.ai.edge.litertlm:litertlm-android:0.19.1") // 0.20.0 needs Java 25 tooling
     // Instant on-device translation for Game Mode
     implementation("com.google.mlkit:translate:17.0.3")
+    // On-device text reading for Game Mode OCR (models delivered by Google Play services, keeps the APK small)
+    implementation("com.google.android.gms:play-services-mlkit-text-recognition:19.0.1")
+    implementation("com.google.android.gms:play-services-mlkit-text-recognition-chinese:16.0.1")
+    implementation("com.google.android.gms:play-services-mlkit-text-recognition-japanese:16.0.1")
 }

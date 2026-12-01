@@ -300,6 +300,92 @@ body.dark-game #v-game{background:radial-gradient(120% 50% at 50% 0%,#0f2a1c 0%,
 .gtvbox{position:fixed;inset:0;z-index:40;background:#000;display:flex;flex-direction:column;justify-content:center;padding:24px 28px;gap:12px;color:#fff}
 .gtvbox .sub-en{font-size:20px;color:#7f9a8b}.gtvbox .sub-th{font-size:44px;font-weight:900;line-height:1.25;text-shadow:0 0 24px rgba(57,230,138,.4)}.gtvbox small{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#555}
 @media (orientation:landscape){.gtvbox .sub-th{font-size:52px}}
+
+/* ===== Game Mode (gamer HUD) ===== */
+#v-game{--gx:#39E68A;--gx2:#7CFF6B;--gxd:rgba(57,230,138,.16);--gxs:26px;font-family:inherit}
+body.dark-game #v-game{background:radial-gradient(90% 40% at 85% 0%,rgba(57,230,138,.22),transparent 70%),radial-gradient(60% 30% at 0% 35%,rgba(57,230,138,.08),transparent 70%),#05080a;padding:0 14px 120px;margin:0 -14px}
+.gx-head{position:relative;height:178px;margin:0 -14px;padding:0 14px}
+.gx-ctrl{position:absolute;right:0;top:0;width:62%;max-width:330px;opacity:.95;pointer-events:none}
+.gx-top{position:relative;display:flex;align-items:center;gap:14px;padding-top:14px}
+.gx-back{border:0;background:none;color:#fff;padding:4px;margin-left:-4px}
+.gx-logo{font-weight:900;font-style:italic;font-size:30px;letter-spacing:1px;color:#fff;display:inline-flex;flex-direction:column;line-height:.9;transform:skewX(-6deg)}.gx-logo svg{margin-top:-2px}
+.gx-sw{position:absolute;right:14px;top:22px;display:flex;align-items:center;gap:10px;border:1px solid rgba(57,230,138,.45);background:rgba(6,14,10,.85);border-radius:999px;padding:5px 5px 5px 16px;color:var(--gx2);font-weight:700;font-size:15px;box-shadow:0 0 18px rgba(57,230,138,.18)}
+.gx-swt{display:flex;align-items:center;gap:6px;background:#1d2a22;border-radius:999px;padding:4px 10px 4px 5px;min-width:74px;transition:background .2s}
+.gx-swt i{width:22px;height:22px;border-radius:50%;background:#55625b;box-shadow:0 0 0 2px rgba(0,0,0,.2)}.gx-swt b{color:#9aa59f;font-size:15px}
+.gx-sw.on .gx-swt{background:linear-gradient(90deg,#27C36A,#7CFF6B);box-shadow:0 0 16px rgba(124,255,107,.6)}.gx-sw.on .gx-swt i{background:#E9FFE9;box-shadow:0 0 10px #fff}.gx-sw.on .gx-swt b{color:#06210f}
+.gx-title{position:relative;display:flex;align-items:center;gap:14px;margin-top:18px;color:var(--gx)}
+.gx-title svg{filter:drop-shadow(0 0 8px rgba(57,230,138,.55));flex:none}
+.gx-title h1{margin:0;font-size:36px;line-height:1;font-weight:900;font-style:italic;color:#fff;letter-spacing:.3px}.gx-title p{margin:6px 0 0;color:#cfe1d6;font-size:15px}
+.gx-prof{display:flex;gap:9px;overflow-x:auto;padding:6px 0 12px;scrollbar-width:none}.gx-prof::-webkit-scrollbar{display:none}
+.gx-prof button{position:relative;flex:1 0 82px;min-height:72px;border:1px solid #1f2d25;background:linear-gradient(180deg,#141c17,#0c120e);border-radius:14px;color:#e9f3ec;font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px 6px}
+.gx-prof button svg{color:#cfd9d2}
+.gx-prof button.on{border:2px solid var(--gx2);box-shadow:0 0 16px rgba(124,255,107,.35),inset 0 0 14px rgba(124,255,107,.12);color:#fff}.gx-prof button.on svg{color:#fff}
+.gx-prof button.on::after{content:"";position:absolute;bottom:-8px;left:50%;margin-left:-7px;border:7px solid transparent;border-top-color:var(--gx2);border-bottom:0}
+.gx-hero{position:relative;display:flex;min-height:132px;border-radius:18px;border:1px solid rgba(57,230,138,.35);background:linear-gradient(90deg,#0b1511,#0a1a12);overflow:hidden;box-shadow:0 0 22px rgba(57,230,138,.12),inset 0 0 30px rgba(57,230,138,.06)}
+.gx-art{flex:0 0 42%;background-size:cover;background-position:center;-webkit-mask-image:linear-gradient(90deg,#000 75%,transparent);mask-image:linear-gradient(90deg,#000 75%,transparent)}
+.gx-sub{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:12px 40px 12px 6px}
+.gx-tag{color:var(--gx2);font-size:13px;font-weight:700}
+.gx-hero .sub-th{font-size:var(--gxs);font-weight:900;line-height:1.2;color:#fff;text-shadow:0 0 14px rgba(57,230,138,.25);word-break:break-word}
+.gx-hero .sub-en{font-size:12px;color:#aab8af}
+.gx-hero .lat{display:inline-block;margin-left:6px;font-size:11px;color:var(--gx2);border:1px solid var(--gx2);border-radius:5px;padding:0 5px;vertical-align:middle;font-weight:700;text-shadow:none}
+.gx-fs{position:absolute;right:8px;top:8px;border:0;background:none;color:var(--gx2);padding:2px}
+.gx-ctl{display:flex;align-items:center;gap:12px;margin-top:16px}
+.gx-pow{flex:none;width:118px;height:118px;border-radius:50%;border:3px solid var(--gx2);background:radial-gradient(circle at 50% 40%,#16261c,#07100b 70%);color:var(--gx2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 0 0 8px rgba(57,230,138,.08),0 0 28px rgba(124,255,107,calc(.35 + var(--lv,0)*.5)),inset 0 0 20px rgba(57,230,138,.25);transition:box-shadow .1s}
+.gx-pow span{color:#fff;font-size:19px;font-weight:800}
+.gx-pow.live{background:radial-gradient(circle at 50% 40%,#1f4a2d,#0a1a10 70%);animation:gxp 1.6s infinite}
+@keyframes gxp{50%{box-shadow:0 0 0 12px rgba(57,230,138,.14),0 0 40px rgba(124,255,107,.75),inset 0 0 26px rgba(57,230,138,.35)}}
+.gx-tiles{flex:1;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.gx-tiles button{display:flex;align-items:center;gap:6px;text-align:left;min-height:56px;border:1px solid #233128;background:linear-gradient(180deg,#121a15,#0b110d);border-radius:12px;padding:6px 6px 6px 8px;color:#fff}
+.gx-tiles .ic{flex:none;color:var(--gx2)}.gx-tiles span{flex:1;min-width:0}.gx-tiles small{display:block;font-size:11px;color:#9fb1a6}.gx-tiles b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gx-tiles .chev{flex:none;color:#cfd9d2}
+.gx-row{display:flex;align-items:center;gap:12px;margin-top:14px;border:1px solid #233128;background:linear-gradient(180deg,#111a14,#0b110d);border-radius:16px;padding:12px 14px;cursor:pointer}
+.gx-ri{flex:none;width:48px;height:48px;border-radius:12px;background:#0f1a13;display:grid;place-items:center;color:var(--gx2)}.gx-rt{flex:1;min-width:0}.gx-rt b{display:block;color:#fff;font-size:15px}.gx-rt small{display:block;color:#9fb1a6;font-size:12px;margin-top:2px}
+.gx-tg{appearance:none;-webkit-appearance:none;flex:none;width:58px;height:32px;border-radius:999px;background:#2a3530;position:relative;margin:0;transition:background .2s}
+.gx-tg::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#e9efe9;transition:left .2s}
+.gx-tg:checked{background:linear-gradient(90deg,#27C36A,#7CFF6B);box-shadow:0 0 14px rgba(124,255,107,.5)}.gx-tg:checked::after{left:29px}
+.gx-h{display:flex;align-items:center;gap:8px;margin:18px 2px 10px;color:var(--gx2);font-weight:800;font-size:16px}
+.gx-more{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.gx-more button{border:1px solid #233128;background:linear-gradient(180deg,#121a15,#0b110d);border-radius:12px;color:#e9f3ec;font-size:11px;line-height:1.25;padding:10px 3px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:84px}
+.gx-hist{margin-top:14px;border:1px solid #233128;background:linear-gradient(180deg,#0f1712,#0a0f0c);border-radius:16px;padding:12px}
+.gx-hh{display:flex;align-items:center;gap:8px;color:var(--gx2)}.gx-hh b{color:#fff;font-size:15px;flex:1}.gx-hh button{border:0;background:none;color:#cfd9d2;font-size:13px}
+#v-game .gx-hist .gfeed{margin-top:10px;max-height:none}
+#v-game .gx-hist .gfeed div{display:flex;align-items:center;gap:8px;border:0;border-radius:12px;background:#121a15;padding:7px 10px;grid-template-columns:none}
+#v-game .gx-hist .gfeed div .gi{flex:none;width:30px;height:30px;border-radius:8px;background:#0c140f;display:grid;place-items:center;color:var(--gx2)}
+#v-game .gx-hist .gfeed div em{flex:0 1 auto;max-width:38%;font-style:normal;background:#2a322d;color:#e9f3ec;border-radius:999px;padding:3px 10px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v-game .gx-hist .gfeed div .ar{flex:none;color:#cfd9d2}
+#v-game .gx-hist .gfeed div span{flex:1;min-width:0;color:var(--gx2);font-weight:700;font-size:14px}
+#v-game .gx-hist .gfeed div small{flex:none;color:#9fb1a6;font-size:11px;padding:0}
+#v-game .gx-hist .gfeed.short div:nth-child(n+4){display:none}
+.gx-sheet{position:fixed;inset:0;z-index:45;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+.gx-sh{width:100%;max-width:520px;background:#0d1410;border:1px solid #233128;border-radius:22px 22px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));color:#fff}
+.gx-sh>b{display:block;font-size:17px;margin-bottom:10px;color:var(--gx2)}
+.gx-sh .op{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid #233128;background:#121a15;color:#fff;border-radius:12px;padding:11px 12px;margin-bottom:8px;font-size:15px}
+.gx-sh .op small{display:block;color:#9fb1a6;font-size:12px}.gx-sh .op.on{border-color:var(--gx2);box-shadow:0 0 12px rgba(124,255,107,.25)}.gx-sh .op i{margin-left:auto;font-style:normal;color:var(--gx2)}
+.gx-sh .sw{width:22px;height:22px;border-radius:6px;flex:none}
+.gx-shx{width:100%;border:0;background:#1d2a22;color:#fff;border-radius:12px;padding:12px;margin-top:4px;font-weight:700}
+body.dark-game nav{background:#0c120e;box-shadow:0 -1px 0 #1d2a22}
+body.dark-game nav button{color:#cfd9d2}body.dark-game nav button[aria-current=page]{color:#fff}
+body.dark-game nav .center span{background:radial-gradient(circle at 50% 40%,#1f4a2d,#0a1a10 70%)!important;border:3px solid #7CFF6B;box-shadow:0 0 0 6px #0c120e,0 0 24px rgba(124,255,107,.55)!important}
+.gtvbox .sub-th{font-size:calc(var(--gxs) * 1.7)}
+/* tighter sizes so everything sits like the reference on a ~400px phone */
+.gx-head{height:150px}.gx-title{margin-top:12px}.gx-title h1{font-size:34px}.gx-title p{font-size:14px}
+.gx-prof{gap:7px;padding:4px 0 12px;overflow:visible}
+.gx-prof button{flex:1 1 0;min-width:0;min-height:64px;padding:8px 2px;font-size:11px;letter-spacing:-.2px;white-space:nowrap;gap:5px;border-radius:12px}
+.gx-prof button svg{width:24px;height:24px}
+#v-game{--gxs:23px}
+.gx-sub{padding:10px 34px 10px 4px;gap:4px}.gx-tag{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gx-hero .sub-en{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gx-ctl{gap:10px}.gx-pow{width:104px;height:104px}.gx-pow svg{width:38px;height:38px}.gx-pow span{font-size:17px}
+.gx-tiles{gap:8px}
+.gx-tiles button{min-height:52px;gap:4px;padding:5px 4px 5px 6px}
+.gx-tiles .ic{width:21px;height:21px}
+.gx-tiles small{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gx-tiles b{font-size:11.5px;letter-spacing:-.2px}
+.gx-tiles .chev{width:14px;height:14px}
+.gx-row{gap:10px;padding:10px 12px}.gx-ri{width:42px;height:42px}.gx-ri svg{width:26px;height:26px}
+.gx-rt b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gx-rt small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gx-tg{width:52px;height:30px}.gx-tg::after{width:24px;height:24px}.gx-tg:checked::after{left:25px}
+.gx-h{font-size:15px;margin:16px 2px 9px}
+.gx-more{gap:6px}.gx-more button{font-size:9.5px;letter-spacing:-.4px;overflow:hidden;white-space:nowrap;min-height:72px;padding:9px 1px 7px}.gx-more button svg{width:26px;height:26px}
 body.dark-game .sub-box{background:#0a0a0a;border-color:#222}
 body.dark-game .sub-en{color:#8a8a8a}
 body.dark-game nav{background:#0a0a0a;box-shadow:0 -1px 0 #1d1d1d}
@@ -401,22 +487,44 @@ body.dark-game nav .center span{background:#1d1d1d;box-shadow:0 0 0 6px #0a0a0a,
 
   <!-- GAME MODE -->
   <section class="view" id="v-game">
-    <div class="ghead"><button class="ib" data-go="home" aria-label="กลับ"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b class="gtitle">GAME MODE</b><span class="geng" id="gmEng"></span><span class="glive" id="gmLive">● OFF</span></div>
-    <div class="gprof" id="gmProf" role="group" aria-label="ชุดเกม"></div>
-    <div class="ghud" aria-live="polite"><span class="sub-en" id="gmEn">ภาษาอังกฤษที่ได้ยินจะขึ้นตรงนี้</span><span class="sub-th" id="gmTh">คำแปลไทยจะขึ้นตรงนี้</span><button class="gtv" id="gmTv" aria-label="ซับตัวใหญ่เต็มจอ">⛶</button></div>
-    <div class="gwave" id="gmWave" aria-hidden="true"></div>
-    <div class="gctl">
-      <button class="orb" id="gmBtn" aria-label="เริ่มหรือหยุดเกมโหมด">เริ่มฟัง</button>
-      <div class="gtiles">
-        <button data-open="gmMode"><small>โหมด</small><b id="tMode">⚡ ทันที</b></button>
-        <button data-open="gmVoice"><small>เสียงพากย์</small><b id="tVoice">เสียงเครื่อง</b></button>
-        <button data-open="gmSlang"><small>สไตล์</small><b id="tSlang">วัยรุ่น</b></button>
-        <button data-open="gmOut"><small>ฟังจาก · ได้</small><b id="tOut">ไมค์ · เสียง+ซับ</b></button>
+    <div class="gx-head">
+      <img class="gx-ctrl" src="img/ctrl.webp" alt="" aria-hidden="true">
+      <div class="gx-top"><button class="gx-back" data-go="home" aria-label="กลับ"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <span class="gx-logo" aria-label="DEN">DEN<svg width="44" height="10" viewBox="0 0 44 10" aria-hidden="true"><path d="M2 8C14 2 28 1 42 2" stroke="#39E68A" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span></div>
+      <button class="gx-sw" id="gmSw" role="switch" aria-checked="false" aria-label="เปิดหรือปิดโหมดเกม"><span class="gx-swl">โหมดเกม</span><span class="gx-swt"><i></i><b>OFF</b></span></button>
+      <div class="gx-title"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 4.9 6l-.9 4.2a2.4 2.4 0 0 1-4.2 1L15 16H9l-1.8 2.2a2.4 2.4 0 0 1-4.2-1L2.1 13A5 5 0 0 1 7 7z"/><path d="M7 10v4M5 12h4"/><circle cx="15.5" cy="11" r="1" fill="currentColor"/><circle cx="17.5" cy="13" r="1" fill="currentColor"/></svg><div><h1>Game Mode</h1><p>แปลภาษาในเกมแบบเรียลไทม์</p></div></div>
+    </div>
+    <div class="gx-prof" id="gmProf" role="group" aria-label="ชุดเกม"></div>
+    <div class="gx-hero" aria-live="polite">
+      <div class="gx-art" style="background-image:url(img/art.webp)" aria-hidden="true"></div>
+      <div class="gx-sub"><span class="gx-tag" id="gmTag">แปลภาษาในเกมได้ทันที</span><span class="sub-th" id="gmTh">คำแปลจะขึ้นตรงนี้</span><span class="sub-en" id="gmEn">รองรับเกม PC / คอนโซล / มือถือ</span></div>
+      <button class="gx-fs" id="gmTv" aria-label="ซับตัวใหญ่เต็มจอ"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5"/></svg></button>
+    </div>
+    <div class="gx-ctl">
+      <button class="gx-pow" id="gmBtn" aria-label="เริ่มหรือหยุดแปล"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg><span id="gmBtnT">เริ่มแปล</span></button>
+      <div class="gx-tiles">
+        <button data-pick="mode"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="#F2C94C" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span><small>โหมดแปล</small><b id="tMode">ทันที (Realtime)</b></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <button data-pick="pos"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 8V4h4M17 4h4v4M21 16v4h-4M7 20H3v-4"/><circle cx="12" cy="12" r="3"/></svg><span><small>ตำแหน่งคำแปล</small><b id="tPos">ด้านบนกลาง</b></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <button data-pick="style"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="7" y="3" width="14" height="14" rx="1.5"/><path d="M3 7v14h14"/><path d="M11 13l3-7 3 7M12.2 10.5h3.6"/></svg><span><small>สไตล์คำแปล</small><b id="tSlang">ธรรมชาติ/เล่นเกม</b></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <button data-pick="pair"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span><small>จับคู่ภาษา</small><b id="tOut">EN → ไทย</b></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       </div>
     </div>
-    <div class="gfloat"><label class="check"><input type="checkbox" id="gmFloat">ซับลอยทับแอปอื่น (ยูทูบ สตรีม เกมในมือถือ)</label><span class="note-s" id="gmFloatInfo">ปิดจอหรือสลับแอปแล้วก็ยังแปลต่อ</span></div>
-    <div class="gfeed" id="gmLog"><span class="note-s">ประวัติการแปลจะขึ้นตรงนี้</span></div>
-    <details class="panel gset" id="gmSet">
+    <label class="gx-row" for="gmFloat"><span class="gx-ri"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 4.9 6l-.9 4.2a2.4 2.4 0 0 1-4.2 1L15 16H9l-1.8 2.2a2.4 2.4 0 0 1-4.2-1L2.1 13A5 5 0 0 1 7 7z"/><path d="M7 10v4M5 12h4"/><circle cx="15.5" cy="11" r="1" fill="currentColor"/><circle cx="17.5" cy="13" r="1" fill="currentColor"/></svg></span><span class="gx-rt"><b>ซ้อนคำแปลบนหน้าจอเกม (Overlay)</b><small id="gmFloatInfo">แสดงคำแปลแบบกล่องลอย ไม่รบกวนการเล่น</small></span><input type="checkbox" id="gmFloat" class="gx-tg"></label>
+    <div class="gx-h"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 1.7-1l2.4 1 2-3.4z"/></svg>การตั้งค่าเพิ่มเติม</div>
+    <div class="gx-more">
+      <button data-more="voice"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>เสียงอ่านคำแปล</button>
+      <button data-more="ocr"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M3 8V4h4M17 4h4v4M21 16v4h-4M7 20H3v-4M8 12h8"/></svg>จับข้อความ (OCR)</button>
+      <button data-more="size"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8.5 16.5l3.5-9 3.5 9M9.8 13.5h4.4"/></svg>ปรับขนาด/ตัวอักษร</button>
+      <button data-more="theme"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2 0-1.6-1.5-2-1.5-3.3 0-1 .8-1.7 2-1.7H17a4 4 0 0 0 4-4c0-4-4-7-9-7z"/><circle cx="7.5" cy="11" r="1.2" fill="currentColor"/><circle cx="10" cy="7" r="1.2" fill="currentColor"/><circle cx="15" cy="7.5" r="1.2" fill="currentColor"/></svg>ธีมกล่องคำแปล</button>
+      <button data-more="adv"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>ตั้งค่าขั้นสูง</button>
+    </div>
+    <div class="gx-hist">
+      <div class="gx-hh"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>ประวัติการแปลล่าสุด</b><button id="gmAll">ดูทั้งหมด ›</button></div>
+      <div class="gfeed" id="gmLog"><span class="note-s">ยังไม่มีประวัติ กดเริ่มแปลได้เลย</span></div>
+    </div>
+    <div class="gwave hidden" id="gmWave" aria-hidden="true"></div>
+    <span class="hidden"><span id="gmLive"></span><span id="gmEng"></span><span id="tVoice"></span><span id="tPos2"></span></span>
+    <details class="panel gset hidden" id="gmSet">
       <summary>⚙ ตั้งค่าเกมโหมด</summary>
       <div class="seg" id="gmMode" role="group" aria-label="รูปแบบการแปล"><button data-m="instant">⚡ ทันที<small>แปลระหว่างพูด ในเครื่อง</small></button><button data-m="ai">แม่นยำ<small>ใช้สมอง AI ดูบทก่อนหน้า</small></button></div>
       <p class="note-s" id="gmMtInfo"></p>
@@ -426,7 +534,7 @@ body.dark-game nav .center span{background:#1d1d1d;box-shadow:0 0 0 6px #0a0a0a,
       <p class="note-s" id="gmSrcInfo"></p>
       <label>สิ่งที่ได้<select id="gmOut"><option value="both">เสียงพากย์ไทย + ซับ</option><option value="voice">เสียงพากย์อย่างเดียว</option><option value="sub">ซับอย่างเดียว (ไม่มีเสียง)</option></select></label>
       <label>เสียงพากย์ไทย<select id="gmVoice" class="vsel"></select></label>
-      <label>สไตล์ภาษา / คำหยาบ<select id="gmSlang"><option value="teen">วัยรุ่น (เชี่ย แม่ง · เรา/แก)</option><option value="rough">ดิบสุด (กู/มึง · ไม่กรอง)</option><option value="mild">สุภาพหน่อย (เวร บ้าเอ๊ย)</option><option value="stars">แบบเดิม (***)</option></select></label>
+      <label>สไตล์ภาษา / คำหยาบ<select id="gmSlang"><option value="teen">วัยรุ่น (เชี่ย แม่ง · เรา/แก)</option><option value="rough">ดิบสุด (กู/มึง · ไม่กรอง)</option><option value="mild">ธรรมชาติ/เล่นเกม (คำหยาบเบาๆ)</option><option value="stars">แบบเดิม (***)</option></select></label>
       <label>สำเนียง / ภาษาถิ่นของคำแปล<select id="gmDial"><option value="central">ภาษากลาง</option><option value="isan">อีสาน (บ่ เฮ็ด แซ่บ เด้อ)</option><option value="south">ใต้ (หรอย หนัด พรือ หร็อก)</option></select></label>
       <p class="note-s">เสียงพากย์ยังเป็นเสียงภาษากลาง ตอนนี้ยังไม่มีเสียงสังเคราะห์สำเนียงอีสานหรือใต้ให้ใช้ แอปจึงเปลี่ยนคำและสำนวนเป็นภาษาถิ่น และปรับจังหวะการพูดให้ใกล้เคียง</p>
       <label class="check hidden" id="gmBtRow"><input type="checkbox" id="gmBt" checked>ใช้ไมค์หูฟัง Bluetooth และให้เสียงไทยออกลำโพงโทรศัพท์</label>
@@ -443,6 +551,8 @@ body.dark-game nav .center span{background:#1d1d1d;box-shadow:0 0 0 6px #0a0a0a,
       </ol></details>
     </details>
     <div class="gtvbox hidden" id="gmTvBox" role="dialog" aria-label="ซับเต็มจอ"><span class="sub-en" id="gmTvEn"></span><span class="sub-th" id="gmTvTh">รอเสียง…</span><small>แตะเพื่อปิด</small></div>
+    <input type="file" id="gmOcrIn" accept="image/*" class="hidden">
+    <div class="gx-sheet hidden" id="gmSheet" role="dialog" aria-modal="true"><div class="gx-sh"><b id="gmShT"></b><div id="gmShL"></div><button class="gx-shx" id="gmShX">ปิด</button></div></div>
   </section>
 
   <!-- REVIEW -->
@@ -566,7 +676,7 @@ body.dark-game nav .center span{background:#1d1d1d;box-shadow:0 0 0 6px #0a0a0a,
     </div>
     </details>
     <details class="srow"><summary><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2457D6" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg><span class="t"><b>เกี่ยวกับ DEN</b><span id="appVer2">เวอร์ชัน 1.0</span></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#68738A" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
-    <div class="panel"><span class="note-s">DEN เวอร์ชัน <b id="appVer">1.0</b> · แอปฝึกพูดและฟังภาษาอังกฤษด้วย AI · สมองในเครื่อง Gemma 4 (LiteRT-LM) · ข้อมูลการเรียนเก็บในเครื่องนี้</span>
+    <div class="panel"><span class="note-s">DEN เวอร์ชัน <b id="appVer">1.1</b> · แอปฝึกพูดและฟังภาษาอังกฤษด้วย AI · สมองในเครื่อง Gemma 4 (LiteRT-LM) · ข้อมูลการเรียนเก็บในเครื่องนี้</span>
       <label>อัปเดตแอป<select id="sUpd"><option value="auto">อัตโนมัติ (โหลดและติดตั้งให้เอง)</option><option value="ask">ถามก่อนอัปเดต</option><option value="off">ไม่ต้องตรวจ</option></select></label>
       <div class="row"><button class="pill" id="updNow">ตรวจหาอัปเดตตอนนี้</button></div>
       <p class="note-s" id="updInfo"></p></div>
@@ -1590,8 +1700,8 @@ function gmModeUI() { setTimeout(gmTiles, 0);
   if (GM.mode === 'instant') i.textContent = !HAS_MT ? 'โหมดทันทีใช้ได้เฉพาะในแอป DEN บน Android' : GM.mt === 'ready' ? 'ตัวแปลในเครื่องพร้อม แปลได้ทันทีแม้ไม่มีเน็ต' : GM.mt === 'downloading' ? 'กำลังโหลดชุดภาษาไทยสำหรับแปลทันที (ประมาณ 30 MB ครั้งเดียว)…' : GM.mt === 'error' ? 'โหลดชุดภาษาไม่สำเร็จ ต่อเน็ตแล้วแตะ "⚡ ทันที" อีกครั้ง' : '';
   else i.textContent = brainReady() ? 'ใช้สมอง AI แปล ช้ากว่าแต่เป็นธรรมชาติกว่า' : 'ยังไม่ได้เปิดสมอง AI ไปที่ ฉัน > สมอง AI ก่อน';
 }
-$('#gmSlang').addEventListener('change', (e) => { S.gmSlang = e.target.value; saveS(); });
-function gmPrepare() { $('#gmSlang').value = S.gmSlang || 'teen'; fillVoices(); if (HAS_MT && GM.mt !== 'ready' && GM.mt !== 'downloading') NATIVE.mtPrepare(gmPair()); gmModeUI(); }
+$('#gmSlang').addEventListener('change', (e) => { S.gmSlang = e.target.value; saveS(); gmTiles(); });
+function gmPrepare() { $('#gmSlang').value = S.gmSlang || 'mild'; fillVoices(); if (HAS_MT && GM.mt !== 'ready' && GM.mt !== 'downloading') NATIVE.mtPrepare(gmPair()); gmModeUI(); }
 $$('#gmMode button').forEach((b) => b.addEventListener('click', () => { GM.mode = b.dataset.m; store.set('gmMode', GM.mode); if (GM.mode === 'instant') GM.mt = GM.mt === 'error' ? 'none' : GM.mt; gmPrepare(); }));
 const BREAK_W = new Set(['and', 'but', 'so', 'because', 'then', 'if', 'when', 'or', 'while', 'after', 'before', 'until', 'which', 'who', 'that', 'we', 'i', 'you', 'they', 'he', 'she', 'let\'s']);
 const SWEAR = [ // [english regex, teen, rough, mild]
@@ -1697,14 +1807,17 @@ const GAMEPROF = {
   gta6: { name: '🎮 GTA 6', ctx: 'GTA 6 (Grand Theft Auto VI): an action crime game set in the state of Leonida and Vice City, with the main characters Lucia and Jason, heists, police chases and wanted levels.',
     keep: ['Lucia', 'Jason', 'Vice City', 'Leonida', 'Port Gellhorn', 'Grassrivers', 'Ambrosia', 'Mount Kalaga', 'Rockstar'],
     terms: { 'wanted level': 'ระดับค่าหัว', 'getaway car': 'รถหลบหนี', 'safe house': 'เซฟเฮาส์', 'safehouse': 'เซฟเฮาส์', 'heist': 'งานปล้น', 'busted': 'โดนจับแล้ว', 'wasted': 'ตายแล้ว', 'mission failed': 'ภารกิจล้มเหลว', 'floor it': 'เหยียบมิด', 'drive-by': 'ยิงจากรถ', 'lose the cops': 'สลัดตำรวจ', 'stash': 'ที่ซ่อนของ', 'the score': 'งานใหญ่' } },
-  stream: { name: '📺 สตรีม/ยูทูบ', ctx: 'a gaming livestream or YouTube video with a streamer talking to chat.',
-    keep: [], terms: { 'chat': 'แชท', 'subscribe': 'กดซับ', 'donation': 'โดเนท', 'clip it': 'คลิปไว้', 'poggers': 'โคตรเจ๋ง', 'gg': 'จีจี', 'let\'s go': 'ไปเลย' } },
-  team: { name: '🎙 แชทเสียงทีม', ctx: 'an online team shooter voice chat with short callouts.',
-    keep: [], terms: { 'one shot': 'เลือดเหลือนิดเดียว', 'push': 'บุก', 'rotate': 'ย้ายจุด', 'flank': 'อ้อมหลัง', 'cover me': 'คุ้มกันที', 'revive me': 'ชุบหน่อย', 'rez me': 'ชุบหน่อย', 'fall back': 'ถอย', 'enemy spotted': 'เจอศัตรู', 'reloading': 'รีโหลด', 'nice shot': 'ยิงสวย', 'camping': 'แคมป์อยู่', 'knocked': 'ล้มแล้ว' } },
-  any: { name: '+ ทั่วไป', ctx: 'speech from a game, video or a person.', keep: [], terms: {} },
+  rpg: { name: 'RPG/เนื้อเรื่อง', ctx: 'a story-driven RPG with cutscenes, quests, characters and fantasy or sci-fi words; keep the drama and emotion of the dialogue.',
+    keep: [], terms: { 'quest': 'เควส', 'side quest': 'เควสรอง', 'main quest': 'เควสหลัก', 'quest complete': 'ภารกิจสำเร็จแล้ว', 'mission updated': 'ภารกิจอัปเดตแล้ว', 'level up': 'เลเวลอัป', 'party': 'ปาร์ตี้', 'boss': 'บอส', 'dungeon': 'ดันเจี้ยน', 'save point': 'จุดเซฟ', 'skill tree': 'ต้นสกิล' } },
+  fps: { name: 'Shooter/FPS', ctx: 'an online team shooter (FPS) with short callouts in voice chat.',
+    keep: [], terms: { 'one shot': 'เลือดเหลือนิดเดียว', 'push': 'บุก', 'rotate': 'ย้ายจุด', 'flank': 'อ้อมหลัง', 'cover me': 'คุ้มกันที', 'revive me': 'ชุบหน่อย', 'rez me': 'ชุบหน่อย', 'fall back': 'ถอย', 'enemy spotted': 'เจอศัตรู', 'reloading': 'รีโหลด', 'nice shot': 'ยิงสวย', 'camping': 'แคมป์อยู่', 'knocked': 'ล้มแล้ว', 'headshot': 'เฮดช็อต' } },
+  online: { name: 'เล่นออนไลน์', ctx: 'online multiplayer voice chat or a streamer talking to chat: casual talk, jokes, greetings and trash talk.',
+    keep: [], terms: { 'chat': 'แชท', 'subscribe': 'กดซับ', 'donation': 'โดเนท', 'clip it': 'คลิปไว้', 'gg': 'จีจี', 'let\'s go': 'ไปเลย', 'carry': 'แบก', 'noob': 'ไอ้กาก', 'lag': 'แลค', 'afk': 'ไม่อยู่หน้าจอ' } },
+  custom: { name: 'เกมของฉัน', ctx: 'a video game.', keep: [], terms: {} },
 };
 function gmGloss() {
-  const p = GAMEPROF[S.gmProf || 'gta6'] || GAMEPROF.any, own = {};
+  const p = GAMEPROF[S.gmProf || 'gta6'] || GAMEPROF.gta6, own = {};
+  if (S.gmProf === 'custom' && S.gmCustom) { p.name = S.gmCustom.name || p.name; p.ctx = S.gmCustom.name ? 'the game ' + S.gmCustom.name + '.' : p.ctx; }
   String(S.gmGloss || '').split('\n').forEach((l) => { const m = l.split('='); if (m.length === 2 && m[0].trim() && m[1].trim()) own[m[0].trim()] = m[1].trim(); });
   return { p, terms: Object.assign({}, p.terms, own) };
 }
@@ -1716,16 +1829,101 @@ function glossPre(en) {
   });
   return en;
 }
+const SLANGL = { mild: 'ธรรมชาติ/เล่นเกม', teen: 'วัยรุ่น', rough: 'ดิบสุด', stars: 'แบบเซ็นเซอร์ (***)' };
+const POSL = { top: 'ด้านบนกลาง', center: 'กลางจอ', bottom: 'ด้านล่าง' };
+const SIZEL = { s: 'เล็ก', m: 'กลาง', l: 'ใหญ่', xl: 'ใหญ่มาก' }, SIZEPX = { s: 20, m: 26, l: 32, xl: 40 };
+const THEMES = { neon: ['นีออนเขียว', '#39E68A', '#7CFF6B'], ice: ['ฟ้าไซเบอร์', '#35C7F4', '#7FE3FF'], pink: ['ชมพูนีออน', '#FF4FA3', '#FF8BC6'], gold: ['ทองเกมเมอร์', '#F2C94C', '#FFE08A'], mono: ['ขาวดำเรียบ', '#BFC7C2', '#FFFFFF'] };
 function gmTiles() {
-  $('#tMode').textContent = GM.mode === 'instant' ? '⚡ ทันที' : '🧠 แม่นยำ';
-  const vs = $('#gmVoice'); $('#tVoice').textContent = vs && vs.selectedOptions[0] ? vs.selectedOptions[0].textContent.replace('★ ', '').split(' · ').slice(0, 2).join(' ') : 'เสียงเครื่อง';
-  const sl = $('#gmSlang'); $('#tSlang').textContent = (sl.selectedOptions[0] ? sl.selectedOptions[0].textContent.split(' (')[0] : 'วัยรุ่น') + ({ isan: ' · อีสาน', south: ' · ใต้' }[S.gmDial] || '');
-  $('#tOut').textContent = SRCL[GM.from || 'en'].th + ' · ' + (GM.src === 'phone' ? 'ในเครื่อง' : 'ไมค์') + ' · ' + ({ both: 'เสียง+ซับ', voice: 'เสียง', sub: 'ซับ' })[GM.out];
+  $('#tMode').textContent = GM.mode === 'instant' ? 'ทันที (Realtime)' : 'แม่นยำ (AI)';
+  $('#tPos').textContent = POSL[S.gmPos || 'top'];
+  $('#tSlang').textContent = SLANGL[S.gmSlang || 'mild'] + ({ isan: ' · อีสาน', south: ' · ใต้' }[S.gmDial] || '');
+  $('#tOut').textContent = ({ en: 'EN', zh: 'จีน', ja: 'ญี่ปุ่น' })[GM.from || 'en'] + ' → ไทย';
   $$('#gmProf button').forEach((b) => b.classList.toggle('on', b.dataset.p === (S.gmProf || 'gta6')));
+  const sw = $('#gmSw'), on = GM.on || GM.waitCap || GM.resuming; sw.classList.toggle('on', !!on); sw.setAttribute('aria-checked', on ? 'true' : 'false'); sw.querySelector('b').textContent = on ? 'ON' : 'OFF';
+  const v = $('#v-game'), t = THEMES[S.gmTheme || 'neon']; v.style.setProperty('--gx', t[1]); v.style.setProperty('--gx2', t[2]); v.style.setProperty('--gxs', SIZEPX[S.gmSize || 'm'] + 'px');
+  if (NATIVE && NATIVE.overlayStyle) NATIVE.overlayStyle(S.gmPos || 'top', SIZEPX[S.gmSize || 'm'] * 0.75, t[2]);
+}
+// bottom-sheet picker
+function gmPick(title, opts, cur, onPick) {
+  $('#gmShT').textContent = title; const L = $('#gmShL'); L.textContent = '';
+  opts.forEach((o) => {
+    const b = el('button', 'op' + (o.v === cur ? ' on' : ''));
+    if (o.color) { const sw = el('span', 'sw'); sw.style.background = o.color; b.appendChild(sw); }
+    const t = el('span'); t.appendChild(document.createTextNode(o.label)); if (o.sub) t.appendChild(el('small', null, o.sub)); b.appendChild(t);
+    if (o.v === cur) b.appendChild(el('i', null, '✓'));
+    b.addEventListener('click', () => { $('#gmSheet').classList.add('hidden'); onPick(o.v); gmTiles(); });
+    L.appendChild(b);
+  });
+  $('#gmSheet').classList.remove('hidden');
+}
+function gmOpenAdv(id) { const d = $('#gmSet'); d.classList.remove('hidden'); d.open = true; const t = id && $('#' + id); setTimeout(() => { (t || d).scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 60); }
+const PICKS = {
+  mode: () => gmPick('โหมดแปล', [{ v: 'instant', label: '⚡ ทันที (Realtime)', sub: 'แปลระหว่างพูด ในเครื่อง ไม่ต้องใช้เน็ต' }, { v: 'ai', label: '🧠 แม่นยำ (AI)', sub: 'สมอง AI ดูบทก่อนหน้า เป็นธรรมชาติกว่าแต่ช้ากว่า' }], GM.mode, (v) => { GM.mode = v; store.set('gmMode', v); gmPrepare(); }),
+  pos: () => gmPick('ตำแหน่งคำแปล (กล่องลอยบนหน้าจอ)', Object.entries(POSL).map(([v, label]) => ({ v, label })), S.gmPos || 'top', (v) => { S.gmPos = v; saveS(); }),
+  style: () => gmPick('สไตล์คำแปล', Object.entries(SLANGL).map(([v, label]) => ({ v, label, sub: { mild: 'แปลลื่นๆ แบบคนเล่นเกม คำหยาบเบาลง', teen: 'เชี่ย แม่ง · เรา/แก', rough: 'กู/มึง ไม่กรองคำหยาบ', stars: 'คำหยาบเป็น ***' }[v] })), S.gmSlang || 'mild', (v) => { S.gmSlang = v; saveS(); $('#gmSlang').value = v; }),
+  pair: () => gmPick('จับคู่ภาษา', [{ v: 'en', label: '🇺🇸 EN → ไทย' }, { v: 'zh', label: '🇨🇳 จีน → ไทย' }, { v: 'ja', label: '🇯🇵 ญี่ปุ่น → ไทย' }], GM.from, (v) => { GM.from = S.gmFrom = v; saveS(); $('#gmFrom').value = v; GM.mt = 'none'; gmPrepare(); if (GM.on) toast('หยุดแล้วเริ่มแปลใหม่เพื่อเปลี่ยนภาษา'); }),
+};
+const MORE = {
+  voice: () => gmPick('เสียงอ่านคำแปล', [{ v: 'both', label: '🔊 เสียงพากย์ + ซับ' }, { v: 'voice', label: '🎧 เสียงพากย์อย่างเดียว' }, { v: 'sub', label: '💬 ซับอย่างเดียว (ไม่มีเสียง)' }, { v: 'more', label: 'เลือกเสียงพากย์ ความเร็ว ชาย/หญิง ภาษาถิ่น…' }], GM.out, (v) => { if (v === 'more') { gmOpenAdv('gmVoice'); return; } GM.out = S.gmOut = v; saveS(); $('#gmOut').value = v; }),
+  size: () => gmPick('ปรับขนาดตัวอักษรคำแปล', Object.entries(SIZEL).map(([v, label]) => ({ v, label: label + ' (' + SIZEPX[v] + ')' })), S.gmSize || 'm', (v) => { S.gmSize = v; saveS(); }),
+  theme: () => gmPick('ธีมกล่องคำแปล', Object.entries(THEMES).map(([v, t]) => ({ v, label: t[0], color: 'linear-gradient(135deg,' + t[1] + ',' + t[2] + ')' })), S.gmTheme || 'neon', (v) => { S.gmTheme = v; saveS(); }),
+  adv: () => gmOpenAdv(),
+  ocr: () => { if (!NATIVE || !NATIVE.ocr) { toast('จับข้อความใช้ได้ในแอป DEN บน Android'); return; } $('#gmOcrIn').click(); },
+};
+const ocrWait = {}; let ocrN = 0;
+DENBus.on('ocr', (ev) => { const p = ocrWait[ev.id]; if (!p) return; delete ocrWait[ev.id]; if (ev.ok) p.res(ev.lines || []); else p.rej({ code: 'ocr', message: ev.text }); });
+async function gmOcrFile(file) {
+  if (!file) return;
+  $('#gmShT').textContent = 'กำลังอ่านข้อความในภาพ…'; $('#gmShL').textContent = ''; $('#gmSheet').classList.remove('hidden');
+  try {
+    const b64 = await blobToB64(file);
+    const lines = await new Promise((res, rej) => { const id = 'o' + (++ocrN); ocrWait[id] = { res, rej }; NATIVE.ocr(id, b64, GM.from); });
+    const L = $('#gmShL'); $('#gmShT').textContent = lines.length ? 'ข้อความในภาพ (' + lines.length + ' บรรทัด)' : 'ไม่พบข้อความในภาพ';
+    for (const ln of lines.slice(0, 30)) {
+      const row = el('div', 'op'), t = el('span'); t.append(document.createTextNode(ln), el('small', null, 'กำลังแปล…')); row.appendChild(t); L.appendChild(row);
+      try { const th = await (HAS_MT ? mtTranslate(GM.from === 'en' ? glossPre(ln) : ln, gmPair()) : withTimeout(callAI('Translate into natural Thai, answer with the Thai only: ' + ln, { modelTier: 'quick' }).then((r) => r.text), 20000));
+        t.querySelector('small').textContent = dialectTh(slangTh(ln, String(th), S.gmSlang || 'mild'), S.gmDial || 'central'); GM.hist.push({ en: ln, th }); gmLogAdd(ln, String(th)); }
+      catch (e) { t.querySelector('small').textContent = 'แปลไม่สำเร็จ'; }
+    }
+  } catch (e) { $('#gmShT').textContent = 'อ่านข้อความไม่สำเร็จ ลองรูปที่ชัดขึ้น'; }
+}
+$('#gmOcrIn').addEventListener('change', (e) => { gmOcrFile(e.target.files[0]); e.target.value = ''; });
+function gmCustom() {
+  $('#gmShT').textContent = 'เพิ่มเกมของคุณ'; const L = $('#gmShL'); L.textContent = '';
+  const inp = el('input'); inp.type = 'text'; inp.placeholder = 'ชื่อเกม เช่น Elden Ring'; inp.value = (S.gmCustom && S.gmCustom.name) || '';
+  inp.style.cssText = 'width:100%;border:1px solid #233128;background:#121a15;color:#fff;border-radius:12px;padding:12px;font-size:16px;margin-bottom:10px';
+  const ok = el('button', 'op', 'บันทึก แล้วใส่คำเฉพาะของเกม'); ok.style.justifyContent = 'center';
+  ok.addEventListener('click', () => {
+    S.gmCustom = { name: inp.value.trim() || 'เกมของฉัน' }; S.gmProf = 'custom'; saveS(); renderProf(); gmTiles();
+    $('#gmSheet').classList.add('hidden'); toast('เพิ่ม "' + S.gmCustom.name + '" แล้ว'); gmOpenAdv('gmGloss');
+  });
+  L.append(inp, ok); $('#gmSheet').classList.remove('hidden'); setTimeout(() => inp.focus(), 50);
+}
+const PROFICON = {
+  gta6: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M7 7h10a5 5 0 0 1 4.9 6l-.9 4.2a2.4 2.4 0 0 1-4.2 1L15 16H9l-1.8 2.2a2.4 2.4 0 0 1-4.2-1L2.1 13A5 5 0 0 1 7 7z"/><path d="M7 10v4M5 12h4"/><circle cx="15.5" cy="11" r="1" fill="currentColor"/><circle cx="17.5" cy="13" r="1" fill="currentColor"/></svg>',
+  rpg: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4l-9 9M20 4h-4l-9 9M20 4v4l-9 9M7 13l4 4M6 16l2 2M4 20l3-3"/></svg>',
+  fps: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>',
+  online: '<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="3.2"/><circle cx="5.5" cy="9.5" r="2.4"/><circle cx="18.5" cy="9.5" r="2.4"/><path d="M6.5 20c0-3.6 2.5-6 5.5-6s5.5 2.4 5.5 6zM1 19c0-2.6 1.6-4.4 3.8-4.6A7.6 7.6 0 0 0 4.6 19zM23 19c0-2.6-1.6-4.4-3.8-4.6a7.6 7.6 0 0 1 .2 4.6z"/></svg>',
+  custom: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.5-4 6-.7z"/></svg>',
+  add: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg>',
+};
+function renderProf() {
+  const pr = $('#gmProf'); pr.textContent = '';
+  const add = (k, name, fn) => { const b = el('button'); b.dataset.p = k; b.innerHTML = PROFICON[k] || PROFICON.custom; b.appendChild(el('span', null, name)); b.addEventListener('click', fn); pr.appendChild(b); };
+  ['gta6', 'rpg', 'fps', 'online'].forEach((k) => add(k, GAMEPROF[k].name.replace('🎮 ', ''), () => { S.gmProf = k; saveS(); gmTiles(); toast('ชุดคำ: ' + GAMEPROF[k].name.replace('🎮 ', '')); }));
+  if (S.gmCustom) add('custom', S.gmCustom.name, () => { S.gmProf = 'custom'; saveS(); gmTiles(); });
+  add('add', '+ เพิ่มเกม', gmCustom);
 }
 GM.out = S.gmOut || 'both'; GM.src = S.gmSrc || 'mic';
 (function initGameUI() {
-  const pr = $('#gmProf'); Object.entries(GAMEPROF).forEach(([k, v]) => { const b = el('button', null, v.name); b.dataset.p = k; b.addEventListener('click', () => { S.gmProf = k; saveS(); gmTiles(); toast('ชุดคำ: ' + v.name); }); pr.appendChild(b); });
+  renderProf();
+  $$('.gx-tiles button').forEach((b) => b.addEventListener('click', () => PICKS[b.dataset.pick]()));
+  $$('.gx-more button').forEach((b) => b.addEventListener('click', () => MORE[b.dataset.more]()));
+  $('#gmShX').addEventListener('click', () => $('#gmSheet').classList.add('hidden')); $('#gmSheet').addEventListener('click', (e) => { if (e.target.id === 'gmSheet') $('#gmSheet').classList.add('hidden'); });
+  $('#gmSw').addEventListener('click', () => $('#gmBtn').click());
+  $('#gmAll').addEventListener('click', () => { const g = $('#gmLog'); g.classList.toggle('short'); $('#gmAll').textContent = g.classList.contains('short') ? 'ดูทั้งหมด ›' : 'ย่อ ‹'; });
+  $('#gmLog').classList.add('short');
+  $('#gmSlang').value = S.gmSlang || 'mild';
   const w = $('#gmWave'); for (let i = 0; i < 24; i++) w.appendChild(el('i'));
   $('#gmOut').value = GM.out; $('#gmSrc').value = GM.src; $('#gmGloss').value = S.gmGloss || ''; $('#gmFloat').checked = !!S.gmFloat;
   $('#gmFrom').value = GM.from; $('#gmGender').checked = S.gmGender !== false;
@@ -1742,7 +1940,6 @@ GM.out = S.gmOut || 'both'; GM.src = S.gmSrc || 'mic';
     if (S.gmFloat && !NATIVE.canOverlay()) { NATIVE.askOverlay(); toast('เปิด "แสดงทับแอปอื่น" ให้ DEN แล้วกดย้อนกลับมา'); }
     if (GM.on) NATIVE.overlay(S.gmFloat);
   });
-  $$('.gtiles button').forEach((b) => b.addEventListener('click', () => { const d = $('#gmSet'); d.open = true; const t = $('#' + b.dataset.open); setTimeout(() => { t.scrollIntoView({ block: 'center', behavior: 'smooth' }); if (t.focus) t.focus(); }, 60); }));
   $('#gmTv').addEventListener('click', () => { $('#gmTvBox').classList.remove('hidden'); });
   $('#gmTvBox').addEventListener('click', () => $('#gmTvBox').classList.add('hidden'));
   gmSrcInfo(); gmTiles();
@@ -1754,14 +1951,10 @@ function gmSrcInfo() {
 window.gmEngine = (ev) => {
   const e = $('#gmEng'); if (!e) return;
   e.classList.toggle('on', ev.mode === 'stream');
-  e.textContent = ev.mode === 'stream' ? 'ฟังต่อเนื่อง' : 'ฟังมาตรฐาน';
+  e.textContent = ev.mode === 'stream' ? 'ฟังต่อเนื่อง' : 'ฟังมาตรฐาน'; if (GM.on) $('#gmTag').textContent = '● LIVE · ' + e.textContent;
   if (ev.why === 'lang') toast('เครื่องกำลังโหลดชุดภาษาสำหรับฟังแบบต่อเนื่อง ระหว่างนี้ใช้แบบมาตรฐานก่อน');
 };
-window.gmLevel = (v) => {
-  if (!GM.on) return; const bars = $('#gmWave').children; if (!bars.length) return;
-  for (let i = 0; i < bars.length - 1; i++) bars[i].style.height = bars[i + 1].style.height || '6%';
-  bars[bars.length - 1].style.height = Math.max(6, Math.round(v * 100)) + '%';
-};
+window.gmLevel = (v) => { if (GM.on) $('#gmBtn').style.setProperty('--lv', Math.min(1, v * 1.4).toFixed(2)); };
 DENBus.on('game', (ev) => {
   const st = ev.state;
   if ((st === 'mic_on' || st === 'mic_classic') && GM.waitCap) { GM.waitCap = false; gmListen(); }
@@ -1773,9 +1966,11 @@ DENBus.on('game', (ev) => {
 });
 function gmStopAll() { GM.on = false; GM.resuming = false; if (mic) dict.stop().catch(() => {}); gmBt(false); if (NATIVE && NATIVE.gameStop) NATIVE.gameStop(); gmSetUI(); }
 function gmSetUI() {
-  const b = $('#gmBtn'); b.classList.toggle('live', GM.on || GM.waitCap); b.textContent = GM.waitCap ? 'รออนุญาต…' : GM.on ? 'กำลังฟัง แตะหยุด' : 'เริ่มฟัง';
+  const b = $('#gmBtn'); b.classList.toggle('live', GM.on || GM.waitCap); $('#gmBtnT').textContent = GM.waitCap ? 'รอสักครู่…' : GM.on ? 'หยุดแปล' : 'เริ่มแปล';
   const lv = $('#gmLive'); lv.classList.toggle('on', GM.on); lv.textContent = GM.on ? '● LIVE' : '● OFF';
-  if (!GM.on) [...$('#gmWave').children].forEach((x) => { x.style.height = '6%'; });
+  $('#gmTag').textContent = GM.on ? '● LIVE · ' + ($('#gmEng').textContent || 'กำลังฟัง') : 'แปลภาษาในเกมได้ทันที';
+  if (!GM.on) b.style.setProperty('--lv', 0);
+  gmTiles();
 }
 function gmListen() {
   GM.done = 0;
@@ -1837,7 +2032,7 @@ async function gmTranslate(en, g) {
     catch (e) { if (!brainReady()) throw { code: 'mt_fail' }; }
   }
   const ctx = GM.hist.slice(-3).map((h) => h.en).join(' / ');
-  const sl = S.gmSlang || 'teen';
+  const sl = S.gmSlang || 'mild';
   const tone = sl === 'rough' ? ' Speak like rough Thai gamer friends: use กู/มึง, no polite particles, translate swear words into real Thai swear words (เหี้ย, สัส, แม่ง). Never censor with asterisks.'
     : sl === 'teen' ? ' Sound like a Thai teenager talking with friends: use เรา/แก, no ครับ/ค่ะ, translate swear words into casual Thai slang (เชี่ย, แม่ง, ชิบหาย). Never censor with asterisks.'
     : sl === 'mild' ? ' Soften swear words into mild Thai (เวร, บ้าเอ๊ย, ให้ตายสิ).' : '';
@@ -1858,7 +2053,7 @@ async function gmWork() {
   const t0 = performance.now();
   try {
     const r = await gmTranslate(batch, g);
-    const sl = S.gmSlang || 'teen';
+    const sl = S.gmSlang || 'mild';
     const th = genderTh(dialectTh(slangTh(batch, String(r.th || '').replace(/^["“'\s]+|["”'\s]+$/g, '').trim(), sl), S.gmDial || 'central'), g, sl);
     if (th) {
       const ms = Math.round(performance.now() - t0);
@@ -1874,9 +2069,10 @@ async function gmWork() {
 }
 function gmLogAdd(en, th, g) {
   const box = $('#gmLog'); if (GM.hist.length === 1) box.textContent = '';
-  const sec = Math.max(0, Math.round((Date.now() - (GM.t0 || Date.now())) / 1000)), r = el('div'), sp = el('span');
+  const r = el('div'), gi = el('span', 'gi'), sp = el('span');
+  gi.innerHTML = PROFICON[S.gmProf === 'custom' ? 'custom' : (S.gmProf || 'gta6')] || PROFICON.gta6; gi.querySelector('svg').setAttribute('width', '20'); gi.querySelector('svg').setAttribute('height', '20');
   if (g) sp.appendChild(el('i', 'gsex ' + g, g === 'M' ? '♂' : '♀')); sp.appendChild(document.createTextNode(th));
-  r.append(el('small', null, Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0')), sp, el('em', null, en)); box.prepend(r);
+  r.append(gi, el('em', null, en), el('span', 'ar', '→'), sp, el('small', null, hhmm())); box.prepend(r);
   while (box.children.length > 30) box.lastChild.remove();
 }
 
