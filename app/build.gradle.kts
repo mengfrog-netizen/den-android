@@ -13,6 +13,7 @@ android {
         targetSdk = 35
         versionCode = 7
         versionName = "0.5"
+        ndk { abiFilters += "arm64-v8a" } // modern phones only; keeps the APK small
     }
 
     // Fixed debug key so every GitHub build can install over the previous one.
