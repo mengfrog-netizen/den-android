@@ -189,6 +189,70 @@ details.panel summary{font-weight:700;cursor:pointer;min-height:28px}
 .hidden{display:none!important}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:150px;background:#17213B;color:#fff;padding:10px 16px;border-radius:14px;font-size:14px;max-width:90vw;z-index:9;box-shadow:0 6px 20px rgba(0,0,0,.35)}
 @media (prefers-reduced-motion:reduce){.live-on .wave i{animation:none}}
+/* ---------- chat v2 (approved mock) ---------- */
+.call .wrap{background:radial-gradient(120% 55% at 50% -10%,#3D6BE0 0%,rgba(61,107,224,0) 60%),linear-gradient(180deg,#14348F 0%,#0E2468 45%,#0B1D4A 100%)}
+.chead{display:flex;align-items:center;gap:10px;padding:12px 14px 10px}
+.ib2{width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center;flex:none}
+.ib2.on{background:#fff;color:var(--blue)}
+.cav{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#fff,#C9D9FF);display:grid;place-items:center;flex:none;position:relative;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.cav i{position:absolute;right:0;bottom:0;width:12px;height:12px;border-radius:50%;border:2px solid #14348F;background:#8A95AD}
+.cav.live i{background:var(--green)}
+.who{flex:1;min-width:0;line-height:1.25}.who b{font-size:18px;display:flex;align-items:center;gap:6px}.who small{display:block;font-size:12.5px;color:#C9D7F7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scen{display:flex;gap:8px;padding:0 14px 10px;overflow-x:auto;flex:none;scrollbar-width:none}.scen::-webkit-scrollbar{display:none}
+.scen button{flex:none;padding:7px 13px;border-radius:999px;font-size:13.5px;color:#fff;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);min-height:36px}
+.scen button.on{background:#fff;color:#102B70;font-weight:700;border-color:#fff}
+.log{padding:6px 14px 10px;gap:12px}
+.line{display:flex;gap:8px;align-items:flex-end;max-width:92%}
+.line.me{align-self:flex-end;flex-direction:row-reverse}
+.bot{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#fff,#C9D9FF);display:grid;place-items:center;flex:none;box-shadow:none;margin-bottom:18px}
+.bot svg{width:22px;height:22px}
+.bub{padding:10px 14px;border-radius:20px;font-size:15.5px;box-shadow:0 4px 12px rgba(0,0,0,.18);gap:0}
+.ai .bub{background:#fff;color:var(--ink);border-radius:20px;border-bottom-left-radius:6px}
+.me .bub{background:linear-gradient(135deg,#4A8BFF,#2F6BEF);border:0;border-radius:20px;border-bottom-right-radius:6px}
+.bub .en{font-size:15.5px;line-height:1.45}
+.bub .th{display:block;font-size:13px;color:#68738A;margin-top:6px;padding-top:6px;border-top:1px solid #E6EBF5}
+.bub .row{margin-top:8px}.bub .pill{min-height:30px;padding:4px 11px;font-size:12px}
+.meta{font-size:11px;color:#9FB2E0;margin:3px 4px 0}.me .meta{text-align:right}
+.log .card{margin-left:38px;max-width:84%;border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.log .card.fix{background:#FFF6E8}
+.typing,.words{margin-left:38px}
+.dock{padding:6px 14px calc(14px + env(safe-area-inset-bottom));gap:10px;background:linear-gradient(180deg,rgba(11,29,74,0),#0B1D4A 28%)}
+.quick{padding:0;gap:8px}.quick button{min-height:36px;padding:6px 12px;font-size:13px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14)}
+.cbar{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:28px;padding:5px 5px 5px 6px}
+.cbar textarea{flex:1;border:0;background:transparent;color:#fff;font-size:16px;resize:none;height:40px;max-height:110px;padding:9px 4px;outline:none}
+.cbar textarea::placeholder{color:rgba(255,255,255,.62)}
+.cbar.off{opacity:.5}
+.cic{width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:#fff;display:grid;place-items:center;flex:none}
+.csend{background:var(--blue)}
+.micz{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.lseg{justify-self:start;display:flex;background:rgba(255,255,255,.1);border-radius:999px;padding:3px}
+.lseg button{border:0;background:transparent;color:#C9D7F7;font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px;min-height:34px}
+.lseg button.on{background:#fff;color:#102B70}
+.bigmic{width:72px;height:72px;background:radial-gradient(circle at 35% 30%,#6EA4FF,#2457D6 70%);box-shadow:0 0 0 7px rgba(53,199,244,.16),0 0 0 15px rgba(53,199,244,.07),0 10px 24px rgba(0,0,0,.45)}
+.hint{font-size:12px;color:#9FB2E0;margin-top:-4px}
+.hero{margin:14px 0 4px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.hero .bigav{width:112px;height:112px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#fff,#B9CDFF);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(53,199,244,.12),0 0 0 22px rgba(53,199,244,.06),0 14px 30px rgba(0,0,0,.35)}
+.hero h2{margin:10px 0 0;font-size:22px}.hero p{margin:0;color:#C9D7F7;font-size:14px;max-width:290px}
+.setup{background:#fff;color:var(--ink);border-radius:22px;padding:16px;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.setup b{font-size:16px}.step{display:flex;gap:10px;align-items:center;font-size:14px;color:#3B4660;margin-top:10px}
+.step .n{width:24px;height:24px;border-radius:50%;background:var(--sky);color:var(--blue);font-weight:700;font-size:12.5px;display:grid;place-items:center;flex:none}
+.setup .btn{width:100%;margin-top:14px}.setup .alt{display:block;width:100%;margin-top:6px;border:0;background:transparent;color:var(--blue);font-weight:600;font-size:13px;min-height:40px}
+/* ---------- game mode: black theme ---------- */
+body.dark-game{background:#000}
+body.dark-game .bg{background:#000}
+body.dark-game #v-game .panel{background:#111;color:#EDEDED;box-shadow:none;border:1px solid #222}
+body.dark-game #v-game .note-s,body.dark-game #v-game ol.how{color:#A0A0A0}
+body.dark-game #v-game .glog div{background:#1a1a1a}
+body.dark-game #v-game input{accent-color:#39E68A}
+body.dark-game #v-game p{color:#9a9a9a!important}
+body.dark-game .orb{background:radial-gradient(circle at 35% 30%,#3a3a3a,#050505 70%);box-shadow:0 0 0 12px rgba(57,230,138,.10),0 0 0 26px rgba(57,230,138,.05),0 14px 40px rgba(0,0,0,.8);border:1px solid #2a2a2a}
+body.dark-game .orb.live{background:radial-gradient(circle at 35% 30%,#2f2f2f,#000 70%);box-shadow:0 0 0 12px rgba(57,230,138,.28),0 0 0 26px rgba(57,230,138,.12),0 0 40px rgba(57,230,138,.45);color:#39E68A}
+body.dark-game .sub-box{background:#0a0a0a;border-color:#222}
+body.dark-game .sub-en{color:#8a8a8a}
+body.dark-game nav{background:#0a0a0a;box-shadow:0 -1px 0 #1d1d1d}
+body.dark-game nav button{color:#8a8a8a}body.dark-game nav button[aria-current=page]{color:#fff}
+body.dark-game nav .center span{background:#1d1d1d;box-shadow:0 0 0 6px #0a0a0a,0 0 18px rgba(57,230,138,.35)}
+
 </style>
 </head>
 <body>
@@ -416,41 +480,41 @@ details.panel summary{font-weight:700;cursor:pointer;min-height:28px}
       <input type="file" id="impIn" accept="application/json,.json" class="hidden">
     </div>
     </details>
-    <details class="srow"><summary><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2457D6" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg><span class="t"><b>เกี่ยวกับ DEN</b><span>เวอร์ชัน 0.2</span></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#68738A" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
-    <div class="panel"><span class="note-s">DEN เวอร์ชัน 0.2 · แอปฝึกพูดและฟังภาษาอังกฤษด้วย AI · สมองในเครื่อง Gemma 4 (LiteRT-LM) · ข้อมูลการเรียนเก็บในเครื่องนี้</span></div>
+    <details class="srow"><summary><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2457D6" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg><span class="t"><b>เกี่ยวกับ DEN</b><span>เวอร์ชัน 0.3</span></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#68738A" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
+    <div class="panel"><span class="note-s">DEN เวอร์ชัน 0.3 · แอปฝึกพูดและฟังภาษาอังกฤษด้วย AI · สมองในเครื่อง Gemma 4 (LiteRT-LM) · ข้อมูลการเรียนเก็บในเครื่องนี้</span></div>
     </details>
   </section>
 </div>
 
 <!-- CHAT -->
-<div class="call hidden" id="call" role="dialog" aria-modal="true" aria-label="คุยกับ AI ฝรั่ง">
+<div class="call hidden" id="call" role="dialog" aria-modal="true" aria-label="คุยกับ AI">
   <div class="wrap">
     <div class="chead">
-      <button class="ib" id="callBack" aria-label="กลับ"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button>
-      <div class="who"><b id="chatTitle">คุยกับ AI</b><small><i class="dot"></i><span id="status">ออนไลน์ · พร้อมสนทนา</span></small></div>
-      <button class="round" id="spkToggle" aria-label="เปิด/ปิดเสียงพูดอัตโนมัติ"></button>
-      <button class="round" id="setToggle" aria-label="ตั้งค่าการคุย"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button>
+      <button class="ib2" id="callBack" aria-label="กลับ"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span class="cav" id="cav" aria-hidden="true"></span>
+      <div class="who"><b><span id="chatTitle">Alex</span> <span id="flag"></span></b><small id="status">ออนไลน์</small></div>
+      <button class="ib2" id="spkToggle" aria-label="เปิด/ปิดเสียงพูดอัตโนมัติ"></button>
+      <button class="ib2" id="setToggle" aria-label="ตั้งค่าการคุย"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button>
     </div>
     <div class="csets hidden" id="csets">
       <div class="chips" id="accChips" style="padding-bottom:0"></div>
       <div class="chips" style="padding-bottom:0"><button class="chip" id="thToggle">แสดงคำแปลใต้ประโยค</button><button class="chip" id="qSlow">ขอให้พูดช้าลง</button><button class="chip" id="qTopic">เปลี่ยนเรื่องคุย</button></div>
     </div>
+    <div class="scen" id="scenChat"></div>
     <div class="log" id="log" aria-live="polite"></div>
-    <div class="quick" id="quick"></div>
     <div class="dock" id="dock">
-      <div class="textrow" id="textRow">
-        <button class="round" id="imgBtn" aria-label="ส่งรูปให้ AI ดู"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-10 9"/></svg></button>
+      <div class="quick" id="quick"></div>
+      <div class="cbar" id="textRow">
+        <button class="cic" id="imgBtn" aria-label="ส่งรูปให้ AI ดู"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-10 9"/></svg></button>
         <textarea id="chatIn" rows="1" placeholder="พิมพ์ข้อความ..." aria-label="ข้อความ"></textarea>
-        <button class="send" id="chatSend" aria-label="ส่ง"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12l16-8-6 16-2-6z"/></svg></button>
+        <button class="cic csend" id="chatSend" aria-label="ส่ง"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12l16-8-6 16-2-6z"/></svg></button>
       </div>
-      <div class="voice">
-        <button class="chip" id="micLangChip" style="justify-self:start;min-height:40px;padding:4px 12px;font-size:13px"></button>
-        <div class="micmid"><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-        <button class="bigmic" id="chatMic" aria-label="กดแล้วพูด"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
-        <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+      <div class="micz">
+        <div class="lseg" id="micSeg" role="group" aria-label="ภาษาไมค์"><button data-l="en-US">EN</button><button data-l="th-TH">ไทย</button></div>
+        <button class="bigmic" id="chatMic" aria-label="แตะแล้วพูด"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
         <span></span>
       </div>
-      <div class="hint" id="micHint">กดไมค์เพื่อพูด · ไทย / English</div>
+      <div class="hint" id="micHint">แตะไมค์แล้วพูด</div>
       <input type="file" id="imgIn" accept="image/*" class="hidden">
     </div>
   </div>
@@ -489,6 +553,7 @@ const saveS = () => store.set('settings', S);
 
 /* ---------- art ---------- */
 $('#logoS').innerHTML = '<svg width="40" height="34" viewBox="0 0 40 34" aria-hidden="true"><defs><clipPath id="cb1"><path d="M3 2h20a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H11l-6 5v-5H3a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z"/></clipPath><clipPath id="cb2"><path d="M17 11h20a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3h-2v5l-6-5H17a3 3 0 0 1-3-3V14a3 3 0 0 1 3-3z"/></clipPath></defs><g clip-path="url(#cb1)"><rect width="26" height="22" fill="#012169"/><path d="M0 0l26 22M26 0L0 22" stroke="#fff" stroke-width="4"/><path d="M0 0l26 22M26 0L0 22" stroke="#C8102E" stroke-width="1.6"/><path d="M13 0v22M0 11h26" stroke="#fff" stroke-width="6"/><path d="M13 0v22M0 11h26" stroke="#C8102E" stroke-width="3.4"/></g><g clip-path="url(#cb2)"><rect x="14" y="11" width="26" height="23" fill="#fff"/><rect x="14" y="11" width="26" height="3.6" fill="#A51931"/><rect x="14" y="17.8" width="26" height="6.6" fill="#2D2A4A"/><rect x="14" y="27.6" width="26" height="6.4" fill="#A51931"/></g></svg>';
+const FLAG = { US: '<svg width="20" height="14" viewBox="0 0 22 15" aria-hidden="true"><rect width="22" height="15" fill="#fff"/><path d="M0 0h22v1.5H0zM0 3h22v1.5H0zM0 6h22v1.5H0zM0 9h22v1.5H0zM0 12h22v1.5H0z" fill="#C8102E"/><rect width="10" height="8" fill="#0A3161"/></svg>', UK: '<svg width="20" height="14" viewBox="0 0 22 15" aria-hidden="true"><rect width="22" height="15" fill="#012169"/><path d="M0 0l22 15M22 0L0 15" stroke="#fff" stroke-width="3"/><path d="M0 0l22 15M22 0L0 15" stroke="#C8102E" stroke-width="1.2"/><path d="M11 0v15M0 7.5h22" stroke="#fff" stroke-width="5"/><path d="M11 0v15M0 7.5h22" stroke="#C8102E" stroke-width="3"/></svg>', AU: '<svg width="20" height="14" viewBox="0 0 22 15" aria-hidden="true"><rect width="22" height="15" fill="#012169"/><circle cx="16" cy="4" r="1" fill="#fff"/><circle cx="18" cy="8" r="1" fill="#fff"/><circle cx="15" cy="11" r="1" fill="#fff"/><circle cx="5" cy="11" r="1.6" fill="#fff"/><path d="M4.5 0v6M0 3h9" stroke="#fff" stroke-width="2"/></svg>', TH: '<svg width="20" height="14" viewBox="0 0 22 15" aria-hidden="true"><rect width="22" height="15" fill="#A51931"/><rect y="2.5" width="22" height="10" fill="#F4F5F8"/><rect y="5" width="22" height="5" fill="#2D2A4A"/></svg>' };
 const BOT = '<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="9" width="30" height="24" rx="11" fill="#fff" stroke="#9DB6F2" stroke-width="1.5"/><rect x="9" y="14" width="22" height="13" rx="6.5" fill="#1B2A6B"/><ellipse cx="15.5" cy="20.5" rx="2.6" ry="3" fill="#5EEBFF"/><ellipse cx="24.5" cy="20.5" rx="2.6" ry="3" fill="#5EEBFF"/><rect x="1.5" y="17" width="4" height="8" rx="2" fill="#7FA6F5"/><rect x="34.5" y="17" width="4" height="8" rx="2" fill="#7FA6F5"/><path d="M20 9V5" stroke="#9DB6F2" stroke-width="2"/><circle cx="20" cy="4" r="2" fill="#5EEBFF"/></svg>';
 const SPK = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>';
 const WAVE_ON = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg>';
@@ -840,8 +905,8 @@ function renderMsg(m) {
   if (m.role === 'me') {
     const l = el('div', 'line me'), b = el('div', 'bub');
     if (m.img) { const im = el('img'); im.src = m.img; im.alt = 'รูปที่ส่ง'; b.appendChild(im); }
-    if (m.text) { const bl = el('div', 'bline'); bl.appendChild(el('span', 'en', m.text)); const sp = el('button', 'spk'); sp.innerHTML = SPK; sp.setAttribute('aria-label', 'ฟังประโยคนี้'); sp.addEventListener('click', () => say(m.text, /[฀-๿]/.test(m.text) ? 'th' : 'en')); bl.appendChild(sp); b.appendChild(bl); }
-    l.appendChild(b); log.appendChild(l); return;
+    if (m.text) b.appendChild(el('span', 'en', m.text));
+    const w = el('div'); w.append(b, el('div', 'meta', hhmm(m.t) + (m.voice ? ' · พูด' : ''))); l.appendChild(w); log.appendChild(l); return;
   }
   if (m.role === 'sugg') {
     const c = el('div', 'card sugg'); c.appendChild(el('span', 'lbl', 'ลองตอบแบบนี้ (แตะเพื่อใช้)'));
@@ -855,12 +920,12 @@ function renderMsg(m) {
     log.appendChild(c); return;
   }
   const d = m.data, l = el('div', 'line ai'), av = el('div', 'bot'); av.innerHTML = BOT;
-  const b = el('div', 'bub'), bl = el('div', 'bline');
-  bl.appendChild(el('span', 'en', d.line || ''));
-  const sp = el('button', 'spk'); sp.innerHTML = SPK; sp.setAttribute('aria-label', 'ฟังอีกครั้ง'); sp.addEventListener('click', () => say(d.line, tLang()));
-  bl.appendChild(sp); b.appendChild(bl);
+  const b = el('div', 'bub');
+  b.appendChild(el('span', 'en', d.line || ''));
   if (S.showTh && d.trans) b.appendChild(el('span', 'th', d.trans));
-  l.append(av, b); log.appendChild(l);
+  b.appendChild(speakRow(d.line, tLang()));
+  const w = el('div'); w.append(b, el('div', 'meta', hhmm(m.t)));
+  l.append(av, w); log.appendChild(l);
   const why = (o) => o.why || o.why_th || '', when = (o) => o.when || o.when_th || '';
   if (d.fix && d.fix.right) {
     const c = el('div', 'card fix'); c.appendChild(el('span', 'lbl', isTh() ? 'Nam fixes' : 'AI ช่วยแก้'));
@@ -880,6 +945,7 @@ function renderMsg(m) {
   }
   if (m.added && m.added.length) log.appendChild(el('span', 'words', 'เก็บเข้าคลังคำ: ' + m.added.join(' · ')));
 }
+function hhmm(t) { const d = new Date(t || Date.now()); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
 function renderChat() { $('#log').textContent = ''; chat.forEach(renderMsg); scrollEnd(); }
 function scrollEnd() { requestAnimationFrame(() => { const lg = $('#log'); lg.scrollTop = lg.scrollHeight; }); }
 const setStatus = (t) => { $('#status').textContent = t; };
@@ -893,31 +959,60 @@ async function aiTurn(images) {
     const d = await askJSON(prompt, 'default', images);
     if (d && !d.line && d.reply_en) { d.line = d.reply_en; d.trans = d.reply_th; }
     if (!d || !d.line) throw { code: 'bad_json' };
-    const m = { role: 'ai', data: d, added: saveWords(d.new_words) };
+    const m = { role: 'ai', data: d, added: saveWords(d.new_words), t: Date.now() };
     chat.push(m); typing.remove(); renderMsg(m); scrollEnd(); updVocab(); updProgress(); noteMistake(d);
     if (S.autoSpeak) say(d.line, tLang());
     setTimeout(() => maybeSummarize(false), 1500);
-  } catch (e) { typing.textContent = aiError(e); if (e && (e.code === 'no_model' || e.code === 'no_ai')) { const b = el('button', 'pill', 'ไปเปิดสมอง AI'); b.style.marginTop = '8px'; b.addEventListener('click', () => { closeChat(); go('profile'); const r = $('#aiRow'); if (r) { r.open = true; r.scrollIntoView({ block: 'start' }); } }); typing.appendChild(document.createElement('br')); typing.appendChild(b); } }
-  setStatus(sample && !(typing.isConnected && typing.querySelector('button')) ? 'ออนไลน์ · พร้อมสนทนา' : 'ยังไม่ได้เปิดสมอง AI'); busy = false;
+  } catch (e) { if (e && (e.code === 'no_model' || e.code === 'no_ai')) { typing.remove(); renderSetup($('#log')); } else typing.textContent = aiError(e); }
+  onlineState(); busy = false;
 }
-function sendText(t) { t = (t || '').trim(); if (!t || busy) return; const m = { role: 'me', text: t }; chat.push(m); renderMsg(m); scrollEnd(); gain(5, 'chat'); aiTurn(); }
+function sendText(t, voice) { t = (t || '').trim(); if (!t || busy) return; if (!brainReady()) { toast('เปิดสมอง AI ก่อนเริ่มคุย'); return; } const m = { role: 'me', text: t, t: Date.now(), voice: !!voice }; chat.push(m); renderMsg(m); scrollEnd(); gain(5, 'chat'); aiTurn(); }
 function sendChat() { const t = $('#chatIn').value; $('#chatIn').value = ''; sendText(t); }
 function renderQuick() {
   const q = $('#quick'); q.textContent = '';
   const sug = el('button', null, 'ช่วยคิดคำตอบ'); sug.addEventListener('click', suggest); q.appendChild(sug);
   const pol = el('button', null, isTh() ? 'More polite?' : 'พูดให้สุภาพ'); pol.addEventListener('click', polite); q.appendChild(pol);
   const tr = el('button', null, S.showTh ? 'ซ่อนคำแปล' : 'แปลประโยค'); tr.addEventListener('click', () => { S.showTh = !S.showTh; saveS(); syncCallBtns(); renderChat(); renderQuick(); }); q.appendChild(tr);
-  (isTh() ? SC_TH : SC_EN).forEach((s) => { const b = el('button', null, s[1]); if (s[0] === chatScen) b.style.cssText = 'background:#fff;color:#102B70;font-weight:700'; b.addEventListener('click', () => switchScen(s[0])); q.appendChild(b); });
+  const sc = $('#scenChat'); sc.textContent = '';
+  (isTh() ? SC_TH : SC_EN).forEach((s) => { const b = el('button', s[0] === chatScen ? 'on' : null, s[1]); b.addEventListener('click', () => switchScen(s[0])); sc.appendChild(b); });
 }
 function switchScen(id) { chatScen = id; store.set('chatScen', id); chat = []; renderChat(); renderQuick(); headTitle(); aiTurn(); }
-function headTitle() { $('#chatTitle').textContent = isTh() ? 'Learn Thai with Nam' : 'คุยกับ AI'; }
+function headTitle() {
+  $('#chatTitle').textContent = isTh() ? 'Nam' : 'Alex';
+  $('#flag').innerHTML = isTh() ? FLAG.TH : (FLAG[S.accent] || FLAG.US);
+  $('#cav').innerHTML = BOT.replace('width="34" height="34"', 'width="30" height="30"') + '<i></i>';
+  onlineState();
+}
+function brainReady() { if (!sample) return false; if (AI.provider === 'local') return !!(NATIVE && nativeStatus().loaded); return true; }
+function onlineState() {
+  const ok = brainReady();
+  $('#cav').classList.toggle('live', ok); $('#textRow').classList.toggle('off', !ok);
+  const eng = AI.provider === 'local' ? 'Gemma ในเครื่อง' : AI.provider === 'gemini' ? 'Gemini' : 'Typhoon';
+  setStatus(ok ? 'ออนไลน์ · ' + eng : (isTh() ? 'ครูภาษาไทย AI · ยังไม่เปิดสมอง' : 'ครู AI · ยังไม่เปิดสมอง'));
+}
+function renderSetup(box) {
+  const hero = el('div', 'hero'); const av = el('span', 'bigav'); av.innerHTML = BOT.replace('width="34" height="34"', 'width="76" height="76"');
+  hero.append(av, el('h2', null, (isTh() ? 'Nam' : 'Alex') + ' กำลังรอสมอง'), el('p', null, 'โหลดสมอง AI ลงเครื่องครั้งเดียว แล้วคุยฝึกภาษาได้ตลอด ไม่ต้องใช้เน็ต'));
+  const c = el('div', 'setup'); c.appendChild(el('b', null, 'เปิดสมอง AI ใน 3 ขั้น'));
+  [['1', 'เลือก Gemma 4 E2B (2.6 GB)'], ['2', 'ดาวน์โหลดผ่าน Wi-Fi'], ['3', 'กด "เปิดใช้สมองนี้" แล้วเริ่มคุยได้เลย']].forEach(([n, t]) => { const r = el('div', 'step'); r.append(el('span', 'n', n), el('span', null, t)); c.appendChild(r); });
+  const go1 = el('button', 'btn', 'ไปเปิดสมอง AI'); go1.addEventListener('click', () => openAiSettings('local'));
+  const go2 = el('button', 'alt', 'หรือใช้ Gemini ด้วย API key ฟรี'); go2.addEventListener('click', () => openAiSettings('gemini'));
+  c.append(go1, go2); box.append(hero, c);
+}
+function openAiSettings(prov) {
+  closeChat(); go('profile');
+  if (prov && $('#aiProv')) { $('#aiProv').value = prov; $('#aiProv').dispatchEvent(new Event('change')); }
+  const r = $('#aiRow'); if (r) { r.open = true; setTimeout(() => r.scrollIntoView({ block: 'start', behavior: 'smooth' }), 50); }
+}
+
 function openChat(scen) {
   if (scen && scen !== chatScen) { chatScen = scen; store.set('chatScen', scen); chat = []; }
-  headTitle(); renderQuick(); renderAcc(); syncCallBtns();
+  headTitle(); renderQuick(); renderAcc(); syncCallBtns(); micChip();
+  if (NATIVE && NATIVE.setBarColor) NATIVE.setBarColor('#14348F');
   $('#call').classList.remove('hidden'); document.body.style.overflow = 'hidden';
   renderChat(); if (!chat.length) aiTurn();
 }
-function closeChat() { maybeSummarize(true); stopSpeech(); if (mic) dict.stop().catch(() => {}); $('#call').classList.add('hidden'); document.body.style.overflow = ''; }
+function closeChat() { if (NATIVE && NATIVE.setBarColor) NATIVE.setBarColor(document.body.classList.contains('dark-game') ? '#000000' : '#244DA8'); maybeSummarize(true); stopSpeech(); if (mic) dict.stop().catch(() => {}); $('#call').classList.add('hidden'); document.body.style.overflow = ''; }
 function renderAcc() {
   const box = $('#accChips'); box.textContent = '';
   [['US', 'สำเนียง US'], ['UK', 'สำเนียง UK'], ['AU', 'สำเนียง AU']].forEach(([k, l]) => { const b = el('button', 'chip' + (S.accent === k ? ' on' : ''), l); b.addEventListener('click', () => { S.accent = k; saveS(); renderAcc(); }); box.appendChild(b); });
@@ -948,10 +1043,10 @@ $('#qTopic').addEventListener('click', () => sendText("Let's talk about somethin
 $('#qSlow').addEventListener('click', () => sendText('Could you speak more slowly and use simpler words, please?'));
 $('#chatSend').addEventListener('click', sendChat);
 $('#chatIn').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChat(); } });
-const HINT = 'กดไมค์เพื่อพูด · ไทย / English';
-$('#chatMic').addEventListener('click', () => micClick($('#chatMic'), (t) => { $('#micHint').textContent = t || 'กำลังฟัง…'; }, (t) => { $('#micHint').innerHTML = HINT; if (t) sendText(t); }, { lang: isTh() ? 'th-TH' : (S.micLang || 'en-US') }));
-function micChip() { const c = $('#micLangChip'); c.textContent = S.micLang === 'th-TH' ? 'ไมค์: ไทย' : 'ไมค์: EN'; c.setAttribute('aria-label', 'ภาษาไมค์ ' + (S.micLang === 'th-TH' ? 'ไทย' : 'อังกฤษ') + ' แตะเพื่อสลับ'); }
-$('#micLangChip').addEventListener('click', () => { S.micLang = S.micLang === 'th-TH' ? 'en-US' : 'th-TH'; saveS(); micChip(); });
+const HINT = 'แตะไมค์แล้วพูด';
+$('#chatMic').addEventListener('click', () => micClick($('#chatMic'), (t) => { $('#micHint').textContent = t || 'กำลังฟัง…'; }, (t) => { $('#micHint').innerHTML = HINT; if (t) sendText(t, true); }, { lang: isTh() ? 'th-TH' : (S.micLang || 'en-US') }));
+function micChip() { $$('#micSeg button').forEach((b) => b.classList.toggle('on', b.dataset.l === (S.micLang || 'en-US'))); }
+$$('#micSeg button').forEach((b) => b.addEventListener('click', () => { S.micLang = b.dataset.l; saveS(); micChip(); }));
 micChip();
 $('#imgBtn').addEventListener('click', () => { if (!imgOk) { toast('ส่งรูปได้เมื่อเปิดใน claude.ai บนเครื่องที่รองรับ'); return; } $('#imgIn').click(); });
 $('#imgIn').addEventListener('change', (e) => {
@@ -1539,7 +1634,7 @@ if (NATIVE) {
   $('#lmPick').addEventListener('click', () => NATIVE.pickModel($('#lmSel').value));
   $('#lmDel').addEventListener('click', () => { NATIVE.deleteModel($('#lmSel').value); refreshAI(); lmPoll(); toast('ลบโมเดลแล้ว'); });
   DENBus.on('model', (ev) => {
-    if (ev.event === 'loaded') { toast('สมองในเครื่องพร้อมแล้ว: Gemma 4 ' + String(ev.key).toUpperCase() + ' (' + String(ev.backend).toUpperCase() + ')'); refreshAI(); }
+    if (ev.event === 'loaded') { if (!$('#call').classList.contains('hidden')) { onlineState(); if (!chat.length) { $('#log').textContent = ''; aiTurn(); } } toast('สมองในเครื่องพร้อมแล้ว: Gemma 4 ' + String(ev.key).toUpperCase() + ' (' + String(ev.backend).toUpperCase() + ')'); refreshAI(); }
     if (ev.event === 'error') toast('เปิดสมองไม่สำเร็จ: ' + (ev.message || '') + ' — ลองรุ่น E2B หรือเลือก CPU');
     if (ev.event === 'imported') toast('นำเข้าไฟล์โมเดลแล้ว กด "เปิดใช้สมองนี้"');
     if (ev.event === 'import_failed') toast('นำเข้าไฟล์ไม่สำเร็จ');
@@ -1593,6 +1688,8 @@ function go(v) {
   $$('nav button').forEach((b) => { if (b.dataset.go === navV) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   if (v === 'profile') { fillSet(); renderMem(); fillAI(); } if (v === 'missions') renderMissions(); if (v === 'game') gmVoiceInfo();
   if (v === 'review') startReview(); if (v === 'place') renderPlace();
+  document.body.classList.toggle('dark-game', v === 'game');
+  if (NATIVE && NATIVE.setBarColor) NATIVE.setBarColor(v === 'game' ? '#000000' : '#244DA8');
   if (v !== 'game' && GM.on) { GM.on = false; if (mic) dict.stop().catch(() => {}); gmBt(false); gmSetUI(); }
   if (v !== 'song') { if (SG.live) sgStopLive(); if (SG.singing) { SG.stop = true; stopSpeech(); } }
   window.scrollTo(0, 0);

@@ -24,6 +24,7 @@ class MainActivity : ComponentActivity() {
 
     lateinit var webView: WebView
     lateinit var bridge: NativeBridge
+    lateinit var root: FrameLayout
     private var fileCallback: ValueCallback<Array<Uri>>? = null
 
     private val pickFile = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
@@ -48,7 +49,7 @@ class MainActivity : ComponentActivity() {
 
         webView = WebView(this)
         // Keep the page clear of the status bar, gesture bar and keyboard (Android 15 draws edge-to-edge).
-        val root = FrameLayout(this).apply { setBackgroundColor(0xFF173B91.toInt()) }
+        root = FrameLayout(this).apply { setBackgroundColor(0xFF244DA8.toInt()) }
         root.addView(webView, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
         setContentView(root)
         WindowCompat.getInsetsController(window, root).isAppearanceLightStatusBars = false

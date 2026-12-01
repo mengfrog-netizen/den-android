@@ -126,6 +126,12 @@ class NativeBridge(private val act: MainActivity) {
     @JavascriptInterface
     fun btMode(on: Boolean): Boolean = speechOut.setBtMode(on)
 
+    /** Colour behind the status bar / gesture bar so it matches the current screen. */
+    @JavascriptInterface
+    fun setBarColor(hex: String) {
+        act.runOnUiThread { runCatching { act.root.setBackgroundColor(android.graphics.Color.parseColor(hex)) } }
+    }
+
     // ---------- files ----------
 
     @JavascriptInterface
