@@ -217,6 +217,10 @@ details.panel summary{font-weight:700;cursor:pointer;min-height:28px}
 .meta{font-size:11px;color:#9FB2E0;margin:3px 4px 0}.me .meta{text-align:right}
 .log .card{margin-left:38px;max-width:84%;border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
 .log .card.fix{background:#FFF6E8}
+.log .card.coach{background:#FFFBEA;border-left:4px solid #F2A33A;color:var(--ink)}.log .card.coach .lbl{display:block;color:#B7791F}.log .card.coach .big{display:block;color:#102B70;font-size:18px;font-weight:700;margin:2px 0}.log .card.coach.wait{color:var(--muted);font-size:14px;border-left-color:#D5DAE8;background:#F4F6FB}
+.log .card.coach .said{color:#B4472E;font-size:14px;display:block}.log .card.coach .why{display:block;color:#5A4A1E;font-size:14px;margin:4px 0}
+.log .card.coach .wmap{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.log .card.coach .wchip{background:#fff;border:1px solid #F2D58A;border-radius:999px;padding:3px 10px;font-size:13px;color:#7A5A00}
+.log .card.coach .lbl2{display:block;margin-top:8px;font-size:12px;color:var(--muted)}.log .card.coach .big2{display:block;font-weight:700;color:var(--ink)}.log .card.coach .res{display:block;font-size:13px;color:var(--muted)}
 .typing,.words{margin-left:38px}
 .dock{padding:6px 14px calc(14px + env(safe-area-inset-bottom));gap:10px;background:linear-gradient(180deg,rgba(11,29,74,0),#0B1D4A 28%)}
 .quick{padding:0;gap:8px}.quick button{min-height:36px;padding:6px 12px;font-size:13px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14)}
@@ -500,8 +504,8 @@ body.dark-game nav .center span{background:#1d1d1d;box-shadow:0 0 0 6px #0a0a0a,
       <input type="file" id="impIn" accept="application/json,.json" class="hidden">
     </div>
     </details>
-    <details class="srow"><summary><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2457D6" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg><span class="t"><b>เกี่ยวกับ DEN</b><span>เวอร์ชัน 0.6</span></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#68738A" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
-    <div class="panel"><span class="note-s">DEN เวอร์ชัน 0.6 · แอปฝึกพูดและฟังภาษาอังกฤษด้วย AI · สมองในเครื่อง Gemma 4 (LiteRT-LM) · ข้อมูลการเรียนเก็บในเครื่องนี้</span></div>
+    <details class="srow"><summary><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2457D6" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg><span class="t"><b>เกี่ยวกับ DEN</b><span>เวอร์ชัน 0.7</span></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#68738A" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
+    <div class="panel"><span class="note-s">DEN เวอร์ชัน 0.7 · แอปฝึกพูดและฟังภาษาอังกฤษด้วย AI · สมองในเครื่อง Gemma 4 (LiteRT-LM) · ข้อมูลการเรียนเก็บในเครื่องนี้</span></div>
     </details>
   </section>
 </div>
@@ -950,17 +954,53 @@ HOW YOU TALK
 - Match the level: A1-A2 simple words; B1+ natural idioms and phrasal verbs.
 - "trans": a natural Thai translation of "line".
 
-HOW YOU TEACH (like a real teacher, inside the conversation)
-1. If the learner wrote or spoke in THAI (fully or partly), respond to the meaning, and put in say_it the natural English sentence they should have said, so they can repeat it.
-2. If their English has a mistake that sounds wrong or unnatural, fix only the ONE most important mistake in "fix" with a short reason in Thai. Ignore tiny mistakes.
-3. If their wording is too blunt, too formal, rude by accident, or there is a clearly better phrase for THIS situation, give it in "better" with when to use it (in Thai). Example: "Give me water." -> "Could I get some water, please?" (ใช้กับพนักงานร้าน ฟังสุภาพกว่า). If they ask which way is more polite, answer through "better".
-4. Praise one specific good thing now and then, briefly, in English.
-5. Focus on speaking and listening. Explain grammar only in one Thai sentence when it is needed for a fix.
-6. new_words: 0-2 useful English words or phrases from this turn worth saving, with Thai meaning.
+A separate teacher step corrects the learner's English, so here just talk. If the learner used Thai words, understand them and answer the meaning in English.
+Copy names exactly as the learner wrote them. Praise one specific good thing now and then, briefly.
+new_words: 0-2 useful English words or phrases from this turn worth saving, with Thai meaning.
 If asked whether you are an AI, say yes honestly. Never invent facts about real places.
 
-Return ONLY JSON: {"line":"","trans":"","say_it":null,"fix":null,"better":null,"new_words":[]}
-where fix is {"wrong":"","right":"","why":""} or null, better is {"phrase":"","when":""} or null, say_it is a string or null, new_words items are {"word":"","meaning":""}.`;
+Return ONLY JSON: {"line":"","trans":"","new_words":[]} where new_words items are {"word":"","meaning":""}.`;
+}
+function coachPrompt(said, prev) {
+  return `You are a kind English teacher for Thai learners. Check ONE thing the learner just said and teach them how to say it fully and naturally in English.
+Rules:
+- If it has ANY Thai words, write the whole sentence in natural English in "right", and list every Thai part with its English in "words".
+- If the English is wrong or unnatural (word order, missing subject, verb form, wrong word), write the corrected full sentence in "right".
+- "why": 1-2 short sentences IN THAI explaining the main point, like a teacher (e.g. which word to use and why).
+- "better": optional, a more natural or more polite way a native speaker would say it in this situation, else "".
+- If it is already correct and natural, return {"ok":true,"right":"","why":"","words":[],"better":""}.
+- "right" and "better" must be 100% English, no Thai.
+
+Examples:
+Learner: "Meng my name"
+{"ok":false,"right":"My name is Meng.","why":"แนะนำชื่อใช้ My name is ... (ชื่อของฉันคือ...) หรือพูดสั้นๆ ว่า I'm Meng.","words":[],"better":"I'm Meng. Nice to meet you!"}
+Learner: "เดี๋ยวนี้ like play gta 6 on PlayStation 5"
+{"ok":false,"right":"These days, I like playing GTA 6 on PlayStation 5.","why":"เดี๋ยวนี้ = these days และต้องมีประธาน I หลัง like ใช้กริยาเติม -ing (playing)","words":[{"th":"เดี๋ยวนี้","en":"these days"}],"better":"Lately, I've been playing GTA 6 on my PS5."}
+Learner: "I want ไปทะเล with my friend"
+{"ok":false,"right":"I want to go to the beach with my friend.","why":"ไปทะเล = go to the beach และหลัง want ต้องมี to ก่อนกริยา","words":[{"th":"ไปทะเล","en":"go to the beach"}],"better":"I'd like to go to the beach with my friend."}
+Learner: "I went to the market yesterday."
+{"ok":true,"right":"","why":"","words":[],"better":""}
+
+${prev ? 'The teacher had just said: "' + prev + '"\n' : ''}Learner: "${String(said).replace(/"/g, "'")}"
+Return ONLY the JSON object.`;
+}
+const hasThai = (t) => /[\u0E00-\u0E7F]/.test(t || '');
+async function coachTurn(m, said, prev) {
+  const ph = el('div', 'card coach wait', 'ครูกำลังตรวจประโยคของคุณ…'); $('#log').appendChild(ph); scrollEnd(); setStatus('ครูกำลังตรวจ…');
+  try {
+    const c = await askJSON(coachPrompt(said, prev), 'quick');
+    let right = String((c && c.right) || '').trim();
+    if (hasThai(right)) right = ''; // must be English only
+    const norm = (x) => x.toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
+    if (right && norm(right) !== norm(said)) {
+      m.data.coach = { said, right, why: String(c.why || ''), words: (Array.isArray(c.words) ? c.words : []).filter((w) => w && w.th && w.en && !hasThai(w.en)).slice(0, 5), better: hasThai(c.better) ? '' : String(c.better || ''), thai: hasThai(said) };
+      noteMistake({ fix: { wrong: said, right } });
+    } else if (c && c.better && !hasThai(c.better) && norm(c.better) !== norm(said)) {
+      m.data.better = { phrase: String(c.better), when: 'ประโยคคุณถูกแล้ว แต่เจ้าของภาษามักพูดแบบนี้' };
+    } else m.data.good = true;
+    saveChat();
+  } catch (e) { /* the conversation still works without the check */ }
+  ph.remove(); renderChat(); scrollEnd();
 }
 const transcript = () => chat.filter((m) => m.role !== 'sugg').slice(-14).map((m) => m.role === 'me' ? 'Learner: ' + (m.img ? '(sent a photo) ' : '') + m.text : (isTh() ? 'Nam: ' : 'Alex: ') + m.data.line).join('\n');
 function renderMsg(m) {
@@ -990,6 +1030,19 @@ function renderMsg(m) {
   const w = el('div'); w.append(b, el('div', 'meta', hhmm(m.t)));
   l.append(av, w); log.appendChild(l);
   const why = (o) => o.why || o.why_th || '', when = (o) => o.when || o.when_th || '';
+  if (d.coach && d.coach.right) {
+    const k = d.coach, c = el('div', 'card coach');
+    c.appendChild(el('span', 'lbl', k.thai ? 'ครูสอน: พูดเป็นภาษาอังกฤษทั้งประโยค' : 'ครูช่วยแก้ประโยค'));
+    c.appendChild(el('s', 'said', k.said));
+    c.appendChild(el('span', 'big', k.right));
+    if (k.words && k.words.length) { const wr = el('div', 'wmap'); k.words.forEach((x) => wr.appendChild(el('span', 'wchip', x.th + ' → ' + x.en))); c.appendChild(wr); }
+    if (k.why) c.appendChild(el('span', 'why', k.why));
+    const row = speakRow(k.right, 'en'), rep = el('button', 'pill', 'พูดตาม'), res = el('span', 'res', '');
+    rep.addEventListener('click', () => micClick(rep, (t) => { res.textContent = t; }, (t) => { if (!t) { res.textContent = ''; return; } const sc = compare(k.right, t); res.textContent = 'คุณพูดว่า "' + t + '" · ตรง ' + sc.score + '%' + (sc.score >= 80 ? ' เยี่ยม!' : sc.score >= 60 ? ' ดีแล้ว ลองอีกนิด' : ' ลองฟังแล้วพูดอีกครั้ง'); if (sc.score >= 60) gain(10, 'speak'); }, { lang: 'en-US' }));
+    row.appendChild(rep); c.append(row, res);
+    if (k.better) { c.appendChild(el('span', 'lbl2', 'เจ้าของภาษามักพูดว่า')); c.appendChild(el('span', 'big2', k.better)); c.appendChild(speakRow(k.better, 'en')); }
+    log.appendChild(c);
+  } else if (d.good) log.appendChild(el('span', 'words', 'ครู: ประโยคของคุณถูกต้องแล้ว 👍'));
   if (d.fix && d.fix.right) {
     const c = el('div', 'card fix'); c.appendChild(el('span', 'lbl', isTh() ? 'Nam fixes' : 'AI ช่วยแก้'));
     const ln = el('span', 'big'); ln.append(el('s', null, d.fix.wrong || ''), document.createTextNode(' → ' + d.fix.right));
@@ -1027,11 +1080,13 @@ async function aiTurn(images) {
     const m = { role: 'ai', data: d, added: saveWords(d.new_words), t: Date.now() };
     chat.push(m); saveChat(); typing.remove(); renderMsg(m); scrollEnd(); updVocab(); updProgress(); noteMistake(d);
     if (S.autoSpeak) say(d.line, tLang());
+    const mine = chat.filter((x) => x.role === 'me'), last = mine[mine.length - 1], prevAi = chat.filter((x) => x.role === 'ai').slice(-2, -1)[0];
+    if (!isTh() && !images && last && last.text && chat.indexOf(last) === chat.length - 2) await coachTurn(m, last.text, prevAi && prevAi.data ? prevAi.data.line : '');
     setTimeout(() => maybeSummarize(false), 1500);
   } catch (e) { if (e && (e.code === 'no_model' || e.code === 'no_ai')) { typing.remove(); renderSetup($('#log')); } else typing.textContent = aiError(e); }
   onlineState(); busy = false;
 }
-function sendText(t, voice) { t = (t || '').trim(); if (!t || busy) return; if (!brainReady()) { toast('เปิดสมอง AI ก่อนเริ่มคุย'); return; } const m = { role: 'me', text: t, t: Date.now(), voice: !!voice }; chat.push(m); saveChat(); renderMsg(m); scrollEnd(); gain(5, 'chat'); aiTurn(); }
+function sendText(t, voice) { t = (t || '').trim(); if (!t) return; if (busy) { toast('รอครูตรวจเสร็จก่อนนะ แล้วส่งใหม่อีกครั้ง'); if (!voice) $('#chatIn').value = t; return; } if (!brainReady()) { toast('เปิดสมอง AI ก่อนเริ่มคุย'); return; } const m = { role: 'me', text: t, t: Date.now(), voice: !!voice }; chat.push(m); saveChat(); renderMsg(m); scrollEnd(); gain(5, 'chat'); aiTurn(); }
 function sendChat() { const t = $('#chatIn').value; $('#chatIn').value = ''; sendText(t); }
 function renderQuick() {
   const q = $('#quick'); q.textContent = '';
