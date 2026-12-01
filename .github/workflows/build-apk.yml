@@ -22,6 +22,11 @@ jobs:
         with:
           gradle-version: '8.11.1'
 
+      - name: Show available library versions
+        run: |
+          echo "== litertlm-android =="; curl -s https://dl.google.com/android/maven2/com/google/ai/edge/litertlm/litertlm-android/maven-metadata.xml | grep -o '<version>[^<]*</version>' | tr '\n' ' '; echo
+          echo "== AGP (8.9+/9.x) =="; curl -s https://dl.google.com/android/maven2/com/android/tools/build/gradle/maven-metadata.xml | grep -o '<version>[89]\.[0-9]*\.[0-9]*</version>' | tail -25 | tr '\n' ' '; echo
+
       - name: Build debug APK
         run: gradle assembleDebug --stacktrace
 
