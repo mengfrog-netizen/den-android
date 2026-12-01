@@ -26,6 +26,7 @@ class MainActivity : ComponentActivity() {
     lateinit var webView: WebView
     lateinit var bridge: NativeBridge
     lateinit var root: FrameLayout
+    lateinit var updater: Updater
     private var fileCallback: ValueCallback<Array<Uri>>? = null
 
     private val pickFile = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
@@ -113,6 +114,7 @@ class MainActivity : ComponentActivity() {
             }
         }
 
+        updater = Updater(this)
         bridge = NativeBridge(this)
         webView.addJavascriptInterface(bridge, "DENNative")
 
@@ -142,6 +144,11 @@ class MainActivity : ComponentActivity() {
         runOnUiThread {
             webView.evaluateJavascript("window.DENBus&&window.DENBus.emit($json)", null)
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        if (intent.action == Updater.ACTION) updater.onStatus(intent)
     }
 
     override fun onDestroy() {

@@ -89,6 +89,10 @@ nav button[aria-current=page]{color:var(--blue);font-weight:700}
 nav .center{position:relative}
 nav .center span{width:58px;height:58px;border-radius:50%;margin-top:-26px;margin-bottom:2px;background:var(--blue);display:grid;place-items:center;box-shadow:0 0 0 6px #fff,0 8px 20px rgba(29,78,216,.5)}
 /* chat */
+.updbar{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:50;display:flex;align-items:center;gap:10px;background:#fff;color:#17213B;border-radius:18px;padding:10px 10px 10px 14px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:520px;margin:0 auto}
+.updbar .ut{flex:1;min-width:0}.updbar b{display:block;font-size:15px}.updbar span{display:block;font-size:12px;color:#68738A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.updbar .upbar{display:block;height:4px;border-radius:4px;background:#EAF1FF;margin-top:6px;overflow:hidden}.updbar .upbar i{display:block;height:100%;width:0;background:#2457D6;transition:width .3s}
+.updbar .btn{width:auto;padding:8px 14px;margin:0;font-size:14px}.updbar .ux{border:0;background:none;color:#68738A;font-size:16px;padding:6px}
 .call{position:fixed;inset:0;z-index:6;display:flex;justify-content:center;background:#0B1D5C}
 .call .wrap{position:relative;width:100%;max-width:520px;display:flex;flex-direction:column;height:100dvh;background:linear-gradient(180deg,#102B70 0%,#0B1D4A 100%)}
 .chead{display:flex;align-items:center;gap:8px;padding:14px 12px 10px;flex:none}
@@ -555,12 +559,16 @@ body.dark-game nav .center span{background:#1d1d1d;box-shadow:0 0 0 6px #0a0a0a,
       <input type="file" id="impIn" accept="application/json,.json" class="hidden">
     </div>
     </details>
-    <details class="srow"><summary><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2457D6" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg><span class="t"><b>เกี่ยวกับ DEN</b><span>เวอร์ชัน 0.9.1</span></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#68738A" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
-    <div class="panel"><span class="note-s">DEN เวอร์ชัน 0.9.1 · แอปฝึกพูดและฟังภาษาอังกฤษด้วย AI · สมองในเครื่อง Gemma 4 (LiteRT-LM) · ข้อมูลการเรียนเก็บในเครื่องนี้</span></div>
+    <details class="srow"><summary><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2457D6" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg><span class="t"><b>เกี่ยวกับ DEN</b><span>เวอร์ชัน 0.9.2</span></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#68738A" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
+    <div class="panel"><span class="note-s">DEN เวอร์ชัน <b id="appVer">0.9.2</b> · แอปฝึกพูดและฟังภาษาอังกฤษด้วย AI · สมองในเครื่อง Gemma 4 (LiteRT-LM) · ข้อมูลการเรียนเก็บในเครื่องนี้</span>
+      <label>อัปเดตแอป<select id="sUpd"><option value="auto">อัตโนมัติ (โหลดและติดตั้งให้เอง)</option><option value="ask">ถามก่อนอัปเดต</option><option value="off">ไม่ต้องตรวจ</option></select></label>
+      <div class="row"><button class="pill" id="updNow">ตรวจหาอัปเดตตอนนี้</button></div>
+      <p class="note-s" id="updInfo"></p></div>
     </details>
   </section>
 </div>
 
+<div class="updbar hidden" id="updBar" role="status"><div class="ut"><b id="updT">มีเวอร์ชันใหม่</b><span id="updS"></span><i class="upbar"><i id="updP"></i></i></div><button class="btn" id="updGo">อัปเดตเลย</button><button class="ux" id="updX" aria-label="ปิด">✕</button></div>
 <!-- CHAT -->
 <div class="call hidden" id="call" role="dialog" aria-modal="true" aria-label="คุยกับ AI">
   <div class="wrap">
@@ -2170,6 +2178,41 @@ setInterval(() => {
   const t = today(); if (!P.md || P.md.day !== t) P.md = { day: t, m: 0 };
   P.md.m++; P.mt = (P.mt || 0) + 1; store.set('progress', P); updToday();
 }, 60000);
+
+/* ---------- in-app updates ---------- */
+const UPD = { info: null, manual: false };
+function updShow(title, sub, btn, pct) {
+  $('#updBar').classList.remove('hidden'); $('#updT').textContent = title; $('#updS').textContent = sub || '';
+  $('#updGo').classList.toggle('hidden', !btn); if (btn) $('#updGo').textContent = btn;
+  $('#updP').parentElement.style.display = pct == null ? 'none' : 'block'; if (pct != null) $('#updP').style.width = Math.max(3, pct) + '%';
+}
+function updBusy() { return (typeof GM !== 'undefined' && (GM.on || GM.waitCap)) || busy; }
+function updCheck(manual) {
+  if (!NATIVE || !NATIVE.updateCheck) { if (manual) toast('อัปเดตในแอปใช้ได้ในแอป DEN บน Android'); return; }
+  UPD.manual = !!manual; store.set('updChk', Date.now()); if (manual) $('#updInfo').textContent = 'กำลังตรวจ…'; NATIVE.updateCheck();
+}
+DENBus.on('update', (ev) => {
+  const info = $('#updInfo');
+  if (ev.state === 'available') {
+    UPD.info = ev; if (info) info.textContent = 'มีเวอร์ชันใหม่ ' + ev.name + ' (ตอนนี้ ' + ev.current + ')';
+    if ((S.autoUpd || 'auto') === 'auto' && !UPD.manual && !updBusy()) { updShow('กำลังอัปเดตเป็น ' + ev.name, ev.notes, null, 0); NATIVE.updateInstall(); }
+    else updShow('มี DEN เวอร์ชันใหม่ ' + ev.name, ev.notes, 'อัปเดตเลย');
+  } else if (ev.state === 'none') { if (info) info.textContent = 'ใช้เวอร์ชันล่าสุดอยู่แล้ว (' + ev.current + ')'; if (UPD.manual) toast('ใช้เวอร์ชันล่าสุดอยู่แล้ว'); }
+  else if (ev.state === 'error') { if (info) info.textContent = 'ตรวจไม่ได้ตอนนี้ (เน็ตหรือกำลังสร้างเวอร์ชันใหม่) ลองอีกครั้งภายหลัง'; if (UPD.manual) toast('ตรวจหาอัปเดตไม่ได้ ลองใหม่อีกครั้ง'); }
+  else if (ev.state === 'downloading') updShow('กำลังดาวน์โหลดอัปเดต', (ev.pct >= 0 ? ev.pct + '%' : '') + ' · ใช้แอปต่อได้ระหว่างนี้', null, ev.pct >= 0 ? ev.pct : 50);
+  else if (ev.state === 'installing') updShow('กำลังติดตั้ง…', 'แอปจะปิดแล้วเปิดเวอร์ชันใหม่', null, 100);
+  else if (ev.state === 'need_permission') updShow('อนุญาตให้ DEN ติดตั้งอัปเดต', 'เปิด "อนุญาตจากแหล่งนี้" แล้วกลับมากดอัปเดตอีกครั้ง', 'อัปเดตเลย');
+  else if (ev.state === 'failed') updShow('อัปเดตไม่สำเร็จ', ev.msg || '', 'ลองอีกครั้ง');
+  else if (ev.state === 'done') updShow('อัปเดตเสร็จแล้ว', 'เปิดแอปใหม่อีกครั้งได้เลย', null);
+});
+$('#updGo').addEventListener('click', () => { if (NATIVE && NATIVE.updateInstall) { updShow('กำลังเริ่มดาวน์โหลด…', '', null, 0); NATIVE.updateInstall(); } });
+$('#updX').addEventListener('click', () => $('#updBar').classList.add('hidden'));
+$('#updNow').addEventListener('click', () => updCheck(true));
+$('#sUpd').value = S.autoUpd || 'auto'; $('#sUpd').addEventListener('change', (e) => { S.autoUpd = e.target.value; saveS(); });
+if (NATIVE && NATIVE.appVersion) $('#appVer').textContent = NATIVE.appVersion();
+function updAuto() { if ((S.autoUpd || 'auto') !== 'off' && Date.now() - store.get('updChk', 0) > 3 * 3600 * 1000) updCheck(false); }
+setTimeout(updAuto, 4000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) updAuto(); });
 
 /* ---------- Android back button ---------- */
 window.DENBack = () => {

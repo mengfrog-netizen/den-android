@@ -38,5 +38,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp app/build/outputs/apk/debug/app-debug.apk DEN.apk
+          CODE=$(grep -oP 'versionCode = \K[0-9]+' app/build.gradle.kts)
+          NAME=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
+          NOTES=$(git log -1 --pretty=%s | head -c 300)
+          jq -n --argjson code "$CODE" --arg name "$NAME" --arg notes "$NOTES" '{code:$code,name:$name,notes:$notes}' > version.json
+          cat version.json
           gh release delete latest --yes --cleanup-tag || true
-          gh release create latest DEN.apk --title "DEN build ล่าสุด" --notes "ดาวน์โหลด DEN.apk แล้วติดตั้งบนมือถือ Android (อนุญาตติดตั้งแอปที่ไม่รู้จัก)" --target ${{ github.sha }}
+          gh release create latest DEN.apk version.json --title "DEN build ล่าสุด" --notes "ดาวน์โหลด DEN.apk แล้วติดตั้งบนมือถือ Android (อนุญาตติดตั้งแอปที่ไม่รู้จัก)" --target ${{ github.sha }}

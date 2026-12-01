@@ -87,6 +87,16 @@ class NativeBridge(private val act: MainActivity) {
     @JavascriptInterface
     fun overlayText(en: String, th: String) { GameService.instance?.setText(en, th) }
 
+    // ---------- in-app updates ----------
+    @JavascriptInterface
+    fun updateCheck() = act.updater.check()
+
+    @JavascriptInterface
+    fun updateInstall() = act.updater.install()
+
+    @JavascriptInterface
+    fun appVersion(): String = act.updater.currentName()
+
     /** Keep the screen on (Game Mode / Song Mode listening). */
     @JavascriptInterface
     fun keepAwake(on: Boolean) {
