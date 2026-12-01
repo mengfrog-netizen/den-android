@@ -47,7 +47,8 @@ class Updater(private val act: MainActivity) {
                 val c = open(BASE + "version.json?t=" + System.currentTimeMillis())
                 if (c.responseCode != 200) throw IllegalStateException("http_" + c.responseCode)
                 val j = JSONObject(c.inputStream.bufferedReader().readText())
-                val code = j.optLong("code"), name = j.optString("name")
+                val code = j.optLong("code")
+                val name = j.optString("name")
                 val o = JSONObject().put("current", currentName()).put("name", name).put("code", code).put("notes", j.optString("notes"))
                 emit(o.put("state", if (code > currentCode()) "available" else "none"))
             } catch (e: Exception) {
