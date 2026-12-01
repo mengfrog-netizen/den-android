@@ -61,6 +61,30 @@ class GameService : Service() {
     @Volatile private var capturing = false
     @Volatile var sink: OutputStream? = null // the speech recognizer's current audio pipe
     val capturingNow get() = capturing
+    private var micMode = false
+    @Volatile var loudMs = 0L // loud audio since the recognizer last answered (stream-engine watchdog)
+
+    // ---- speaker pitch (F0) per phrase, for male/female ----
+    private val f0s = ArrayList<Double>()
+    @Synchronized private fun addF0(v: Double) { f0s.add(v); if (f0s.size > 400) f0s.removeAt(0) }
+    @Synchronized fun peekF0(): Double = median(f0s.takeLast(40))
+    @Synchronized fun takeF0(): Double { val m = median(f0s); f0s.clear(); return m }
+    private fun median(l: List<Double>): Double = if (l.size < 3) 0.0 else l.sorted()[l.size / 2]
+
+    /** Autocorrelation pitch of one 16 kHz frame, 0 when it isn't clear voiced speech. */
+    private fun pitch(x: ShortArray, n: Int): Double {
+        if (n < 512) return 0.0
+        var energy = 0.0
+        for (i in 0 until 512) energy += x[i].toDouble() * x[i]
+        if (energy / 512 < 250000.0) return 0.0 // too quiet
+        var best = 0.0; var bestLag = 0
+        for (lag in 40..228) { // 400 Hz .. 70 Hz
+            var c = 0.0
+            for (i in 0 until 512 - lag) c += x[i].toDouble() * x[i + lag]
+            if (c > best) { best = c; bestLag = lag }
+        }
+        return if (bestLag > 0 && best / energy > 0.45) 16000.0 / bestLag else 0.0
+    }
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -101,6 +125,9 @@ class GameService : Service() {
             @Suppress("DEPRECATION") val data: Intent? = intent.getParcelableExtra("data")
             if (data != null) startCapture(code, data) else onCaptureState?.invoke("capture_denied")
         }
+        if (!wantCapture && intent?.getBooleanExtra("mic", false) == true && !capturing &&
+            Build.VERSION.SDK_INT >= 33 && android.speech.SpeechRecognizer.isOnDeviceRecognitionAvailable(this)) startMic()
+        if (!wantCapture) onCaptureState?.invoke(if (capturing) "mic_on" else "mic_classic")
         if (intent?.getBooleanExtra("float", false) == true) showOverlay()
         return START_NOT_STICKY
     }
@@ -128,28 +155,58 @@ class GameService : Service() {
             r.startRecording()
             record = r
             capturing = true
+            micMode = false
             onCaptureState?.invoke("capture_on")
-            Thread({
-                val buf = ByteArray(3200) // 100 ms
-                var last = 0L
-                while (capturing) {
-                    val n = r.read(buf, 0, buf.size)
-                    if (n <= 0) continue
-                    try { sink?.write(buf, 0, n) } catch (_: Exception) { sink = null }
-                    val now = System.currentTimeMillis()
-                    if (now - last > 90) {
-                        last = now
-                        var sum = 0.0
-                        var i = 0
-                        while (i + 1 < n) { val v = ((buf[i + 1].toInt() shl 8) or (buf[i].toInt() and 0xFF)).toShort().toDouble(); sum += v * v; i += 2 }
-                        onLevel?.invoke((sqrt(sum / (n / 2)) / 6000.0).toFloat().coerceIn(0f, 1f))
-                    }
-                }
-            }, "den-capture").start()
+            loop(r)
         } catch (e: Exception) {
             onCaptureState?.invoke("capture_error")
             stopCapture()
         }
+    }
+
+    /** Record the microphone ourselves (Bluetooth headset mic when it's the call device). */
+    @SuppressLint("MissingPermission")
+    private fun startMic() {
+        try {
+            val am = getSystemService(android.media.AudioManager::class.java)
+            val bt = am.communicationDevice?.type == android.media.AudioDeviceInfo.TYPE_BLUETOOTH_SCO
+            val min = AudioRecord.getMinBufferSize(16000, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
+            val r = AudioRecord(
+                if (bt) android.media.MediaRecorder.AudioSource.VOICE_COMMUNICATION else android.media.MediaRecorder.AudioSource.VOICE_RECOGNITION,
+                16000, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, maxOf(min, 16000 * 2)
+            )
+            if (bt) am.communicationDevice?.let { r.setPreferredDevice(it) }
+            r.startRecording()
+            record = r
+            capturing = true
+            micMode = true
+            loop(r)
+        } catch (e: Exception) {
+            capturing = false; record = null
+        }
+    }
+
+    /** The recognizer couldn't take our audio: release the mic so it can use it directly. */
+    fun stopMicCapture() { if (micMode) stopCapture() }
+
+    private fun loop(r: AudioRecord) {
+        Thread({
+            val buf = ShortArray(1600) // 100 ms
+            val bytes = ByteArray(3200)
+            var last = 0L
+            while (capturing) {
+                val n = r.read(buf, 0, buf.size)
+                if (n <= 0) continue
+                for (i in 0 until n) { bytes[2 * i] = (buf[i].toInt() and 0xFF).toByte(); bytes[2 * i + 1] = (buf[i].toInt() shr 8).toByte() }
+                try { sink?.write(bytes, 0, n * 2) } catch (_: Exception) { sink = null }
+                var sum = 0.0
+                for (i in 0 until n) sum += buf[i].toDouble() * buf[i]
+                val level = (sqrt(sum / n) / 6000.0).coerceIn(0.0, 1.0)
+                if (level > 0.12) { loudMs += 100; val p = pitch(buf, n); if (p > 0) addF0(p) }
+                val now = System.currentTimeMillis()
+                if (now - last > 90) { last = now; onLevel?.invoke(level.toFloat()) }
+            }
+        }, "den-capture").start()
     }
 
     private fun stopCapture() {
@@ -159,6 +216,7 @@ class GameService : Service() {
         try { sink?.close() } catch (_: Exception) {}
         sink = null
         projection?.stop(); projection = null
+        micMode = false
     }
 
     // ---- floating subtitle ----

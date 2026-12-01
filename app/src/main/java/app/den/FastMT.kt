@@ -17,8 +17,10 @@ class FastMT(private val emit: (String) -> Unit) {
     private val ready = HashSet<String>()
 
     private fun client(pair: String): Translator = clients.getOrPut(pair) {
-        val (src, dst) = if (pair == "th-en") TranslateLanguage.THAI to TranslateLanguage.ENGLISH
-        else TranslateLanguage.ENGLISH to TranslateLanguage.THAI
+        // pair like "en-th", "zh-th", "ja-th", "th-zh"
+        val parts = pair.split("-")
+        val src = TranslateLanguage.fromLanguageTag(parts.getOrNull(0) ?: "en") ?: TranslateLanguage.ENGLISH
+        val dst = TranslateLanguage.fromLanguageTag(parts.getOrNull(1) ?: "th") ?: TranslateLanguage.THAI
         Translation.getClient(TranslatorOptions.Builder().setSourceLanguage(src).setTargetLanguage(dst).build())
     }
 

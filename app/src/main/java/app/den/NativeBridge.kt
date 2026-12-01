@@ -64,7 +64,7 @@ class NativeBridge(private val act: MainActivity) {
             if (android.os.Build.VERSION.SDK_INT < 33) { act.emit("{\"type\":\"game\",\"state\":\"capture_unsupported\"}"); return }
             act.requestCapture(float)
         } else {
-            act.startForegroundService(android.content.Intent(act, GameService::class.java).putExtra("float", float))
+            act.startForegroundService(android.content.Intent(act, GameService::class.java).putExtra("float", float).putExtra("mic", true))
         }
     }
 

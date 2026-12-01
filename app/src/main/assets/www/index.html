@@ -219,7 +219,8 @@ details.panel summary{font-weight:700;cursor:pointer;min-height:28px}
 .log{padding:6px 14px 10px;gap:12px}
 .line{display:flex;gap:8px;align-items:flex-end;max-width:92%}
 .line.me{align-self:flex-end;flex-direction:row-reverse}
-.bot.face{overflow:hidden;background:none}.bot.face svg{display:block;border-radius:50%}.bub .who{display:block;font-size:12px;font-weight:800;margin-bottom:2px}
+.bot.face{overflow:hidden;background:none}.bot.face svg{display:block;border-radius:50%}.bub .rd{display:block;font-size:14px;color:#2457D6;margin-top:2px;font-style:italic}
+.bub .who{display:block;font-size:12px;font-weight:800;margin-bottom:2px}
 .bot{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#fff,#C9D9FF);display:grid;place-items:center;flex:none;box-shadow:none;margin-bottom:18px}
 .bot svg{width:22px;height:22px}
 .bub{padding:10px 14px;border-radius:20px;font-size:15.5px;box-shadow:0 4px 12px rgba(0,0,0,.18);gap:0}
@@ -274,7 +275,8 @@ body.dark-game #gmMode button{background:#1a1a1a;color:#EDEDED}body.dark-game #g
 body.dark-game #v-game{background:radial-gradient(120% 50% at 50% 0%,#0f2a1c 0%,#050807 55%,#000 100%);min-height:100dvh;color:#e8fff1;padding-bottom:110px}
 #v-game .ghead{display:flex;align-items:center;gap:8px;padding:6px 0 4px}#v-game .ghead .ib{color:#9fdcbb}
 #v-game .gtitle{font-size:21px;letter-spacing:1.5px;font-weight:900;color:#e8fff1;text-shadow:0 0 14px rgba(57,230,138,.35)}
-#v-game .glive{margin-left:auto;font-size:12px;font-weight:900;color:#6f8a7b;border:1px solid #1f3a2b;padding:3px 10px;border-radius:6px;letter-spacing:.5px}
+#v-game .geng{margin-left:auto;font-size:11px;color:#6f8a7b}#v-game .geng.on{color:#39E68A}
+#v-game .glive{margin-left:8px;font-size:12px;font-weight:900;color:#6f8a7b;border:1px solid #1f3a2b;padding:3px 10px;border-radius:6px;letter-spacing:.5px}
 #v-game .glive.on{color:#000;background:#39E68A;border-color:#39E68A;box-shadow:0 0 14px #39E68A;animation:gpulse 1.4s infinite}
 @keyframes gpulse{50%{box-shadow:0 0 4px #39E68A}}
 #v-game .gprof{display:flex;gap:8px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}#v-game .gprof::-webkit-scrollbar{display:none}
@@ -292,6 +294,7 @@ body.dark-game #v-game{background:radial-gradient(120% 50% at 50% 0%,#0f2a1c 0%,
 #v-game .gfloat{margin-top:12px;border:1px dashed #2b5a40;border-radius:12px;padding:8px 12px;background:rgba(0,0,0,.4)}#v-game .gfloat .check{color:#cfeedd;margin:0}#v-game .gfloat .note-s{display:block;margin-left:30px}
 #v-game .gfeed{margin-top:12px;display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto}
 #v-game .gfeed div{border-left:3px solid #39E68A;background:rgba(255,255,255,.035);border-radius:0 8px 8px 0;padding:6px 10px;font-size:14px;display:grid;grid-template-columns:40px 1fr;gap:2px 8px}
+.gsex{display:inline-block;font-style:normal;font-weight:900;margin-right:4px}.gsex.M{color:#5AA0FF}.gsex.F{color:#FF7EB6}
 #v-game .gfeed div small{grid-row:span 2;color:#6f8a7b;font-size:11px;padding-top:2px}#v-game .gfeed div em{font-style:normal;color:#6f8a7b;font-size:12px}#v-game .gfeed div span{color:#e8fff1}
 #v-game .gset{margin-top:14px}#v-game .gset summary{color:#39E68A;font-weight:800}
 .gtvbox{position:fixed;inset:0;z-index:40;background:#000;display:flex;flex-direction:column;justify-content:center;padding:24px 28px;gap:12px;color:#fff}
@@ -351,7 +354,7 @@ body.dark-game nav .center span{background:#1d1d1d;box-shadow:0 0 0 6px #0a0a0a,
   <section class="view" id="v-lessons">
     <div class="top"><button class="ib" data-go="home" aria-label="กลับหน้าหลัก"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button><div class="ttl">บทเรียน</div></div>
     <p class="sub2" style="margin-top:-6px">เลือกสถานการณ์ที่อยากฝึก</p>
-    <div class="seg"><button id="lsEn" class="on">ภาษาอังกฤษ<small>(สำหรับคนไทย)</small></button><button id="lsTh">ภาษาไทย<small>(สำหรับชาวต่างชาติ)</small></button></div>
+    <div class="seg"><button id="lsEn" class="on">🇺🇸 อังกฤษ<small>(สำหรับคนไทย)</small></button><button id="lsZh">🇨🇳 จีน<small>(ครูหลิน)</small></button><button id="lsJa">🇯🇵 ญี่ปุ่น<small>(ครูยูกิ)</small></button><button id="lsTh">🇹🇭 ภาษาไทย<small>(สำหรับชาวต่างชาติ)</small></button></div>
     <div id="lessonList"></div>
     <div class="panel"><b>ฝึกเป็นประโยคทีละประโยค</b><span class="note-s">อยากฝึกฟัง-พูดประโยคสั้นแทนการคุยยาว เลือกสถานการณ์ในหน้าฝึกออกเสียงได้</span><button class="btn ghost" data-act="speak">ไปหน้าฝึกออกเสียง</button></div>
   </section>
@@ -359,6 +362,7 @@ body.dark-game nav .center span{background:#1d1d1d;box-shadow:0 0 0 6px #0a0a0a,
   <!-- TRANSLATE -->
   <section class="view" id="v-tr">
     <div class="top"><button class="ib" data-go="home" aria-label="กลับ"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button><div class="ttl">แปลภาษา</div></div>
+    <div class="chips trl" id="trLang" role="group" aria-label="ภาษาที่จะแปลด้วย"><button class="chip on" data-l="en">🇺🇸 อังกฤษ</button><button class="chip" data-l="zh">🇨🇳 จีน</button><button class="chip" data-l="ja">🇯🇵 ญี่ปุ่น</button></div>
     <div class="seg"><button id="dirTh" class="on">ไทย → อังกฤษ<small>พิมพ์หรือพูดไทย</small></button><button id="dirEn">อังกฤษ → ไทย<small>type or speak English</small></button></div>
     <div class="panel">
       <label for="trIn" style="font-size:13px;color:var(--muted);font-weight:400">พิมพ์ หรือกดไมค์แล้วพูด</label>
@@ -397,7 +401,7 @@ body.dark-game nav .center span{background:#1d1d1d;box-shadow:0 0 0 6px #0a0a0a,
 
   <!-- GAME MODE -->
   <section class="view" id="v-game">
-    <div class="ghead"><button class="ib" data-go="home" aria-label="กลับ"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b class="gtitle">GAME MODE</b><span class="glive" id="gmLive">● OFF</span></div>
+    <div class="ghead"><button class="ib" data-go="home" aria-label="กลับ"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><b class="gtitle">GAME MODE</b><span class="geng" id="gmEng"></span><span class="glive" id="gmLive">● OFF</span></div>
     <div class="gprof" id="gmProf" role="group" aria-label="ชุดเกม"></div>
     <div class="ghud" aria-live="polite"><span class="sub-en" id="gmEn">ภาษาอังกฤษที่ได้ยินจะขึ้นตรงนี้</span><span class="sub-th" id="gmTh">คำแปลไทยจะขึ้นตรงนี้</span><button class="gtv" id="gmTv" aria-label="ซับตัวใหญ่เต็มจอ">⛶</button></div>
     <div class="gwave" id="gmWave" aria-hidden="true"></div>
@@ -416,6 +420,8 @@ body.dark-game nav .center span{background:#1d1d1d;box-shadow:0 0 0 6px #0a0a0a,
       <summary>⚙ ตั้งค่าเกมโหมด</summary>
       <div class="seg" id="gmMode" role="group" aria-label="รูปแบบการแปล"><button data-m="instant">⚡ ทันที<small>แปลระหว่างพูด ในเครื่อง</small></button><button data-m="ai">แม่นยำ<small>ใช้สมอง AI ดูบทก่อนหน้า</small></button></div>
       <p class="note-s" id="gmMtInfo"></p>
+      <label>ภาษาที่ได้ยิน (แปลเป็นไทย)<select id="gmFrom"><option value="en">🇺🇸 อังกฤษ</option><option value="zh">🇨🇳 จีน</option><option value="ja">🇯🇵 ญี่ปุ่น</option></select></label>
+      <label class="check"><input type="checkbox" id="gmGender" checked>แยกเสียงพูดชาย/หญิง (ผู้ชายพูด = แปลเป็นผู้ชาย ♂ ผู้หญิงพูด = แปลเป็นผู้หญิง ♀)</label>
       <label>ฟังเสียงจาก<select id="gmSrc"><option value="mic">ไมค์ / หูฟัง (วางใกล้ทีวีหรือลำโพง)</option><option value="phone">เสียงจากแอปในมือถือ (ทดลอง)</option></select></label>
       <p class="note-s" id="gmSrcInfo"></p>
       <label>สิ่งที่ได้<select id="gmOut"><option value="both">เสียงพากย์ไทย + ซับ</option><option value="voice">เสียงพากย์อย่างเดียว</option><option value="sub">ซับอย่างเดียว (ไม่มีเสียง)</option></select></label>
@@ -560,7 +566,7 @@ body.dark-game nav .center span{background:#1d1d1d;box-shadow:0 0 0 6px #0a0a0a,
     </div>
     </details>
     <details class="srow"><summary><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2457D6" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg><span class="t"><b>เกี่ยวกับ DEN</b><span>เวอร์ชัน 0.9.2</span></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#68738A" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
-    <div class="panel"><span class="note-s">DEN เวอร์ชัน <b id="appVer">0.9.4</b> · แอปฝึกพูดและฟังภาษาอังกฤษด้วย AI · สมองในเครื่อง Gemma 4 (LiteRT-LM) · ข้อมูลการเรียนเก็บในเครื่องนี้</span>
+    <div class="panel"><span class="note-s">DEN เวอร์ชัน <b id="appVer">1.0</b> · แอปฝึกพูดและฟังภาษาอังกฤษด้วย AI · สมองในเครื่อง Gemma 4 (LiteRT-LM) · ข้อมูลการเรียนเก็บในเครื่องนี้</span>
       <label>อัปเดตแอป<select id="sUpd"><option value="auto">อัตโนมัติ (โหลดและติดตั้งให้เอง)</option><option value="ask">ถามก่อนอัปเดต</option><option value="off">ไม่ต้องตรวจ</option></select></label>
       <div class="row"><button class="pill" id="updNow">ตรวจหาอัปเดตตอนนี้</button></div>
       <p class="note-s" id="updInfo"></p></div>
@@ -683,7 +689,21 @@ const SC_TH = [
   ['th-taxi', 'แท็กซี่และถามทาง', 'Pai ... dai mai? • Jod tee nee', 'map', 'linear-gradient(155deg,#5AA0FF,#2457D6)', 'taking a taxi or Grab and asking for directions in Thai'],
   ['th-temple', 'เที่ยววัด', 'Manners • Dress • Wai', 'temple', 'linear-gradient(155deg,#F0609A,#BE185D)', 'visiting a Thai temple: manners, asking questions, buying tickets']
 ];
-const ALLSC = SC_EN.concat(SC_TH);
+const SC_ZH = [
+  ['zh-greet', 'ทักทายภาษาจีน', '你好 • 谢谢 • 我叫…', 'people', 'linear-gradient(155deg,#FF6B5B,#DE2910)', 'greetings, introducing yourself, thanks and simple small talk in Mandarin'],
+  ['zh-food', 'สั่งอาหารจีน', '菜单 • 不要辣 • 买单', 'food', 'linear-gradient(155deg,#FFB547,#F08A00)', 'ordering food in a Chinese restaurant: menu, spicy level, paying the bill; the teacher plays the waiter'],
+  ['zh-shop', 'ช้อปปิ้ง ต่อราคา', '多少钱 • 便宜一点', 'bag', 'linear-gradient(155deg,#FFC24D,#F59E0B)', 'shopping and bargaining at a Chinese market; the teacher plays the seller'],
+  ['zh-travel', 'เที่ยวจีน', '地铁 • 酒店 • 怎么走', 'plane', 'linear-gradient(155deg,#5AA0FF,#2457D6)', 'travelling in China: metro, taxi, hotel and asking for directions'],
+  ['zh-work', 'คุยงานกับคนจีน', '会议 • 合作 • 联系', 'work', 'linear-gradient(155deg,#3987F6,#102B70)', 'simple business Mandarin: meeting partners, introducing your company, polite work phrases'],
+];
+const SC_JA = [
+  ['ja-greet', 'ทักทายภาษาญี่ปุ่น', 'こんにちは • ありがとう • はじめまして', 'people', 'linear-gradient(155deg,#FF7E9B,#BC002D)', 'greetings, introducing yourself (はじめまして) and polite small talk in Japanese'],
+  ['ja-food', 'ร้านอาหารญี่ปุ่น', 'メニュー • お会計 • おすすめ', 'food', 'linear-gradient(155deg,#FFB547,#F08A00)', 'ordering at a Japanese restaurant or ramen shop: menu, recommendations, paying; the teacher plays the staff'],
+  ['ja-shop', 'ช้อปปิ้ง คอนบินิ', 'いくら • 袋 • 免税', 'bag', 'linear-gradient(155deg,#FFC24D,#F59E0B)', 'shopping and convenience stores in Japan: prices, bags, tax free; the teacher plays the clerk'],
+  ['ja-travel', 'เที่ยวญี่ปุ่น', '駅 • 電車 • どこですか', 'plane', 'linear-gradient(155deg,#5AA0FF,#2457D6)', 'travelling in Japan: trains, stations, hotels and asking for directions politely'],
+  ['ja-anime', 'อนิเมะ เกม วัฒนธรรม', 'アニメ • ゲーム • 好き', 'people', 'linear-gradient(155deg,#A57BFF,#7C3AED)', 'talking about anime, games and Japanese culture with simple Japanese'],
+];
+const ALLSC = SC_EN.concat(SC_TH, SC_ZH, SC_JA);
 const scenOf = (id) => ALLSC.find((s) => s[0] === id) || SC_EN[0];
 function chips(box, list, cur, onPick) {
   box.textContent = '';
@@ -778,6 +798,7 @@ const AZV = {
 };
 const AZ_EN = { US: { F: 'en-US-AvaNeural', M: 'en-US-AndrewNeural' }, UK: { F: 'en-GB-SoniaNeural', M: 'en-GB-RyanNeural' }, AU: { F: 'en-AU-NatashaNeural', M: 'en-AU-WilliamNeural' } };
 function voiceFor(lang) {
+  if (lang === 'zh' || lang === 'ja') { const t = TUTOR[lang]; return NATIVE && NATIVE.azureReady && NATIVE.azureReady() ? 'az:' + t.az : ''; }
   const v = (lang === 'th' ? S.voiceTh : S.voiceEn) || '';
   if (v === 'az:F' || v === 'az:M') return 'az:' + AZ_EN[S.accent || 'US'][v.slice(3)];
   return v;
@@ -787,7 +808,7 @@ function nativeSay(text, lang, rate, pitch, queue, voice) {
   return new Promise((res) => {
     const id = 't' + (++ttsN); ttsWait[id] = res;
     if (lang === 'th' && S.gmDial === 'south') rate = (rate || 1) * 1.12; // southern speech is quicker
-    const L = lang === 'th' ? 'th-TH' : String(lang).includes('-') ? lang : ACC[S.accent], v = voice === undefined ? voiceFor(lang) : voice;
+    const L = lang === 'th' ? 'th-TH' : lang === 'zh' ? 'zh-CN' : lang === 'ja' ? 'ja-JP' : String(lang).includes('-') ? lang : ACC[S.accent], v = voice === undefined ? voiceFor(lang) : voice;
     if (NATIVE.speakV) NATIVE.speakV(id, String(text), L, rate || 1, pitch || 1, !!queue, v);
     else NATIVE.speak(id, String(text), L, rate || 1, pitch || 1, !!queue);
   });
@@ -877,8 +898,9 @@ function makeDict() {
 function makeNativeDict() {
   const h = { p: null, f: null, s: null }; let sRes = null, sRej = null;
   DENBus.on('stt', (ev) => {
-    if (ev.kind === 'partial') { if (h.p) h.p({ text: ev.text }); }
-    else if (ev.kind === 'final') { if (h.f) h.f({ text: ev.text }); }
+    if (ev.kind === 'partial') { if (h.p) h.p({ text: ev.text, f0: ev.f0 }); }
+    else if (ev.kind === 'final') { if (h.f) h.f({ text: ev.text, f0: ev.f0 }); }
+    else if (ev.kind === 'engine') { if (window.gmEngine) window.gmEngine(ev); }
     else if (ev.kind === 'state') { if (ev.state === 'listening' && sRes) { sRes(); sRes = sRej = null; } if (h.s) h.s({ state: ev.state, reason: ev.reason }); }
     else if (ev.kind === 'error') { if (sRej) { sRej({ code: ev.code }); sRes = sRej = null; } }
     else if (ev.kind === 'rms') { if (window.gmLevel) window.gmLevel(ev.v); }
@@ -926,10 +948,10 @@ function stopSpeech() { try { if (NATIVE) NATIVE.ttsStop(); if (window.speechSyn
 /* ---------- speech in ---------- */
 let mic = null;
 function wireDict() {
-  dict.onPartial(({ text }) => { if (mic && mic.onPartial) mic.onPartial((mic.perPhrase ? text : (mic.acc + ' ' + text)).trim()); });
-  dict.onFinal(({ text }) => {
+  dict.onPartial(({ text, f0 }) => { if (mic && mic.onPartial) mic.onPartial((mic.perPhrase ? text : (mic.acc + ' ' + text)).trim(), f0); });
+  dict.onFinal(({ text, f0 }) => {
     if (!mic) return;
-    if (mic.perPhrase) { mic.onPhrase(text); return; }
+    if (mic.perPhrase) { mic.onPhrase(text, f0); return; }
     mic.acc = (mic.acc + ' ' + text).trim(); if (mic.onPartial) mic.onPartial(mic.acc);
   });
   dict.onState(({ state, reason }) => {
@@ -1038,7 +1060,7 @@ const isGroup = () => String(curChar).startsWith('g:');
 const groupChars = () => isGroup() ? curChar.slice(2).split('+').map(charOf) : [charOf(curChar)];
 function charCard(c) { return '<svg viewBox="0 0 160 96" aria-hidden="true"><rect width="160" height="96" fill="' + c.bg + '"/>' + c.art + '</svg>'; }
 function charFace(c, size) { return '<svg width="' + size + '" height="' + size + '" viewBox="44 14 72 72" aria-hidden="true"><rect x="44" y="14" width="72" height="72" fill="' + c.bg + '"/>' + c.art + '</svg>'; }
-function chatKey(scen) { return (curChar === 'alex' ? '' : curChar + '_') + scen; }
+function chatKey(scen) { return /^(th|zh|ja)-/.test(scen) || curChar === 'alex' ? scen : curChar + '_' + scen; }
 // speak a line in a character's own voice (Azure neural voice if a key is saved, else the phone's voice with its own pitch/accent)
 function sayChar(c, text, rate) {
   if (!text) return Promise.resolve();
@@ -1052,9 +1074,31 @@ function sayChar(c, text, rate) {
 let chatScen = store.get('chatScen', 'daily');
 let chat = [], busy = false;
 const isTh = () => chatScen.startsWith('th-');
-const tLang = () => isTh() ? 'th' : 'en';
+const TL = () => chatScen.startsWith('zh-') ? 'zh' : chatScen.startsWith('ja-') ? 'ja' : chatScen.startsWith('th-') ? 'th' : 'en';
+const notEn = () => TL() !== 'en';
+const tLang = () => TL();
+const TUTOR = {
+  zh: { id: 'lin', name: 'Lin', thn: 'หลิน', flag: 'CN', loc: 'zh-CN', g: 'M', az: 'zh-CN-YunxiNeural', pitch: 0.95, rate: 0.9, col: '#DE2910', bg: '#FFF1EC', reading: 'pinyin with tone marks', lang: 'Mandarin Chinese (Simplified characters)', thLang: 'จีน',
+    persona: 'a cheerful Mandarin teacher in his 30s from Beijing who has taught many Thai students and loves Chinese food and tea',
+    art: '<path d="M28 96c4-36 100-36 104 0z" fill="#B71C1C"/><circle cx="80" cy="46" r="23" fill="#F3D3B5"/><path d="M57 42c2-18 44-20 46 0-6-8-38-10-46 0z" fill="#151515"/><rect x="62" y="44" width="14" height="9" rx="4" fill="none" stroke="#222" stroke-width="2"/><rect x="84" y="44" width="14" height="9" rx="4" fill="none" stroke="#222" stroke-width="2"/><path d="M76 48h8" stroke="#222" stroke-width="2"/><path d="M73 58q7 4 14 0" stroke="#7a3b2a" stroke-width="2.5" fill="none" stroke-linecap="round"/>' },
+  ja: { id: 'yuki', name: 'Yuki', thn: 'ยูกิ', flag: 'JP', loc: 'ja-JP', g: 'F', az: 'ja-JP-NanamiNeural', pitch: 1.08, rate: 0.9, col: '#BC002D', bg: '#FFF0F3', reading: 'romaji', lang: 'Japanese (kana and simple kanji)', thLang: 'ญี่ปุ่น',
+    persona: 'a kind, patient Japanese teacher in her late 20s from Kyoto who loves anime, cafes and explaining Japanese manners',
+    art: '<circle cx="80" cy="120" r="52" fill="#BC002D"/><path d="M52 70c-8-46 64-46 56 0z" fill="#2a1a12"/><circle cx="80" cy="48" r="22" fill="#F6D9BF"/><path d="M58 46c0-20 44-20 44 0-12-12-32-12-44 0z" fill="#2a1a12"/><circle cx="72" cy="50" r="2.5"/><circle cx="88" cy="50" r="2.5"/><path d="M74 58q6 5 12 0" stroke="#b33" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M98 34l8-4 2 8z" fill="#FFB6C8"/>' },
+};
+const tutorOf = () => TUTOR[TL()] || null;
 function tutorPrompt() {
   const sc = scenOf(chatScen);
+  const tu = tutorOf();
+  if (tu) return `You are ${tu.name} (${tu.thn}), ${tu.persona}. You teach ${tu.lang} to a Thai learner who is a beginner. Scenario: ${sc[5]}. Talk like a real, friendly person and play your role in the scenario.
+${memBlock()}
+- "line": 1-2 short, simple spoken sentences in ${tu.lang}, then one simple question. Use beginner words.
+- "reading": the ${tu.reading} for "line".
+- "trans": natural spoken Thai meaning of "line".
+- If the learner writes in Thai (or mixes Thai), understand it, answer the meaning, and put in "say_it" what they should say in ${tu.lang} followed by the ${tu.reading} in brackets.
+- If their ${tu.thLang === 'จีน' ? 'Chinese' : 'Japanese'} has a mistake, fix the ONE most important one in "fix" with a short reason IN THAI.
+- "better": a more natural or polite way to say it in this situation (with ${tu.reading} in brackets), with when to use it IN THAI, or null.
+- new_words: 0-2 useful words, each {"word":"word (${tu.reading})","meaning":"Thai meaning"}.
+Return ONLY JSON: {"line":"","reading":"","trans":"","say_it":null,"fix":null,"better":null,"new_words":[]} where fix is {"wrong":"","right":"","why":""} or null and better is {"phrase":"","when":""} or null.`;
   if (isTh()) return `You are Nam (น้ำ), a friendly Thai woman and patient Thai teacher for English-speaking foreigners. Scenario: ${sc[5]}. Learner level: ${S.level}.
 Talk like a real person. "line": 1-2 short, simple spoken Thai sentences (polite, with ค่ะ), then one simple question. "trans": English translation plus a simple romanization in brackets.
 Teach inside the conversation: if the learner writes in English, put the Thai they should say in say_it (Thai script + romanization). Fix ONE important Thai mistake in "fix" (why in English). Give a more polite/natural Thai option in "better" when useful (when to use it, in English). new_words: 0-2 Thai words with English meaning.
@@ -1135,7 +1179,7 @@ async function coachTurn(m, said, prev) {
   } catch (e) { /* the conversation still works without the check */ }
   ph.remove(); renderChat(); scrollEnd();
 }
-const transcript = () => chat.filter((m) => m.role !== 'sugg').slice(-14).map((m) => m.role === 'me' ? 'Learner: ' + (m.img ? '(sent a photo) ' : '') + m.text : (isTh() ? 'Nam' : charOf(m.who || curChar).name) + ': ' + m.data.line).join('\n');
+const transcript = () => chat.filter((m) => m.role !== 'sugg').slice(-14).map((m) => m.role === 'me' ? 'Learner: ' + (m.img ? '(sent a photo) ' : '') + m.text : (isTh() ? 'Nam' : tutorOf() ? tutorOf().name : charOf(m.who || curChar).name) + ': ' + m.data.line).join('\n');
 function renderMsg(m) {
   const log = $('#log');
   if (m.role === 'me') {
@@ -1156,11 +1200,12 @@ function renderMsg(m) {
     log.appendChild(c); return;
   }
   const d = m.data, l = el('div', 'line ai'), av = el('div', 'bot');
-  const who = isTh() ? null : charOf(m.who || (isGroup() ? groupChars()[0].id : curChar));
+  const who = isTh() ? null : notEn() ? tutorOf() : charOf(m.who || (isGroup() ? groupChars()[0].id : curChar));
   if (who) { av.innerHTML = charFace(who, 30); av.classList.add('face'); } else av.innerHTML = BOT;
   const b = el('div', 'bub');
   if (who && isGroup()) { const n = el('span', 'who', who.name); n.style.color = who.col; b.appendChild(n); }
   b.appendChild(el('span', 'en', d.line || ''));
+  if (d.reading) b.appendChild(el('span', 'rd', d.reading));
   if (S.showTh && d.trans) b.appendChild(el('span', 'th', dialectTh(String(d.trans), S.gmDial)));
   if (who) { const r = el('div', 'row'), a1 = el('button', 'pill', 'ฟัง'), a2 = el('button', 'pill', 'ฟังช้า'); a1.addEventListener('click', () => { stopSpeech(); sayChar(who, d.line); }); a2.addEventListener('click', () => { stopSpeech(); sayChar(who, d.line, 0.65); }); r.append(a1, a2); b.appendChild(r); }
   else b.appendChild(speakRow(d.line, tLang()));
@@ -1182,7 +1227,7 @@ function renderMsg(m) {
     log.appendChild(c);
   } else if (d.good) log.appendChild(el('span', 'words', 'ครู: ประโยคของคุณถูกต้องแล้ว 👍'));
   if (d.fix && d.fix.right) {
-    const c = el('div', 'card fix'); c.appendChild(el('span', 'lbl', isTh() ? 'Nam fixes' : 'AI ช่วยแก้'));
+    const c = el('div', 'card fix'); c.appendChild(el('span', 'lbl', isTh() ? 'Nam fixes' : (tutorOf() ? tutorOf().name + ' ช่วยแก้' : 'AI ช่วยแก้')));
     const ln = el('span', 'big'); ln.append(el('s', null, d.fix.wrong || ''), document.createTextNode(' → ' + d.fix.right));
     c.appendChild(ln); if (why(d.fix)) c.appendChild(el('span', null, why(d.fix))); c.appendChild(speakRow(d.fix.right, tLang())); log.appendChild(c);
   }
@@ -1191,13 +1236,19 @@ function renderMsg(m) {
     c.appendChild(el('span', 'big', d.better.phrase)); if (when(d.better)) c.appendChild(el('span', null, when(d.better))); c.appendChild(speakRow(d.better.phrase, tLang())); log.appendChild(c);
   }
   if (d.say_it) {
-    const c = el('div', 'card say'); c.appendChild(el('span', 'lbl', isTh() ? 'Say it in Thai' : 'ประโยคนี้พูดเป็นอังกฤษว่า'));
+    const c = el('div', 'card say'); c.appendChild(el('span', 'lbl', isTh() ? 'Say it in Thai' : 'ประโยคนี้พูดเป็น' + (tutorOf() ? tutorOf().thLang : 'อังกฤษ') + 'ว่า'));
     c.appendChild(el('span', 'big', d.say_it));
     const row = speakRow(d.say_it, tLang()), rep = el('button', 'pill', 'พูดตาม'), res = el('span', null, '');
-    rep.addEventListener('click', () => micClick(rep, (t) => { res.textContent = t; }, (t) => { if (!t) { res.textContent = ''; return; } if (isTh()) { res.textContent = 'คุณพูดว่า "' + t + '"'; return; } const sc = compare(d.say_it, t); res.textContent = 'คุณพูดว่า "' + t + '" · ตรง ' + sc.score + '%'; if (sc.score >= 60) gain(10, 'speak'); }, { lang: isTh() ? 'th-TH' : 'en-US' }));
+    rep.addEventListener('click', () => micClick(rep, (t) => { res.textContent = t; }, (t) => { if (!t) { res.textContent = ''; return; } if (isTh()) { res.textContent = 'คุณพูดว่า "' + t + '"'; return; } const sc = tutorOf() ? cjkScore(d.say_it, t) : compare(d.say_it, t); res.textContent = 'คุณพูดว่า "' + t + '" · ตรง ' + sc.score + '%'; if (sc.score >= 60) gain(10, 'speak'); }, { lang: isTh() ? 'th-TH' : tutorOf() ? tutorOf().loc : 'en-US' }));
     row.appendChild(rep); c.append(row, res); log.appendChild(c);
   }
   if (m.added && m.added.length) log.appendChild(el('span', 'words', 'เก็บเข้าคลังคำ: ' + m.added.join(' · ')));
+}
+// Chinese / Japanese have no spaces: compare by characters (ignoring the reading in brackets)
+function cjkScore(target, heard) {
+  const clean = (x) => String(x).replace(/[(（][^)）]*[)）]/g, '').replace(/[\s,.!?，。！？、「」]/g, '');
+  const a = clean(target), b = clean(heard); if (!a) return { score: 0 };
+  return { score: Math.max(0, Math.round((1 - lev(a, b) / Math.max(a.length, b.length)) * 100)) };
 }
 function hhmm(t) { const d = new Date(t || Date.now()); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
 function saveChat() { store.raw('chat_' + chatKey(chatScen), chat.filter((m) => m.role !== 'sugg').slice(-40).map((m) => Object.assign({}, m, { img: null }))); }
@@ -1214,7 +1265,7 @@ async function aiTurn(images) {
   try {
     const d = await askJSON(prompt, 'default', images);
     let m;
-    if (isGroup() && !isTh()) {
+    if (isGroup() && !notEn()) {
       const ids = groupChars().map((c) => c.id);
       const turns = (d && Array.isArray(d.turns) ? d.turns : []).filter((x) => x && x.line).slice(0, 3);
       if (!turns.length) throw { code: 'bad_json' };
@@ -1230,13 +1281,14 @@ async function aiTurn(images) {
     } else {
       if (d && !d.line && d.reply_en) { d.line = d.reply_en; d.trans = d.reply_th; }
       if (!d || !d.line) throw { code: 'bad_json' };
-      m = { role: 'ai', who: isTh() ? undefined : curChar, data: d, added: saveWords(d.new_words), t: Date.now() };
+      m = { role: 'ai', who: notEn() ? undefined : curChar, data: d, added: tutorOf() ? [] : saveWords(d.new_words), t: Date.now() };
+      if (tutorOf() && Array.isArray(d.new_words) && d.new_words.length) m.added = d.new_words.filter((w) => w && w.word).map((w) => w.word + ' = ' + (w.meaning || '')).slice(0, 2);
       chat.push(m); saveChat(); typing.remove(); renderMsg(m); scrollEnd(); updVocab(); updProgress(); noteMistake(d);
-      if (S.autoSpeak) { stopSpeech(); if (isTh()) say(d.line, 'th'); else sayChar(charOf(curChar), d.line); }
+      if (S.autoSpeak) { stopSpeech(); if (isTh()) say(d.line, 'th'); else sayChar(tutorOf() || charOf(curChar), d.line); }
     }
     const mine = chat.filter((x) => x.role === 'me'), last = mine[mine.length - 1], prevAi = last ? chat.slice(0, chat.indexOf(last)).filter((x) => x.role === 'ai').pop() : null;
     const lastIdx = chat.indexOf(last), aiAfter = chat.slice(lastIdx + 1).every((x) => x.role === 'ai');
-    if (!isTh() && !images && last && last.text && lastIdx >= 0 && aiAfter && lastIdx < chat.length - 1) await coachTurn(m, last.text, prevAi && prevAi.data ? prevAi.data.line : '');
+    if (!notEn() && !images && last && last.text && lastIdx >= 0 && aiAfter && lastIdx < chat.length - 1) await coachTurn(m, last.text, prevAi && prevAi.data ? prevAi.data.line : '');
     setTimeout(() => maybeSummarize(false), 1500);
   } catch (e) { if (e && (e.code === 'no_model' || e.code === 'no_ai')) { typing.remove(); renderSetup($('#log')); } else typing.textContent = aiError(e); }
   onlineState(); busy = false;
@@ -1249,16 +1301,17 @@ function renderQuick() {
   const pol = el('button', null, isTh() ? 'More polite?' : 'พูดให้สุภาพ'); pol.addEventListener('click', polite); q.appendChild(pol);
   const tr = el('button', null, S.showTh ? 'ซ่อนคำแปล' : 'แปลประโยค'); tr.addEventListener('click', () => { S.showTh = !S.showTh; saveS(); syncCallBtns(); renderChat(); renderQuick(); }); q.appendChild(tr);
   const sc = $('#scenChat'); sc.textContent = '';
-  (isTh() ? SC_TH : SC_EN).forEach((s) => { const b = el('button', s[0] === chatScen ? 'on' : null, s[1]); b.addEventListener('click', () => switchScen(s[0])); sc.appendChild(b); });
+  ({ th: SC_TH, zh: SC_ZH, ja: SC_JA }[TL()] || SC_EN).forEach((s) => { const b = el('button', s[0] === chatScen ? 'on' : null, s[1]); b.addEventListener('click', () => switchScen(s[0])); sc.appendChild(b); });
 }
 function switchScen(id) { chatScen = id; store.set('chatScen', id); chat = loadChat(id); renderChat(); renderQuick(); headTitle(); if (!chat.length) aiTurn(); }
 function newChat() { chat = []; saveChat(); renderChat(); $('#csets').classList.add('hidden'); aiTurn(); }
 function headTitle() {
-  const gc = groupChars();
+  const tu = tutorOf(), gc = tu ? [tu] : groupChars();
   $('#chatTitle').textContent = isTh() ? 'Nam' : gc.map((c) => c.name).join(' + ');
   $('#flag').innerHTML = isTh() ? FLAG.TH : gc.map((c) => FLAG[c.flag] || FLAG.US).join(' ');
   $('#cav').innerHTML = (isTh() ? BOT.replace('width="34" height="34"', 'width="30" height="30"') : gc.map((c) => charFace(c, gc.length > 1 ? 30 : 44)).join('')) + '<i></i>';
-  $('#cav').classList.toggle('duo', gc.length > 1 && !isTh());
+  $('#cav').classList.toggle('duo', gc.length > 1 && !notEn());
+  const seg = $('#micSeg button[data-l="en-US"]'); if (seg) seg.textContent = tu ? (TL() === 'zh' ? '中文' : '日本語') : 'EN';
   onlineState();
 }
 function brainReady() { if (!sample) return false; if (AI.provider === 'local') return !!(NATIVE && nativeStatus().loaded); return true; }
@@ -1266,11 +1319,11 @@ function onlineState() {
   const ok = brainReady();
   $('#cav').classList.toggle('live', ok); $('#textRow').classList.toggle('off', !ok);
   const eng = AI.provider === 'local' ? 'Gemma ในเครื่อง' : AI.provider === 'gemini' ? 'Gemini' : 'Typhoon';
-  setStatus(ok ? 'ออนไลน์ · ' + eng : (isTh() ? 'ครูภาษาไทย AI · ยังไม่เปิดสมอง' : 'ครู AI · ยังไม่เปิดสมอง'));
+  setStatus(ok ? 'ออนไลน์ · ' + eng : (notEn() ? 'ครูภาษา' + (tutorOf() ? tutorOf().thLang : 'ไทย') + ' AI · ยังไม่เปิดสมอง' : 'ครู AI · ยังไม่เปิดสมอง'));
 }
 function renderSetup(box) {
   const hero = el('div', 'hero'); const av = el('span', 'bigav'); av.innerHTML = BOT.replace('width="34" height="34"', 'width="76" height="76"');
-  hero.append(av, el('h2', null, (isTh() ? 'Nam' : groupChars().map((c) => c.name).join(' + ')) + ' กำลังรอสมอง'), el('p', null, 'โหลดสมอง AI ลงเครื่องครั้งเดียว แล้วคุยฝึกภาษาได้ตลอด ไม่ต้องใช้เน็ต'));
+  hero.append(av, el('h2', null, (isTh() ? 'Nam' : tutorOf() ? tutorOf().name : groupChars().map((c) => c.name).join(' + ')) + ' กำลังรอสมอง'), el('p', null, 'โหลดสมอง AI ลงเครื่องครั้งเดียว แล้วคุยฝึกภาษาได้ตลอด ไม่ต้องใช้เน็ต'));
   const c = el('div', 'setup'); c.appendChild(el('b', null, 'เปิดสมอง AI ใน 3 ขั้น'));
   [['1', 'เลือก Gemma 4 E2B (2.6 GB)'], ['2', 'ดาวน์โหลดผ่าน Wi-Fi'], ['3', 'กด "เปิดใช้สมองนี้" แล้วเริ่มคุยได้เลย']].forEach(([n, t]) => { const r = el('div', 'step'); r.append(el('span', 'n', n), el('span', null, t)); c.appendChild(r); });
   const go1 = el('button', 'btn', 'ไปเปิดสมอง AI'); go1.addEventListener('click', () => openAiSettings('local'));
@@ -1293,7 +1346,7 @@ function openChat(scen) {
 }
 function closeChat() { if (NATIVE && NATIVE.setBarColor) NATIVE.setBarColor(document.body.classList.contains('dark-game') ? '#000000' : '#244DA8'); maybeSummarize(true); stopSpeech(); if (mic) dict.stop().catch(() => {}); $('#call').classList.add('hidden'); document.body.style.overflow = ''; }
 function openPicker() {
-  if (isTh()) { toast('โหมดเรียนไทยคุยกับครูน้ำ'); return; }
+  if (notEn()) { toast(isTh() ? 'โหมดเรียนไทยคุยกับครูน้ำ' : 'โหมดเรียนภาษา' + tutorOf().thLang + 'คุยกับครู' + tutorOf().thn + ' เลือกบทเรียนภาษาอังกฤษเพื่อเปลี่ยนตัวละคร'); return; }
   const g = $('#cgrid'); g.textContent = '';
   CHARS.forEach((c) => {
     const b = el('button', c.id === curChar ? 'on' : null);
@@ -1325,7 +1378,7 @@ function syncCallBtns() { $('#spkToggle').innerHTML = S.autoSpeak ? WAVE_ON : WA
 async function suggest() {
   const lastAi = [...chat].reverse().find((m) => m.role === 'ai'); if (!lastAi || busy) return; busy = true;
   const typing = el('div', 'typing', 'กำลังคิดคำตอบให้…'); $('#log').appendChild(typing); scrollEnd();
-  const lang = isTh() ? 'Thai (with romanization in brackets)' : 'English', mean = isTh() ? 'English' : 'Thai';
+  const tu = tutorOf(), lang = isTh() ? 'Thai (with romanization in brackets)' : tu ? tu.lang + ' (with ' + tu.reading + ' in brackets)' : 'English', mean = isTh() ? 'English' : 'Thai';
   try {
     const d = await askJSON(`Your conversation partner (scenario: ${scenOf(chatScen)[5]}) just said: "${lastAi.data.line}". Suggest 3 short natural replies in ${lang} that a learner at level ${S.level} could say back, from easy to more natural. Return ONLY JSON {"replies":[{"text":"","mean":"${mean} meaning"}]}`, 'quick');
     typing.remove();
@@ -1349,7 +1402,7 @@ $('#qSlow').addEventListener('click', () => sendText('Could you speak more slowl
 $('#chatSend').addEventListener('click', sendChat);
 $('#chatIn').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChat(); } });
 const HINT = 'แตะไมค์แล้วพูด';
-$('#chatMic').addEventListener('click', () => micClick($('#chatMic'), (t) => { $('#micHint').textContent = t || 'กำลังฟัง…'; }, (t) => { $('#micHint').innerHTML = HINT; if (t) sendText(t, true); }, { lang: isTh() ? 'th-TH' : (S.micLang || 'en-US') }));
+$('#chatMic').addEventListener('click', () => micClick($('#chatMic'), (t) => { $('#micHint').textContent = t || 'กำลังฟัง…'; }, (t) => { $('#micHint').innerHTML = HINT; if (t) sendText(t, true); }, { lang: isTh() ? 'th-TH' : tutorOf() ? (S.micLang === 'th-TH' ? 'th-TH' : tutorOf().loc) : (S.micLang || 'en-US') }));
 function micChip() { $$('#micSeg button').forEach((b) => b.classList.toggle('on', b.dataset.l === (S.micLang || 'en-US'))); }
 $$('#micSeg button').forEach((b) => b.addEventListener('click', () => { S.micLang = b.dataset.l; saveS(); micChip(); }));
 micChip();
@@ -1385,10 +1438,10 @@ function compare(target, said) {
 }
 
 /* ---------- lessons ---------- */
-let lsTh = false;
+let lsTh = false, lsLang = 'en';
 function renderLessons() {
   const box = $('#lessonList'); box.textContent = '';
-  (lsTh ? SC_TH : SC_EN.slice(0, 6)).forEach((s) => {
+  ({ th: SC_TH, zh: SC_ZH, ja: SC_JA }[lsLang] || SC_EN.slice(0, 7)).forEach((s) => {
     const r = el('button', 'lesson'); r.setAttribute('aria-label', 'เริ่มบทเรียน ' + s[1]);
     const th = el('div', 'thumb'); th.style.background = ['#2457D6', '#F2A33A', '#7955D9', '#20A878'][box.children.length % 4]; th.innerHTML = ICONS[s[3]];
     const tx = el('div', 'txt'); tx.append(el('b', null, s[1]), el('small', null, s[2]));
@@ -1396,26 +1449,34 @@ function renderLessons() {
     r.append(th, tx, ch); r.addEventListener('click', () => { gain(0, 'lesson'); P.lt = (P.lt || 0) + 1; store.set('progress', P); openChat(s[0]); }); box.appendChild(r);
   });
 }
-$('#lsEn').addEventListener('click', () => { lsTh = false; $('#lsEn').classList.add('on'); $('#lsTh').classList.remove('on'); renderLessons(); });
-$('#lsTh').addEventListener('click', () => { lsTh = true; $('#lsTh').classList.add('on'); $('#lsEn').classList.remove('on'); renderLessons(); });
+[['lsEn', 'en'], ['lsZh', 'zh'], ['lsJa', 'ja'], ['lsTh', 'th']].forEach(([id, l]) => $('#' + id).addEventListener('click', () => {
+  lsLang = l; lsTh = l === 'th'; ['lsEn', 'lsZh', 'lsJa', 'lsTh'].forEach((x) => $('#' + x).classList.toggle('on', x === id)); renderLessons();
+}));
 
 /* ---------- translate ---------- */
-let toEn = true;
-function setDir(en) { toEn = en; $('#dirTh').classList.toggle('on', en); $('#dirEn').classList.toggle('on', !en); $('#trIn').placeholder = en ? 'เช่น ห้องน้ำอยู่ที่ไหนครับ' : 'e.g. Could you keep an eye on my bag?'; }
+let toEn = true, trL = 'en';
+const TRL = { en: { th: 'อังกฤษ', name: 'English', loc: 'en-US', hint: 'type or speak English', ex: 'e.g. Could you keep an eye on my bag?' }, zh: { th: 'จีน', name: 'Mandarin Chinese (Simplified)', loc: 'zh-CN', hint: '输入或说中文', ex: '例如：洗手间在哪里？' }, ja: { th: 'ญี่ปุ่น', name: 'Japanese', loc: 'ja-JP', hint: '日本語で入力・話す', ex: '例：トイレはどこですか？' } };
+function trLabels() {
+  const L = TRL[trL]; $('#dirTh').innerHTML = 'ไทย → ' + L.th + '<small>พิมพ์หรือพูดไทย</small>'; $('#dirEn').innerHTML = L.th + ' → ไทย<small>' + L.hint + '</small>';
+  $('#trIn').placeholder = toEn ? 'เช่น ห้องน้ำอยู่ที่ไหนครับ' : L.ex;
+  $$('#trLang button').forEach((b) => b.classList.toggle('on', b.dataset.l === trL));
+}
+$$('#trLang button').forEach((b) => b.addEventListener('click', () => { trL = b.dataset.l; trLabels(); }));
+function setDir(en) { toEn = en; $('#dirTh').classList.toggle('on', en); $('#dirEn').classList.toggle('on', !en); trLabels(); }
 $('#dirTh').addEventListener('click', () => setDir(true));
 $('#dirEn').addEventListener('click', () => setDir(false));
-$('#trMic').addEventListener('click', () => micClick($('#trMic'), (t) => { $('#trIn').value = t; }, (t) => { if (t) { $('#trIn').value = t; translate(); } }, { lang: toEn ? 'th-TH' : 'en-US' }));
+$('#trMic').addEventListener('click', () => micClick($('#trMic'), (t) => { $('#trIn').value = t; }, (t) => { if (t) { $('#trIn').value = t; translate(); } }, { lang: toEn ? 'th-TH' : TRL[trL].loc }));
 $('#trGo').addEventListener('click', translate);
 async function translate() {
   const text = $('#trIn').value.trim(); if (!text) return;
   const out = $('#trOut'); out.textContent = ''; out.appendChild(el('p', null, 'กำลังแปล…'));
-  const from = toEn ? 'Thai (it may be Isan or Southern dialect)' : 'English', to = toEn ? 'English' : 'Thai' + diaInstr().replace(' Write the Thai', ' (write the translation');
+  const from = toEn ? 'Thai (it may be Isan or Southern dialect)' : TRL[trL].name, to = toEn ? TRL[trL].name : 'Thai' + diaInstr().replace(' Write the Thai', ' (write the translation');
   const toFix = to.includes('(write') ? to + ')' : to;
   const prompt = `Translate the ${from} text below into natural, spoken ${toFix}, as a native speaker would really say it in that situation. The reader is a Thai learner of English who prefers a ${S.accent} accent.
 Return ONLY JSON: {"translation":"","reading_th":"","romanization":"","alternatives":[],"note_th":""}
-- reading_th: if the translation is English, a Thai-script pronunciation guide for it (e.g. "แวร์ อิซ เดอะ เรสท์รูม"); otherwise "".
-- romanization: if the translation is Thai, RTGS romanization; otherwise "".
-- alternatives: up to 3 other English ways to say it, each {"label_th":"สุภาพกว่า / กันเอง / UK ...","text":""}; [] if the translation is Thai.
+- reading_th: if the translation is not Thai, a Thai-script pronunciation guide for it (e.g. "แวร์ อิซ เดอะ เรสท์รูม", "หนี่ ห่าว", "อาริงาโตะ"); otherwise "".
+- romanization: ${!toEn ? 'RTGS romanization of the Thai' : trL === 'zh' ? 'pinyin with tone marks' : trL === 'ja' ? 'romaji' : '""'}.
+- alternatives: up to 3 other ${toEn ? TRL[trL].name : 'English'} ways to say it, each {"label_th":"สุภาพกว่า / กันเอง / ...","text":""}; [] if the translation is Thai.
 - note_th: one short Thai tip about usage, politeness or a tricky word; "" if nothing useful.
 Text:
 """${text.replace(/"""/g, '"')}"""`;
@@ -1427,17 +1488,17 @@ Text:
     box.appendChild(el('span', 'big', d.translation || ''));
     if (d.reading_th) box.appendChild(el('span', 'note', 'คำอ่าน: ' + d.reading_th));
     if (d.romanization) box.appendChild(el('span', 'note', d.romanization));
-    box.appendChild(speakRow(d.translation, lang, true));
+    box.appendChild(speakRow(d.translation, toEn ? trL : 'th', true));
     (Array.isArray(d.alternatives) ? d.alternatives : []).slice(0, 3).forEach((a) => {
       if (!a || !a.text) return;
       const r = el('div', 'alt'), t = el('div'); t.append(el('div', 'note', a.label_th || ''), el('div', null, a.text));
-      const b = el('button', 'pill', 'ฟัง'); b.addEventListener('click', () => say(a.text, 'en'));
+      const b = el('button', 'pill', 'ฟัง'); b.addEventListener('click', () => say(a.text, trL));
       r.append(t, b); box.appendChild(r);
     });
     if (d.note_th) box.appendChild(el('span', 'note', d.note_th));
     const sv = el('button', 'pill dark', 'เก็บเข้าคลังคำ'); sv.style.alignSelf = 'flex-start';
     sv.addEventListener('click', () => { const en = toEn ? d.translation : text, th = toEn ? text : d.translation; if (en.length > 120) { toast('ประโยคยาวเกินไปสำหรับการ์ดคำศัพท์'); return; } if (!vocab.some((v) => v.en.toLowerCase() === en.toLowerCase())) { vocab.unshift({ en, th, box: 0, due: 0, at: Date.now() }); store.set('vocab', vocab); updVocab(); updProgress(); } sv.textContent = 'เก็บแล้ว'; sv.disabled = true; });
-    box.appendChild(sv);
+    if (trL === 'en') box.appendChild(sv);
     out.appendChild(box);
   } catch (e) { out.textContent = ''; out.appendChild(el('p', null, aiError(e))); }
 }
@@ -1520,8 +1581,8 @@ const HAS_MT = !!(NATIVE && NATIVE.mtTranslate);
 if (!HAS_MT) GM.mode = 'ai';
 const mtWait = {}; let mtN = 0;
 DENBus.on('mt', (ev) => { const p = mtWait[ev.id]; if (!p) return; delete mtWait[ev.id]; if (ev.ok) p.res(ev.text); else p.rej({ code: 'mt', message: ev.text }); });
-DENBus.on('mtstate', (ev) => { if (ev.pair === 'en-th') { GM.mt = ev.state; gmModeUI(); } });
-function mtTranslate(text) { return new Promise((res, rej) => { const id = 'm' + (++mtN); mtWait[id] = { res, rej }; NATIVE.mtTranslate(id, 'en-th', text); setTimeout(() => { if (mtWait[id]) { delete mtWait[id]; rej({ code: 'mt_timeout' }); } }, 8000); }); }
+DENBus.on('mtstate', (ev) => { if (ev.pair === gmPair()) { GM.mt = ev.state; gmModeUI(); } });
+function mtTranslate(text, pair) { return new Promise((res, rej) => { const id = 'm' + (++mtN); mtWait[id] = { res, rej }; NATIVE.mtTranslate(id, pair || 'en-th', text); setTimeout(() => { if (mtWait[id]) { delete mtWait[id]; rej({ code: 'mt_timeout' }); } }, 8000); }); }
 function gmModeUI() { setTimeout(gmTiles, 0);
   $$('#gmMode button').forEach((b) => { b.classList.toggle('on', b.dataset.m === GM.mode); b.disabled = b.dataset.m === 'instant' && !HAS_MT; });
   $('#gmGamer').closest('label').classList.toggle('hidden', GM.mode === 'instant');
@@ -1530,7 +1591,7 @@ function gmModeUI() { setTimeout(gmTiles, 0);
   else i.textContent = brainReady() ? 'ใช้สมอง AI แปล ช้ากว่าแต่เป็นธรรมชาติกว่า' : 'ยังไม่ได้เปิดสมอง AI ไปที่ ฉัน > สมอง AI ก่อน';
 }
 $('#gmSlang').addEventListener('change', (e) => { S.gmSlang = e.target.value; saveS(); });
-function gmPrepare() { $('#gmSlang').value = S.gmSlang || 'teen'; fillVoices(); if (HAS_MT && GM.mt !== 'ready' && GM.mt !== 'downloading') NATIVE.mtPrepare('en-th'); gmModeUI(); }
+function gmPrepare() { $('#gmSlang').value = S.gmSlang || 'teen'; fillVoices(); if (HAS_MT && GM.mt !== 'ready' && GM.mt !== 'downloading') NATIVE.mtPrepare(gmPair()); gmModeUI(); }
 $$('#gmMode button').forEach((b) => b.addEventListener('click', () => { GM.mode = b.dataset.m; store.set('gmMode', GM.mode); if (GM.mode === 'instant') GM.mt = GM.mt === 'error' ? 'none' : GM.mt; gmPrepare(); }));
 const BREAK_W = new Set(['and', 'but', 'so', 'because', 'then', 'if', 'when', 'or', 'while', 'after', 'before', 'until', 'which', 'who', 'that', 'we', 'i', 'you', 'they', 'he', 'she', 'let\'s']);
 const SWEAR = [ // [english regex, teen, rough, mild]
@@ -1587,22 +1648,42 @@ function diaInstr() {
     : S.gmDial === 'south' ? ' Write the Thai in the Southern Thai dialect in Thai script, the way southern people talk: หรอย (tasty), หนัด/จังหู (very), พรือ (how), ไซ (why), ไหร (what), หร็อก, ฉาน/เติ้น, ม้าย (question).' : '';
 }
 function dialectTh(th, d) { (DIAL[d] || []).forEach(([re, to]) => { th = th.replace(re, to); }); return th; }
+const SRCL = { en: { loc: 'en-US', name: 'English', th: 'EN' }, zh: { loc: 'zh-CN', name: 'Mandarin Chinese', th: 'จีน' }, ja: { loc: 'ja-JP', name: 'Japanese', th: 'ญี่ปุ่น' } };
+GM.from = S.gmFrom || 'en';
+const gmPair = () => GM.from + '-th';
+const isCJK = () => GM.from === 'zh' || GM.from === 'ja';
+// speech we should translate (not our own Thai voice or noise)
+function isSource(t) {
+  if (GM.from === 'en') return isEnglish(t);
+  const cjk = (t.match(/[\u3040-\u30ff\u4e00-\u9fff]/g) || []).length, thai = (t.match(/[\u0E00-\u0E7F]/g) || []).length;
+  return cjk >= 2 && thai <= cjk;
+}
+// words for English, characters for Chinese/Japanese
+const units = (t) => isCJK() ? [...t.replace(/\s+/g, '')] : t.split(/\s+/);
+const joinU = (u) => u.join(isCJK() ? '' : ' ').trim();
+const genderOf = (f0) => (S.gmGender === false || !f0) ? null : f0 < 165 ? 'M' : 'F';
+function genderTh(th, g, slang) {
+  if (!g || slang === 'teen' || slang === 'rough') return th; // casual styles use เรา/แก or กู/มึง for everyone
+  if (g === 'M') return th.replace(/ดิฉัน|ฉัน/g, 'ผม').replace(/ค่ะ|คะ/g, 'ครับ');
+  return th.replace(/(?<![\u0E01-\u0E4E])ผม(?=\s|$|[\u0E01-\u0E4E])/g, 'ฉัน').replace(/ครับ/g, 'ค่ะ');
+}
 function isEnglish(t) { const latin = (t.match(/[A-Za-z]/g) || []).length, thai = (t.match(/[\u0E00-\u0E7F]/g) || []).length; return latin >= 3 && thai <= latin; }
 // Live chunking: translate pieces of a sentence while it is still being spoken (instant mode only).
-function gmCommit(words) { const t = words.join(' ').trim(); if (t) { GM.q.push(t); gmWork(); } }
-function gmPartial(t) {
-  t = String(t || '').trim(); if (!t || !isEnglish(t)) return;
+function gmCommit(u) { const t = joinU(u); if (t) { GM.q.push({ t, g: genderOf(GM.f0) }); gmWork(); } }
+function gmPartial(t, f0) {
+  t = String(t || '').trim(); if (!t || !isSource(t)) return;
+  if (f0) GM.f0 = f0;
   $('#gmEn').textContent = t;
   if (GM.mode !== 'instant') return;
-  const w = t.split(/\s+/); if (w.length < GM.done) GM.done = w.length;
+  const w = units(t); if (w.length < GM.done) GM.done = w.length;
   clearTimeout(GM.timer);
-  const pend = w.length - GM.done;
-  if (pend >= 7) { // long run of speech: cut at a natural break, keep the last word (it may still change)
+  const pend = w.length - GM.done, big = isCJK() ? 16 : 7, small = isCJK() ? 5 : 3;
+  if (pend >= big) { // long run of speech: cut at a natural break, keep the last unit (it may still change)
     let cut = w.length - 1;
-    for (let i = w.length - 2; i >= GM.done + 3; i--) { if (/[,.!?;]$/.test(w[i - 1]) || BREAK_W.has(w[i].toLowerCase())) { cut = i; break; } }
+    for (let i = w.length - 2; i >= GM.done + small; i--) { if (/[,.!?;，。！？、]$/.test(w[i - 1]) || (!isCJK() && BREAK_W.has(w[i].toLowerCase()))) { cut = i; break; } }
     gmCommit(w.slice(GM.done, cut)); GM.done = cut; return;
   }
-  if (pend >= 3) GM.timer = setTimeout(() => { gmCommit(w.slice(GM.done)); GM.done = w.length; }, 600); // short pause in speech
+  if (pend >= small) GM.timer = setTimeout(() => { gmCommit(w.slice(GM.done)); GM.done = w.length; }, 600); // short pause in speech
 }
 let gmRate = 1.1;
 function gmVoiceInfo() {
@@ -1639,7 +1720,7 @@ function gmTiles() {
   $('#tMode').textContent = GM.mode === 'instant' ? '⚡ ทันที' : '🧠 แม่นยำ';
   const vs = $('#gmVoice'); $('#tVoice').textContent = vs && vs.selectedOptions[0] ? vs.selectedOptions[0].textContent.replace('★ ', '').split(' · ').slice(0, 2).join(' ') : 'เสียงเครื่อง';
   const sl = $('#gmSlang'); $('#tSlang').textContent = (sl.selectedOptions[0] ? sl.selectedOptions[0].textContent.split(' (')[0] : 'วัยรุ่น') + ({ isan: ' · อีสาน', south: ' · ใต้' }[S.gmDial] || '');
-  $('#tOut').textContent = (GM.src === 'phone' ? 'ในเครื่อง' : 'ไมค์') + ' · ' + ({ both: 'เสียง+ซับ', voice: 'เสียง', sub: 'ซับ' })[GM.out];
+  $('#tOut').textContent = SRCL[GM.from || 'en'].th + ' · ' + (GM.src === 'phone' ? 'ในเครื่อง' : 'ไมค์') + ' · ' + ({ both: 'เสียง+ซับ', voice: 'เสียง', sub: 'ซับ' })[GM.out];
   $$('#gmProf button').forEach((b) => b.classList.toggle('on', b.dataset.p === (S.gmProf || 'gta6')));
 }
 GM.out = S.gmOut || 'both'; GM.src = S.gmSrc || 'mic';
@@ -1647,6 +1728,9 @@ GM.out = S.gmOut || 'both'; GM.src = S.gmSrc || 'mic';
   const pr = $('#gmProf'); Object.entries(GAMEPROF).forEach(([k, v]) => { const b = el('button', null, v.name); b.dataset.p = k; b.addEventListener('click', () => { S.gmProf = k; saveS(); gmTiles(); toast('ชุดคำ: ' + v.name); }); pr.appendChild(b); });
   const w = $('#gmWave'); for (let i = 0; i < 24; i++) w.appendChild(el('i'));
   $('#gmOut').value = GM.out; $('#gmSrc').value = GM.src; $('#gmGloss').value = S.gmGloss || ''; $('#gmFloat').checked = !!S.gmFloat;
+  $('#gmFrom').value = GM.from; $('#gmGender').checked = S.gmGender !== false;
+  $('#gmFrom').addEventListener('change', (e) => { GM.from = S.gmFrom = e.target.value; saveS(); GM.mt = 'none'; gmPrepare(); gmTiles(); if (GM.on) toast('หยุดแล้วเริ่มฟังใหม่เพื่อเปลี่ยนภาษา'); });
+  $('#gmGender').addEventListener('change', (e) => { S.gmGender = e.target.checked; saveS(); });
   $('#gmOut').addEventListener('change', (e) => { GM.out = S.gmOut = e.target.value; saveS(); gmTiles(); });
   $('#gmSrc').addEventListener('change', (e) => { GM.src = S.gmSrc = e.target.value; saveS(); gmTiles(); gmSrcInfo(); if (GM.on) toast('หยุดแล้วเริ่มฟังใหม่เพื่อเปลี่ยนแหล่งเสียง'); });
   $('#gmDial').value = S.gmDial || 'central'; $('#gmDial').addEventListener('change', (e) => { S.gmDial = e.target.value; saveS(); $('#sDial').value = S.gmDial; gmTiles(); });
@@ -1667,6 +1751,12 @@ function gmSrcInfo() {
   const i = $('#gmSrcInfo'); if (!i) return;
   i.textContent = GM.src === 'phone' ? 'ดึงเสียงจากแอปที่เล่นในมือถือ (ยูทูบ สตรีม เกม) โดยไม่ใช้ไมค์ เครื่องจะถามสิทธิ์ "บันทึกหน้าจอ/เสียง" ครั้งแรก ต้องใช้ Android 13 ขึ้นไป บางแอปไม่ยอมให้ดึงเสียง' : 'วางมือถือหรือหูฟัง Bluetooth ใกล้ลำโพงทีวี/คอม';
 }
+window.gmEngine = (ev) => {
+  const e = $('#gmEng'); if (!e) return;
+  e.classList.toggle('on', ev.mode === 'stream');
+  e.textContent = ev.mode === 'stream' ? 'ฟังต่อเนื่อง' : 'ฟังมาตรฐาน';
+  if (ev.why === 'lang') toast('เครื่องกำลังโหลดชุดภาษาสำหรับฟังแบบต่อเนื่อง ระหว่างนี้ใช้แบบมาตรฐานก่อน');
+};
 window.gmLevel = (v) => {
   if (!GM.on) return; const bars = $('#gmWave').children; if (!bars.length) return;
   for (let i = 0; i < bars.length - 1; i++) bars[i].style.height = bars[i + 1].style.height || '6%';
@@ -1674,7 +1764,8 @@ window.gmLevel = (v) => {
 };
 DENBus.on('game', (ev) => {
   const st = ev.state;
-  if (st === 'capture_on') { toast('กำลังฟังเสียงจากแอปในเครื่อง'); if (GM.waitCap) { GM.waitCap = false; gmListen(); } }
+  if ((st === 'mic_on' || st === 'mic_classic') && GM.waitCap) { GM.waitCap = false; gmListen(); }
+  else if (st === 'capture_on') { toast('กำลังฟังเสียงจากแอปในเครื่อง'); if (GM.waitCap) { GM.waitCap = false; gmListen(); } }
   else if (st === 'capture_denied') { GM.waitCap = false; gmStopAll(); toast('ไม่ได้อนุญาตให้ดึงเสียง ใช้ไมค์แทนได้'); }
   else if (st === 'capture_unsupported') { GM.waitCap = false; gmStopAll(); toast('เครื่องนี้ต้องเป็น Android 13 ขึ้นไปถึงจะดึงเสียงจากแอปได้'); }
   else if (st === 'capture_error' || st === 'service_error') { GM.waitCap = false; gmStopAll(); toast('เริ่มดึงเสียงไม่สำเร็จ ลองใช้ไมค์แทน'); }
@@ -1695,8 +1786,8 @@ function gmListen() {
     const now = Date.now(); GM.drops = (GM.drops || []).filter((t) => now - t < 60000); GM.drops.push(now);
     if (GM.drops.length <= 8) { GM.on = false; GM.resuming = true; setTimeout(() => { if (GM.resuming) { GM.resuming = false; if (!mic) gmListen(); } }, 500); return; }
     GM.on = false; gmSetUI(); if (NATIVE && NATIVE.gameStop) NATIVE.gameStop(); $('#gmEn').textContent = 'การฟังหลุดบ่อยเกินไป (' + (reason || 'idle') + ') แตะปุ่มเพื่อฟังต่อ';
-  }, { perPhrase: true, onPhrase: gmPhrase, onFail: () => { GM.on = false; gmSetUI(); } });
-  if (ok) { GM.on = true; gmSetUI(); }
+  }, { perPhrase: true, lang: SRCL[GM.from].loc, onPhrase: gmPhrase, onFail: () => { GM.on = false; gmSetUI(); } });
+  if (ok) { GM.on = true; gmSetUI(); } else if (NATIVE && NATIVE.gameStop) { gmBt(false); NATIVE.gameStop(); }
 }
 function awake(on) { if (NATIVE && NATIVE.keepAwake) NATIVE.keepAwake(!!on); }
 function gmBt(on) { awake(on); if (!NATIVE || !$('#gmBt').checked) return; const r = NATIVE.btMode(on); if (on && !r) toast('ไม่พบไมค์หูฟัง Bluetooth — ใช้ไมค์โทรศัพท์แทน'); }
@@ -1705,26 +1796,34 @@ $('#gmBtn').addEventListener('click', () => {
   if (!(GM.mode === 'instant' && HAS_MT) && !brainReady()) { toast(aiError({ code: AI.provider === 'local' ? 'no_model' : 'no_ai' })); return; }
   GM.t0 = Date.now();
   const float = !!S.gmFloat && NATIVE && NATIVE.canOverlay && NATIVE.canOverlay();
+  if (GM.src !== 'phone') gmBt(true); // Bluetooth mic first, so the recorder picks it up
   if (NATIVE && NATIVE.gameStart) {
     NATIVE.gameStart(GM.src, float);
-    if (GM.src === 'phone') { GM.waitCap = true; gmSetUI(); return; } // listening starts when capture is on
+    // listening starts when the service says its audio is ready
+    GM.waitCap = true; gmSetUI();
+    if (GM.src !== 'phone') setTimeout(() => { if (GM.waitCap) { GM.waitCap = false; gmListen(); } }, 2500);
+    return;
   }
-  if (GM.src !== 'phone') gmBt(true);
-  gmListen(); if (!GM.on) { gmBt(false); if (NATIVE && NATIVE.gameStop) NATIVE.gameStop(); }
+  gmListen(); if (!GM.on) gmBt(false);
 });
-function gmPhrase(text) {
+function gmPhrase(text, f0) {
   clearTimeout(GM.timer);
   const t = String(text || '').trim(); const done = GM.done; GM.done = 0;
-  if (!t || !isEnglish(t)) return; // skip our own Thai voice or noise
+  if (f0) GM.f0 = f0; // the whole phrase's pitch is the most reliable
+  if (!t || !isSource(t)) return; // skip our own Thai voice or noise
   $('#gmEn').textContent = t;
-  if (GM.mode === 'instant') gmCommit(t.split(/\s+/).slice(done)); else { GM.q.push(t); gmWork(); }
+  if (GM.mode === 'instant') gmCommit(units(t).slice(done)); else { GM.q.push({ t, g: genderOf(GM.f0) }); gmWork(); }
 }
-function gmSpeak(th) {
+function gmSpeak(th, g) {
   if (GM.out === 'sub') return;
   if (NATIVE) {
     // Stay live: if two lines are already waiting to be spoken, skip ahead instead of falling behind.
     const flush = GM.saying >= 2; if (flush) GM.saying = 0;
-    GM.saying++; nativeSay(th, 'th', gmRate, 1, !flush).then(() => { GM.saying = Math.max(0, GM.saying - 1); });
+    // male / female speaker → male / female Thai voice
+    const az = NATIVE.azureReady && NATIVE.azureReady();
+    const voice = g ? (az ? (g === 'M' ? 'az:th-TH-NiwatNeural' : 'az:th-TH-PremwadeeNeural') : (S.voiceTh && !S.voiceTh.startsWith('az:') ? S.voiceTh : '')) : undefined;
+    const pitch = g && !az ? (g === 'M' ? 0.8 : 1.2) : 1;
+    GM.saying++; nativeSay(th, 'th', gmRate, pitch, !flush, voice).then(() => { GM.saying = Math.max(0, GM.saying - 1); });
     return;
   }
   const v = window.speechSynthesis ? pickVoice('th-TH') : null;
@@ -1732,9 +1831,9 @@ function gmSpeak(th) {
   else if (!GM.warned) { GM.warned = true; toast('ยังไม่มีเสียงไทยในเครื่อง — แสดงเป็นซับไทยแทน'); }
 }
 function withTimeout(p, ms) { return Promise.race([p, new Promise((_, rej) => setTimeout(() => rej({ code: 'timeout' }), ms))]); }
-async function gmTranslate(en) {
+async function gmTranslate(en, g) {
   if (GM.mode === 'instant' && HAS_MT) {
-    try { return { th: await mtTranslate(glossPre(en)), fast: true }; }
+    try { return { th: await mtTranslate(GM.from === 'en' ? glossPre(en) : en, gmPair()), fast: true }; }
     catch (e) { if (!brainReady()) throw { code: 'mt_fail' }; }
   }
   const ctx = GM.hist.slice(-3).map((h) => h.en).join(' / ');
@@ -1745,35 +1844,39 @@ async function gmTranslate(en) {
   const dia = diaInstr();
   const style = dia + ($('#gmGamer').checked ? 'Keep common gaming terms in English (buff, nerf, loot, boss, rush, heal, push, spawn) and translate the rest like a Thai gamer would speak.' : 'Use natural everyday Thai.') + tone;
   const gl = gmGloss(), glTxt = Object.entries(gl.terms).map(([k, v]) => k + ' = ' + v).join('; ');
-  const r = await withTimeout(callAI(`Live interpreter. Translate this English speech from ${gl.p.ctx} into short, natural spoken Thai for subtitles and voice-over. ${style} Keep names${gl.p.keep.length ? ' (' + gl.p.keep.join(', ') + ')' : ''} in their usual Thai spelling or English.${glTxt ? ' Glossary: ' + glTxt + '.' : ''} If it is unclear noise, answer with nothing. Recent context: ${ctx || 'none'}.
-English: ${en}
+  const who = g === 'M' ? ' The speaker is a man: use the Thai a man would say (ผม, ครับ when polite).' : g === 'F' ? ' The speaker is a woman: use the Thai a woman would say (ฉัน, ค่ะ when polite).' : '';
+  const r = await withTimeout(callAI(`Live interpreter. Translate this ${SRCL[GM.from].name} speech from ${gl.p.ctx} into short, natural spoken Thai for subtitles and voice-over. ${style} Keep names${gl.p.keep.length ? ' (' + gl.p.keep.join(', ') + ')' : ''} in their usual Thai spelling or English.${glTxt ? ' Glossary: ' + glTxt + '.' : ''} If it is unclear noise, answer with nothing.${who} Recent context: ${ctx || 'none'}.
+${SRCL[GM.from].name}: ${en}
 Answer with the Thai translation ONLY, one line, no quotes, no explanation.`, { modelTier: 'quick' }), 25000);
   return { th: String(r.text || '').split('\n').map((x) => x.trim()).filter(Boolean)[0] || '', fast: false };
 }
 async function gmWork() {
   if (GM.working || !GM.q.length) return; GM.working = true;
   // instant mode translates each piece as it comes; AI mode joins whatever piled up while it was busy
-  const batch = GM.mode === 'instant' && GM.q.length < 3 ? GM.q.shift() : GM.q.splice(0, GM.q.length).join(' ');
+  const items = GM.mode === 'instant' && GM.q.length < 3 ? [GM.q.shift()] : GM.q.splice(0, GM.q.length);
+  const batch = items.map((x) => x.t).join(isCJK() ? '' : ' '), g = items[items.length - 1].g;
   const t0 = performance.now();
   try {
-    const r = await gmTranslate(batch);
-    const th = dialectTh(slangTh(batch, String(r.th || '').replace(/^["“'\s]+|["”'\s]+$/g, '').trim(), S.gmSlang || 'teen'), S.gmDial || 'central');
+    const r = await gmTranslate(batch, g);
+    const sl = S.gmSlang || 'teen';
+    const th = genderTh(dialectTh(slangTh(batch, String(r.th || '').replace(/^["“'\s]+|["”'\s]+$/g, '').trim(), sl), S.gmDial || 'central'), g, sl);
     if (th) {
       const ms = Math.round(performance.now() - t0);
       const box = $('#gmTh'), lat = document.createElement('span'); lat.className = 'lat'; lat.textContent = ms < 1000 ? ms + ' ms' : (ms / 1000).toFixed(1) + ' วิ';
-      box.textContent = th; box.appendChild(lat);
+      box.textContent = (g ? (g === 'M' ? '♂ ' : '♀ ') : '') + th; box.appendChild(lat);
       $('#gmTvEn').textContent = batch; $('#gmTvTh').textContent = th;
       if (NATIVE && NATIVE.overlayText && GM.out !== 'voice') NATIVE.overlayText(batch, th);
-      GM.hist.push({ en: batch, th }); gmLogAdd(batch, th); gain(1, 'game');
-      gmSpeak(th);
+      GM.hist.push({ en: batch, th }); gmLogAdd(batch, th, g); gain(1, 'game');
+      gmSpeak(th, g);
     }
   } catch (e) { if (e && e.code === 'timeout') $('#gmTh').textContent = 'ประโยคนี้แปลนานเกินไป ข้ามไปฟังต่อ'; else $('#gmTh').textContent = e && e.code === 'mt_fail' ? 'แปลในเครื่องไม่สำเร็จ ลองแตะ "⚡ ทันที" ใหม่ หรือเปิดสมอง AI' : aiError(e); }
   GM.working = false; if (GM.q.length) gmWork();
 }
-function gmLogAdd(en, th) {
+function gmLogAdd(en, th, g) {
   const box = $('#gmLog'); if (GM.hist.length === 1) box.textContent = '';
-  const sec = Math.max(0, Math.round((Date.now() - (GM.t0 || Date.now())) / 1000)), r = el('div');
-  r.append(el('small', null, Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0')), el('span', null, th), el('em', null, en)); box.prepend(r);
+  const sec = Math.max(0, Math.round((Date.now() - (GM.t0 || Date.now())) / 1000)), r = el('div'), sp = el('span');
+  if (g) sp.appendChild(el('i', 'gsex ' + g, g === 'M' ? '♂' : '♀')); sp.appendChild(document.createTextNode(th));
+  r.append(el('small', null, Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0')), sp, el('em', null, en)); box.prepend(r);
   while (box.children.length > 30) box.lastChild.remove();
 }
 
@@ -1949,12 +2052,12 @@ function memBlock() {
   return 'WHAT YOU REMEMBER ABOUT THIS LEARNER FROM EARLIER DAYS: ' + parts.join(' | ') + '\nUse their name sometimes, refer back to past topics naturally like a friend would, and gently create chances to practise their weak points. Never list these facts back to them.';
 }
 function noteMistake(d) {
-  if (!d || !d.fix || !d.fix.right || isTh()) return;
+  if (!d || !d.fix || !d.fix.right || notEn()) return;
   MEM.mistakes.unshift((d.fix.wrong || '') + ' → ' + d.fix.right); MEM.mistakes = MEM.mistakes.slice(0, 15); store.set('mem', MEM);
 }
 async function maybeSummarize(force) {
   const n = chat.filter((m) => m.role === 'me').length;
-  if (!sample || isTh() || n - memAt < (force ? 2 : 6)) return;
+  if (!sample || notEn() || n - memAt < (force ? 2 : 6)) return;
   memAt = n;
   const convo = transcript();
   try {
