@@ -59,7 +59,6 @@ class NativeBridge(private val act: MainActivity) {
     // ---------- Game Mode service: background, floating subtitles, phone audio ----------
 
     /** src = "mic" | "phone". Starts the foreground service (and asks for audio capture for "phone"). */
-    @JavascriptInterface
     /** TV setup: is a Bluetooth headphone / earbud connected for the Thai voice? */
     @JavascriptInterface
     fun btAudio(): Boolean = act.getSystemService(android.media.AudioManager::class.java)
