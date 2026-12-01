@@ -113,6 +113,13 @@ class NativeBridge(private val act: MainActivity) {
     @JavascriptInterface
     fun ocr(id: String, base64: String, lang: String) = textReader.read(id, base64, lang)
 
+    /** Daily practice reminder; time as "HH:MM". */
+    @JavascriptInterface
+    fun setReminder(on: Boolean, time: String) {
+        val p = time.split(":")
+        Reminder.set(act, on, p.getOrNull(0)?.toIntOrNull() ?: 19, p.getOrNull(1)?.toIntOrNull() ?: 0)
+    }
+
     // ---------- in-app updates ----------
     @JavascriptInterface
     fun updateCheck() = act.updater.check()

@@ -24,10 +24,22 @@ class TextReader(private val emit: (String) -> Unit) {
             client.process(InputImage.fromBitmap(bmp, 0))
                 .addOnSuccessListener { r ->
                     val lines = JSONArray()
-                    // one block = one speech bubble / menu item, read in on-screen order
+                    val boxes = JSONArray()
+                    val w = bmp.width.toDouble(); val h = bmp.height.toDouble()
+                    // one block = one speech bubble / sign / menu item, read in on-screen order
                     r.textBlocks.sortedWith(compareBy({ it.boundingBox?.top ?: 0 }, { it.boundingBox?.left ?: 0 }))
-                        .forEach { b -> val t = b.lines.joinToString(" ") { it.text }.trim(); if (t.length > 1) lines.put(t) }
-                    emit(JSONObject().put("type", "ocr").put("id", id).put("ok", true).put("lines", lines).toString())
+                        .forEach { b ->
+                            val t = b.lines.joinToString(" ") { it.text }.trim()
+                            if (t.length > 1) {
+                                lines.put(t)
+                                val bb = b.boundingBox
+                                // position as a fraction of the picture, for labels drawn over the camera view
+                                boxes.put(JSONObject().put("t", t)
+                                    .put("x", (bb?.left ?: 0) / w).put("y", (bb?.top ?: 0) / h)
+                                    .put("w", (bb?.width() ?: 0) / w).put("h", (bb?.height() ?: 0) / h))
+                            }
+                        }
+                    emit(JSONObject().put("type", "ocr").put("id", id).put("ok", true).put("lines", lines).put("boxes", boxes).toString())
                     client.close()
                 }
                 .addOnFailureListener { e ->
