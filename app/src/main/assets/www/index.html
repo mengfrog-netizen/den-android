@@ -565,7 +565,7 @@ body.dark-game nav .center span{background:#1d1d1d;box-shadow:0 0 0 6px #0a0a0a,
       <input type="file" id="impIn" accept="application/json,.json" class="hidden">
     </div>
     </details>
-    <details class="srow"><summary><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2457D6" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg><span class="t"><b>เกี่ยวกับ DEN</b><span>เวอร์ชัน 0.9.2</span></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#68738A" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
+    <details class="srow"><summary><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2457D6" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg><span class="t"><b>เกี่ยวกับ DEN</b><span id="appVer2">เวอร์ชัน 1.0</span></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#68738A" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
     <div class="panel"><span class="note-s">DEN เวอร์ชัน <b id="appVer">1.0</b> · แอปฝึกพูดและฟังภาษาอังกฤษด้วย AI · สมองในเครื่อง Gemma 4 (LiteRT-LM) · ข้อมูลการเรียนเก็บในเครื่องนี้</span>
       <label>อัปเดตแอป<select id="sUpd"><option value="auto">อัตโนมัติ (โหลดและติดตั้งให้เอง)</option><option value="ask">ถามก่อนอัปเดต</option><option value="off">ไม่ต้องตรวจ</option></select></label>
       <div class="row"><button class="pill" id="updNow">ตรวจหาอัปเดตตอนนี้</button></div>
@@ -2314,7 +2314,7 @@ DENBus.on('update', (ev) => {
     if ((S.autoUpd || 'auto') === 'auto' && !UPD.manual && !updBusy()) { updShow('กำลังอัปเดตเป็น ' + ev.name, ev.notes, null, 0); NATIVE.updateInstall(); }
     else updShow('มี DEN เวอร์ชันใหม่ ' + ev.name, ev.notes, 'อัปเดตเลย');
   } else if (ev.state === 'none') { if (info) info.textContent = 'ใช้เวอร์ชันล่าสุดอยู่แล้ว (' + ev.current + ')'; if (UPD.manual) toast('ใช้เวอร์ชันล่าสุดอยู่แล้ว'); }
-  else if (ev.state === 'error') { if (info) info.textContent = 'ตรวจไม่ได้ตอนนี้ (เน็ตหรือกำลังสร้างเวอร์ชันใหม่) ลองอีกครั้งภายหลัง'; if (UPD.manual) toast('ตรวจหาอัปเดตไม่ได้ ลองใหม่อีกครั้ง'); }
+  else if (ev.state === 'error') { if (info) info.textContent = /http_40[34]/.test(ev.msg || '') ? 'ตรวจไม่ได้: ที่เก็บแอปบน GitHub ตั้งเป็นส่วนตัว (private) แอปจึงเข้าไปดูเวอร์ชันใหม่ไม่ได้' : 'ตรวจไม่ได้ตอนนี้ (เน็ตหรือกำลังสร้างเวอร์ชันใหม่) ลองอีกครั้งภายหลัง (' + (ev.msg || '') + ')'; if (UPD.manual) toast('ตรวจหาอัปเดตไม่ได้ ลองใหม่อีกครั้ง'); }
   else if (ev.state === 'downloading') updShow('กำลังดาวน์โหลดอัปเดต', (ev.pct >= 0 ? ev.pct + '%' : '') + ' · ใช้แอปต่อได้ระหว่างนี้', null, ev.pct >= 0 ? ev.pct : 50);
   else if (ev.state === 'installing') updShow('กำลังติดตั้ง…', 'แอปจะปิดแล้วเปิดเวอร์ชันใหม่', null, 100);
   else if (ev.state === 'need_permission') updShow('อนุญาตให้ DEN ติดตั้งอัปเดต', 'เปิด "อนุญาตจากแหล่งนี้" แล้วกลับมากดอัปเดตอีกครั้ง', 'อัปเดตเลย');
@@ -2325,7 +2325,7 @@ $('#updGo').addEventListener('click', () => { if (NATIVE && NATIVE.updateInstall
 $('#updX').addEventListener('click', () => $('#updBar').classList.add('hidden'));
 $('#updNow').addEventListener('click', () => updCheck(true));
 $('#sUpd').value = S.autoUpd || 'auto'; $('#sUpd').addEventListener('change', (e) => { S.autoUpd = e.target.value; saveS(); });
-if (NATIVE && NATIVE.appVersion) $('#appVer').textContent = NATIVE.appVersion();
+if (NATIVE && NATIVE.appVersion) { $('#appVer').textContent = NATIVE.appVersion(); $('#appVer2').textContent = 'เวอร์ชัน ' + NATIVE.appVersion(); }
 function updAuto() { if ((S.autoUpd || 'auto') !== 'off' && Date.now() - store.get('updChk', 0) > 3 * 3600 * 1000) updCheck(false); }
 setTimeout(updAuto, 4000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) updAuto(); });
