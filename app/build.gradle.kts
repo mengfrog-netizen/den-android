@@ -47,5 +47,5 @@ dependencies {
     // On-device LLM runtime (Gemma 4)
     implementation("com.google.ai.edge.litertlm:litertlm-android:0.19.1") // 0.20.0 needs Java 25 tooling
     // Instant on-device translation for Game Mode
-    implementation("com.google.mlkit:translation:17.0.3")
+    implementation("com.google.mlkit:translate:17.0.3")
 }
