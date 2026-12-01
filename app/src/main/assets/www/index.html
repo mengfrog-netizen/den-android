@@ -52,6 +52,8 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;-webkit-tap-high
 .thumb{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
 .lesson .txt{flex:1;display:flex;flex-direction:column}.lesson b{font-size:19px}.lesson small{font-size:13px;color:var(--muted)}
 .panel{background:var(--glass);color:var(--ink);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:10px;margin-bottom:12px;box-shadow:0 10px 30px rgba(5,15,60,.3)}
+.azbox{margin:10px 0;padding:10px 12px;border-radius:14px;background:var(--sky)}.azbox summary{cursor:pointer}.azbox .pill{display:inline-block;margin:6px 0;text-decoration:none}
+body.dark-game .azbox{background:#1a1a1a}
 .panel textarea,.panel input[type=text],.panel input[type=password]{width:100%;border:1px solid #D5DAE8;border-radius:14px;padding:11px 12px;font-size:16px;color:var(--ink);background:#fff;resize:vertical}
 .btn{border:0;border-radius:16px;padding:12px 16px;font-weight:700;background:linear-gradient(155deg,#3987F6,#2457D6);color:#fff;min-height:48px}
 .btn.ghost{background:#E3EAFF;color:#2457D6}.btn.red{background:linear-gradient(155deg,#F0609A,#BE185D)}
@@ -243,6 +245,7 @@ body.dark-game .bg{background:#000}
 body.dark-game #v-game .panel{background:#111;color:#EDEDED;box-shadow:none;border:1px solid #222}
 body.dark-game #v-game .note-s,body.dark-game #v-game ol.how{color:#A0A0A0}
 body.dark-game #v-game .glog div{background:#1a1a1a}
+body.dark-game #v-game select{background:#1a1a1a;color:#EDEDED;border-color:#333}
 body.dark-game #v-game input{accent-color:#39E68A}
 body.dark-game #v-game p{color:#9a9a9a!important}
 body.dark-game .orb{background:radial-gradient(circle at 35% 30%,#3a3a3a,#050505 70%);box-shadow:0 0 0 12px rgba(57,230,138,.10),0 0 0 26px rgba(57,230,138,.05),0 14px 40px rgba(0,0,0,.8);border:1px solid #2a2a2a}
@@ -356,6 +359,8 @@ body.dark-game nav .center span{background:#1d1d1d;box-shadow:0 0 0 6px #0a0a0a,
       <div class="seg" id="gmMode" role="group" aria-label="รูปแบบการแปล"><button data-m="instant">⚡ ทันที<small>แปลระหว่างพูด ในเครื่อง</small></button><button data-m="ai">แม่นยำ<small>ใช้สมอง AI รอจบประโยค</small></button></div>
       <p class="note-s" id="gmMtInfo"></p>
       <label class="check"><input type="checkbox" id="gmSpeak" checked>พูดคำแปลไทยออกลำโพง</label>
+      <label>เสียงพูดไทย<select id="gmVoice" class="vsel"></select></label>
+      <label>สไตล์ภาษา / คำหยาบ<select id="gmSlang"><option value="teen">วัยรุ่น (เชี่ย แม่ง · เรา/แก)</option><option value="rough">ดิบสุด (กู/มึง · ไม่กรอง)</option><option value="mild">สุภาพหน่อย (เวร บ้าเอ๊ย)</option><option value="stars">แบบเดิม (***)</option></select></label>
       <label class="check hidden" id="gmBtRow"><input type="checkbox" id="gmBt" checked>ใช้ไมค์หูฟัง Bluetooth และให้เสียงไทยออกลำโพงโทรศัพท์</label>
       <label class="check"><input type="checkbox" id="gmGamer" checked>แปลแบบภาษาเกมเมอร์ (ศัพท์เกมคงไว้ เช่น buff, loot)</label>
       <label>ความเร็วเสียงไทย: <span id="gmRateL">1.1x</span><input type="range" id="gmRate" min="0.8" max="1.6" step="0.1" value="1.1"></label>
@@ -466,7 +471,19 @@ body.dark-game nav .center span{background:#1d1d1d;box-shadow:0 0 0 6px #0a0a0a,
       <label>ความเร็วเสียง: <span id="sRateL"></span><input type="range" id="sRate" min="0.6" max="1.2" step="0.1"></label>
       <label class="check"><input type="checkbox" id="sAuto">ให้ AI พูดคำตอบออกเสียงอัตโนมัติ</label>
       <label class="check"><input type="checkbox" id="sTh">แสดงคำแปลใต้ประโยค</label>
+      <label>เสียงพูดภาษาไทย<select id="sVoiceTh" class="vsel"></select></label>
+      <label>เสียงพูดภาษาอังกฤษ<select id="sVoiceEn" class="vsel"></select></label>
       <div class="row"><button class="pill" id="testEn">ทดสอบเสียงอังกฤษ</button><button class="pill" id="testTh">ทดสอบเสียงไทย</button></div>
+      <p class="note-s" id="voiceSrc"></p>
+      <details class="azbox"><summary><b>เปิดเสียง AI ชัดระดับผู้ประกาศ (Azure ฟรี)</b></summary>
+        <p class="note-s">เสียงที่มี ★ คือเสียงนิวรัลของ Microsoft ซึ่งพูดไทยชัดที่สุดตอนนี้ มีหญิง 2 คน (เปรมวดี, อัจฉรา) และชาย 1 คน (นิวัฒน์) ใช้ฟรีเดือนละ 500,000 ตัวอักษร ต้องต่อเน็ต ถ้าไม่มีเน็ตจะสลับไปใช้เสียงของเครื่องเอง</p>
+        <ol class="how"><li>สมัครบัญชี Azure ฟรี แล้วสร้าง "Speech service" แบบ Free (F0) ภูมิภาค Southeast Asia</li><li>เปิด Keys and Endpoint คัดลอก KEY 1 กับ Location/Region</li><li>วางด้านล่างแล้วกดบันทึก คีย์จะเก็บไว้ในเครื่องนี้เท่านั้น</li></ol>
+        <a class="pill" href="https://portal.azure.com/#create/Microsoft.CognitiveServicesSpeechServices" target="_blank" rel="noopener">เปิดหน้าสร้าง Speech service</a>
+        <label>Azure Speech key<input type="password" id="azKey" placeholder="วาง KEY 1" autocomplete="off"></label>
+        <label>Region<input type="text" id="azRegion" placeholder="southeastasia" autocomplete="off"></label>
+        <div class="row"><button class="pill" id="azSave">บันทึกแล้วลองเสียง</button></div>
+      </details>
+      <div class="row"><button class="pill" id="ttsSet">เพิ่มเสียงของเครื่อง (ตั้งค่า Android)</button></div>
       <p class="note-s" id="capInfo"></p>
     </div>
     </details>
@@ -483,8 +500,8 @@ body.dark-game nav .center span{background:#1d1d1d;box-shadow:0 0 0 6px #0a0a0a,
       <input type="file" id="impIn" accept="application/json,.json" class="hidden">
     </div>
     </details>
-    <details class="srow"><summary><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2457D6" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg><span class="t"><b>เกี่ยวกับ DEN</b><span>เวอร์ชัน 0.5</span></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#68738A" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
-    <div class="panel"><span class="note-s">DEN เวอร์ชัน 0.5 · แอปฝึกพูดและฟังภาษาอังกฤษด้วย AI · สมองในเครื่อง Gemma 4 (LiteRT-LM) · ข้อมูลการเรียนเก็บในเครื่องนี้</span></div>
+    <details class="srow"><summary><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2457D6" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg><span class="t"><b>เกี่ยวกับ DEN</b><span>เวอร์ชัน 0.6</span></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#68738A" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
+    <div class="panel"><span class="note-s">DEN เวอร์ชัน 0.6 · แอปฝึกพูดและฟังภาษาอังกฤษด้วย AI · สมองในเครื่อง Gemma 4 (LiteRT-LM) · ข้อมูลการเรียนเก็บในเครื่องนี้</span></div>
     </details>
   </section>
 </div>
@@ -682,9 +699,43 @@ function nativeGen(prompt, tier) { return new Promise((res, rej) => { const id =
 function nativeStatus() { try { return JSON.parse(NATIVE.status()); } catch (e) { return { models: {}, loaded: null }; } }
 const ttsWait = {}; let ttsN = 0;
 DENBus.on('tts', (ev) => { const f = ttsWait[ev.id]; if (f) { delete ttsWait[ev.id]; f(); } });
-function nativeSay(text, lang, rate, pitch, queue) {
-  return new Promise((res) => { const id = 't' + (++ttsN); ttsWait[id] = res; NATIVE.speak(id, String(text), lang === 'th' ? 'th-TH' : ACC[S.accent], rate || 1, pitch || 1, !!queue); });
+const AZV = {
+  th: [['az:th-TH-PremwadeeNeural', '★ เปรมวดี · หญิง (ชัดที่สุด)'], ['az:th-TH-AcharaNeural', '★ อัจฉรา · หญิง'], ['az:th-TH-NiwatNeural', '★ นิวัฒน์ · ชาย']],
+  en: [['az:F', '★ ผู้หญิง (นิวรัล)'], ['az:M', '★ ผู้ชาย (นิวรัล)']],
+};
+const AZ_EN = { US: { F: 'en-US-AvaNeural', M: 'en-US-AndrewNeural' }, UK: { F: 'en-GB-SoniaNeural', M: 'en-GB-RyanNeural' }, AU: { F: 'en-AU-NatashaNeural', M: 'en-AU-WilliamNeural' } };
+function voiceFor(lang) {
+  const v = (lang === 'th' ? S.voiceTh : S.voiceEn) || '';
+  if (v === 'az:F' || v === 'az:M') return 'az:' + AZ_EN[S.accent || 'US'][v.slice(3)];
+  return v;
 }
+DENBus.on('tts', (ev) => { if (ev.src === 'fallback' && !window.__azWarn) { window.__azWarn = 1; toast('เสียง Azure ใช้ไม่ได้ตอนนี้ (เน็ตหรือคีย์) ใช้เสียงของเครื่องแทน'); } });
+function nativeSay(text, lang, rate, pitch, queue, voice) {
+  return new Promise((res) => {
+    const id = 't' + (++ttsN); ttsWait[id] = res;
+    const L = lang === 'th' ? 'th-TH' : ACC[S.accent], v = voice === undefined ? voiceFor(lang) : voice;
+    if (NATIVE.speakV) NATIVE.speakV(id, String(text), L, rate || 1, pitch || 1, !!queue, v);
+    else NATIVE.speak(id, String(text), L, rate || 1, pitch || 1, !!queue);
+  });
+}
+function fillVoices() {
+  if (!NATIVE || !NATIVE.voices) { $$('.vsel').forEach((x) => x.closest('label').classList.add('hidden')); return; }
+  const az = NATIVE.azureReady && NATIVE.azureReady();
+  const build = (sel, lang, cur) => {
+    let dev = []; try { dev = JSON.parse(NATIVE.voices(lang)) || []; } catch (e) {}
+    sel.textContent = '';
+    const add = (val, txt, parent) => { const o = document.createElement('option'); o.value = val; o.textContent = txt; (parent || sel).appendChild(o); };
+    const g1 = document.createElement('optgroup'); g1.label = az ? 'เสียง AI นิวรัล (ต้องต่อเน็ต)' : 'เสียง AI นิวรัล (ใส่คีย์ Azure ด้านล่างก่อน)'; sel.appendChild(g1);
+    AZV[lang].forEach(([v, t]) => add(v, t, g1));
+    const g2 = document.createElement('optgroup'); g2.label = 'เสียงของเครื่อง'; sel.appendChild(g2);
+    add('', 'ค่าเริ่มต้นของเครื่อง', g2);
+    dev.filter((d) => d.ok).forEach((d, i) => add('dev:' + d.name, 'เสียงเครื่อง ' + (i + 1) + ' · ' + d.locale + (d.online ? ' (ออนไลน์)' : '') + ' · ' + d.name.replace(/^[a-z]{2}-[a-z]{2}-x-/i, '').slice(0, 14), g2));
+    sel.value = cur || ''; if (sel.value !== (cur || '')) sel.value = '';
+  };
+  build($('#sVoiceTh'), 'th', S.voiceTh); build($('#gmVoice'), 'th', S.voiceTh); build($('#sVoiceEn'), 'en', S.voiceEn);
+  const src = $('#voiceSrc'); if (src) src.textContent = az ? 'คีย์ Azure พร้อมแล้ว เลือกเสียงที่มี ★ ได้เลย' : 'ตอนนี้ใช้เสียงของเครื่อง อยากได้เสียงไทยชัดแบบผู้ประกาศ เปิดหัวข้อ Azure ด้านล่าง';
+}
+function setVoice(lang, v) { if (lang === 'th') S.voiceTh = v; else S.voiceEn = v; saveS(); fillVoices(); say(lang === 'th' ? 'สวัสดี นี่คือเสียงพูดภาษาไทยที่เลือกไว้' : "Hi! This is the voice you picked.", lang); }
 
 /* ---------- built-in AI engine (Gemma on device / Gemini / Typhoon) ---------- */
 const AI_DEF = { local: { model: 'e2b', quick: 'e2b' }, gemini: { model: 'gemini-flash-latest', quick: 'gemini-flash-lite-latest' }, typhoon: { model: 'typhoon-v2.5-30b-a3b-instruct', quick: 'typhoon-v2.5-30b-a3b-instruct' } };
@@ -1239,9 +1290,44 @@ function gmModeUI() {
   if (GM.mode === 'instant') i.textContent = !HAS_MT ? 'โหมดทันทีใช้ได้เฉพาะในแอป DEN บน Android' : GM.mt === 'ready' ? 'ตัวแปลในเครื่องพร้อม แปลได้ทันทีแม้ไม่มีเน็ต' : GM.mt === 'downloading' ? 'กำลังโหลดชุดภาษาไทยสำหรับแปลทันที (ประมาณ 30 MB ครั้งเดียว)…' : GM.mt === 'error' ? 'โหลดชุดภาษาไม่สำเร็จ ต่อเน็ตแล้วแตะ "⚡ ทันที" อีกครั้ง' : '';
   else i.textContent = brainReady() ? 'ใช้สมอง AI แปล ช้ากว่าแต่เป็นธรรมชาติกว่า' : 'ยังไม่ได้เปิดสมอง AI ไปที่ ฉัน > สมอง AI ก่อน';
 }
-function gmPrepare() { if (HAS_MT && GM.mt !== 'ready' && GM.mt !== 'downloading') NATIVE.mtPrepare('en-th'); gmModeUI(); }
+$('#gmSlang').addEventListener('change', (e) => { S.gmSlang = e.target.value; saveS(); });
+function gmPrepare() { $('#gmSlang').value = S.gmSlang || 'teen'; fillVoices(); if (HAS_MT && GM.mt !== 'ready' && GM.mt !== 'downloading') NATIVE.mtPrepare('en-th'); gmModeUI(); }
 $$('#gmMode button').forEach((b) => b.addEventListener('click', () => { GM.mode = b.dataset.m; store.set('gmMode', GM.mode); if (GM.mode === 'instant') GM.mt = GM.mt === 'error' ? 'none' : GM.mt; gmPrepare(); }));
 const BREAK_W = new Set(['and', 'but', 'so', 'because', 'then', 'if', 'when', 'or', 'while', 'after', 'before', 'until', 'which', 'who', 'that', 'we', 'i', 'you', 'they', 'he', 'she', 'let\'s']);
+const SWEAR = [ // [english regex, teen, rough, mild]
+  [/\bmother ?f\w*ers?\b/i, 'ไอ้เวร', 'ไอ้สัส', 'ไอ้บ้า'],
+  [/\bson of a bitch\b/i, 'ไอ้ชาติหมา', 'ไอ้สัส', 'ไอ้บ้าเอ๊ย'],
+  [/\bwhat the f\w*|\bwtf\b/i, 'อะไรวะเนี่ย', 'เหี้ยไรวะ', 'อะไรเนี่ย'],
+  [/\bf+u+c+k+(ing|in'?|ed|er|s)?\b|\bf\*+k\w*/i, 'เชี่ย', 'เหี้ย', 'บ้าเอ๊ย'],
+  [/\bbull ?shit\b/i, 'มั่วแล้ว', 'โกหกห่าไร', 'ไม่จริงอะ'],
+  [/\bshit(ty|s)?\b|\bs\*+t\b/i, 'ชิบหาย', 'ชิบหาย', 'แย่แล้ว'],
+  [/\b(god ?)?damn(it)?\b/i, 'แม่ง', 'แม่งเอ๊ย', 'ให้ตายสิ'],
+  [/\bbitch(es)?\b|\bb\*+h\b/i, 'อีดอก', 'อีสัส', 'ยัยบ้า'],
+  [/\bbastards?\b/i, 'ไอ้สารเลว', 'ไอ้สัส', 'ไอ้เลว'],
+  [/\bassholes?\b|\ba\*+e\b/i, 'ไอ้เวร', 'ไอ้เหี้ย', 'ไอ้งี่เง่า'],
+  [/\bdicks?\b/i, 'ไอ้ห่า', 'ไอ้ควาย', 'ไอ้บ้า'],
+  [/\bpussy\b/i, 'ปอด', 'ไอ้ปอดแหก', 'ขี้ขลาด'],
+  [/\bcrap\b/i, 'ห่วยแตก', 'ห่วยแตก', 'แย่จัง'],
+  [/\bhell\b/i, 'นรก', 'นรก', 'ให้ตาย'],
+  [/\b(noob|nub)s?\b/i, 'ไอ้กาก', 'ไอ้กาก', 'มือใหม่'],
+];
+function slangTh(en, th, mode) {
+  if (mode === 'stars' || !th) return th;
+  const col = mode === 'rough' ? 2 : mode === 'mild' ? 3 : 1;
+  const words = []; // swear words in the order they appear in the English
+  SWEAR.forEach((r) => { const re = new RegExp(r[0].source, 'gi'); let m; while ((m = re.exec(en))) words.push([m.index, r[col]]); });
+  words.sort((a, b) => a[0] - b[0]);
+  let i = 0;
+  if (/son of a bitch/i.test(en)) th = th.replace(/ลูก(ของ)?\s*(?=\*)/g, '');
+  th = th.replace(/\*+(?:\s*\*+)*/g, () => (words[i] ? words[i++][1] : (words[0] || [0, ''])[1])); // the translator's *** censoring
+  SWEAR.forEach((r) => { th = th.replace(new RegExp(r[0].source, 'gi'), r[col]); }); // English swear words left untranslated
+  if (mode === 'teen' || mode === 'rough') {
+    th = th.replace(/\s*(ครับ|ค่ะ|คะ|นะคะ|นะครับ)(?=\s|$|[!?.,])/g, '');
+    const me = mode === 'rough' ? 'กู' : 'เรา', you = mode === 'rough' ? 'มึง' : 'แก';
+    th = th.replace(/ฉัน|ผม(?!วด)|ดิฉัน/g, me).replace(/(?<!ขอบ|บุญ|พระ|ทุน)คุณ(?!ภาพ|สมบัติ|ค่า|ธรรม|ประโยชน์|ลักษณะ|วุฒิ|ูปการ|นาย|หญิง)/g, you);
+  }
+  return th.replace(/\s{2,}/g, ' ').trim();
+}
 function isEnglish(t) { const latin = (t.match(/[A-Za-z]/g) || []).length, thai = (t.match(/[\u0E00-\u0E7F]/g) || []).length; return latin >= 3 && thai <= latin; }
 // Live chunking: translate pieces of a sentence while it is still being spoken (instant mode only).
 function gmCommit(words) { const t = words.join(' ').trim(); if (t) { GM.q.push(t); gmWork(); } }
@@ -1309,7 +1395,11 @@ async function gmTranslate(en) {
     catch (e) { if (!brainReady()) throw { code: 'mt_fail' }; }
   }
   const ctx = GM.hist.slice(-3).map((h) => h.en).join(' / ');
-  const style = $('#gmGamer').checked ? 'Keep common gaming terms in English (buff, nerf, loot, boss, rush, heal, push, spawn) and translate the rest like a Thai gamer would speak.' : 'Use natural everyday Thai.';
+  const sl = S.gmSlang || 'teen';
+  const tone = sl === 'rough' ? ' Speak like rough Thai gamer friends: use กู/มึง, no polite particles, translate swear words into real Thai swear words (เหี้ย, สัส, แม่ง). Never censor with asterisks.'
+    : sl === 'teen' ? ' Sound like a Thai teenager talking with friends: use เรา/แก, no ครับ/ค่ะ, translate swear words into casual Thai slang (เชี่ย, แม่ง, ชิบหาย). Never censor with asterisks.'
+    : sl === 'mild' ? ' Soften swear words into mild Thai (เวร, บ้าเอ๊ย, ให้ตายสิ).' : '';
+  const style = ($('#gmGamer').checked ? 'Keep common gaming terms in English (buff, nerf, loot, boss, rush, heal, push, spawn) and translate the rest like a Thai gamer would speak.' : 'Use natural everyday Thai.') + tone;
   const r = await callAI(`Live interpreter. Translate this English speech (from a game, video or a person) into short, natural spoken Thai for subtitles and voice-over. ${style} Keep names. If it is unclear noise, answer with nothing. Recent context: ${ctx || 'none'}.
 English: ${en}
 Answer with the Thai translation ONLY, one line, no quotes, no explanation.`, { modelTier: 'quick' });
@@ -1322,7 +1412,7 @@ async function gmWork() {
   const t0 = performance.now();
   try {
     const r = await gmTranslate(batch);
-    const th = String(r.th || '').replace(/^["“'\s]+|["”'\s]+$/g, '').trim();
+    const th = slangTh(batch, String(r.th || '').replace(/^["“'\s]+|["”'\s]+$/g, '').trim(), S.gmSlang || 'teen');
     if (th) {
       const ms = Math.round(performance.now() - t0);
       const box = $('#gmTh'), lat = document.createElement('span'); lat.className = 'lat'; lat.textContent = ms < 1000 ? ms + ' ms' : (ms / 1000).toFixed(1) + ' วิ';
@@ -1364,7 +1454,7 @@ function sing(text, lang) {
     for (let i = 0; i < chunks.length; i++) {
       if (SG.stop) break;
       const last = i === chunks.length - 1;
-      await nativeSay(chunks[i], lang, last ? st.rate * st.end + 0.1 : st.rate, Math.min(2, last ? 1 : st.notes[i % st.notes.length]), true);
+      await nativeSay(chunks[i], lang, last ? st.rate * st.end + 0.1 : st.rate, Math.min(2, last ? 1 : st.notes[i % st.notes.length]), true, '');
     }
   })();
   return new Promise((res) => {
@@ -1788,7 +1878,7 @@ function updVocab() {
   if (!vocab.length) { box.appendChild(el('p', 'note-s', 'ยังไม่มีคำ — คุยกับ AI ฝรั่งแล้วคำใหม่จะมาอยู่ตรงนี้')); return; }
   vocab.slice(0, 80).forEach((w) => { const r = el('div'), b = el('button', 'pill', 'ฟัง'); b.setAttribute('aria-label', 'ฟัง ' + w.en); b.addEventListener('click', () => say(w.en, /[฀-๿]/.test(w.en) ? 'th' : 'en')); r.append(el('span', null, w.en + ' — ' + w.th), b); box.appendChild(r); });
 }
-function fillSet() {
+function fillSet() { fillVoices();
   $('#sAccent').value = S.accent; $('#sLevel').value = S.level; $('#sMic').value = S.micLang || 'en-US'; $('#sRate').value = S.rate;
   $('#sRateL').textContent = S.rate + 'x'; $('#sAuto').checked = S.autoSpeak; $('#sTh').checked = S.showTh; updVocab(); updProgress(); capText();
 }
@@ -1798,6 +1888,17 @@ $('#sMic').addEventListener('change', (e) => { S.micLang = e.target.value; saveS
 $('#sRate').addEventListener('input', (e) => { S.rate = Number(e.target.value); $('#sRateL').textContent = S.rate + 'x'; saveS(); });
 $('#sAuto').addEventListener('change', (e) => { S.autoSpeak = e.target.checked; saveS(); });
 $('#sTh').addEventListener('change', (e) => { S.showTh = e.target.checked; saveS(); });
+$('#sVoiceTh').addEventListener('change', (e) => setVoice('th', e.target.value));
+$('#gmVoice').addEventListener('change', (e) => setVoice('th', e.target.value));
+$('#sVoiceEn').addEventListener('change', (e) => setVoice('en', e.target.value));
+$('#ttsSet').addEventListener('click', () => { if (NATIVE && NATIVE.openTtsSettings) { NATIVE.openTtsSettings(); toast('เลือก "Speech Services by Google" แล้วกดติดตั้งข้อมูลเสียงไทย จากนั้นกลับมาเลือกเสียงใหม่'); } });
+$('#azSave').addEventListener('click', () => {
+  const k = $('#azKey').value.trim(), r = $('#azRegion').value.trim() || 'southeastasia';
+  if (!NATIVE || !NATIVE.setAzure) return; if (!k) { toast('วางคีย์ก่อน'); return; }
+  NATIVE.setAzure(k, r); $('#azKey').value = ''; window.__azWarn = 0;
+  if (!String(S.voiceTh || '').startsWith('az:')) S.voiceTh = 'az:th-TH-PremwadeeNeural';
+  saveS(); fillVoices(); toast('บันทึกคีย์แล้ว กำลังลองเสียง…'); say('สวัสดีค่ะ ตอนนี้ใช้เสียงเปรมวดีแล้วนะ ชัดไหม', 'th');
+});
 $('#testEn').addEventListener('click', () => say("Hi, I'm Alex. Nice to meet you! How's your day going?", 'en'));
 $('#testTh').addEventListener('click', () => say('สวัสดีครับ วันนี้มาฝึกภาษาอังกฤษกันนะ', 'th'));
 

@@ -135,7 +135,30 @@ class NativeBridge(private val act: MainActivity) {
 
     @JavascriptInterface
     fun speak(id: String, text: String, lang: String, rate: Double, pitch: Double, queue: Boolean) =
-        speechOut.speak(id, text, lang, rate, pitch, queue)
+        speechOut.speak(id, text, lang, rate, pitch, queue, "")
+
+    /** Like speak() with a chosen voice: "", "dev:<phone voice name>" or "az:<Azure neural voice>". */
+    @JavascriptInterface
+    fun speakV(id: String, text: String, lang: String, rate: Double, pitch: Double, queue: Boolean, voice: String) =
+        speechOut.speak(id, text, lang, rate, pitch, queue, voice)
+
+    @JavascriptInterface
+    fun voices(lang: String): String = speechOut.voices(lang)
+
+    /** The key stays on this phone only (app storage), never in the source code. */
+    @JavascriptInterface
+    fun setAzure(key: String, region: String) = speechOut.setAzure(key, region)
+
+    @JavascriptInterface
+    fun azureReady(): Boolean = speechOut.azureReady()
+
+    @JavascriptInterface
+    fun openTtsSettings() {
+        act.runOnUiThread {
+            try { act.startActivity(android.content.Intent("com.android.settings.TTS_SETTINGS")) }
+            catch (e: Exception) { act.startActivity(android.content.Intent(android.provider.Settings.ACTION_SETTINGS)) }
+        }
+    }
 
     @JavascriptInterface
     fun ttsStop() = speechOut.stop()
