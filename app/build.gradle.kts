@@ -22,7 +22,10 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions { jvmTarget = "17" }
+}
+
+kotlin {
+    compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) }
 }
 
 dependencies {
@@ -30,6 +33,6 @@ dependencies {
     implementation("androidx.activity:activity-ktx:1.9.3")
     implementation("androidx.webkit:webkit:1.12.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
-    // On-device LLM runtime (Gemma 4). Pin a version here once the first build succeeds.
-    implementation("com.google.ai.edge.litertlm:litertlm-android:latest.release")
+    // On-device LLM runtime (Gemma 4)
+    implementation("com.google.ai.edge.litertlm:litertlm-android:0.20.0")
 }
