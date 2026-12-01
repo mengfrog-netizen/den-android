@@ -8,11 +8,13 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -30,3 +32,11 @@ jobs:
         with:
           name: DEN-debug-apk
           path: app/build/outputs/apk/debug/*.apk
+
+      - name: Publish APK to Releases (direct download link)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk DEN.apk
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest DEN.apk --title "DEN build ล่าสุด" --notes "ดาวน์โหลด DEN.apk แล้วติดตั้งบนมือถือ Android (อนุญาตติดตั้งแอปที่ไม่รู้จัก)" --target ${{ github.sha }}
