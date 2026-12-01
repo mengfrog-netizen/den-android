@@ -230,7 +230,7 @@ details.panel summary{font-weight:700;cursor:pointer;min-height:28px}
 .log .card.coach{background:#FFFBEA;border-left:4px solid #F2A33A;color:var(--ink)}.log .card.coach .lbl{display:block;color:#B7791F}.log .card.coach .big{display:block;color:#102B70;font-size:18px;font-weight:700;margin:2px 0}.log .card.coach.wait{color:var(--muted);font-size:14px;border-left-color:#D5DAE8;background:#F4F6FB}
 .log .card.coach .said{color:#B4472E;font-size:14px;display:block}.log .card.coach .why{display:block;color:#5A4A1E;font-size:14px;margin:4px 0}
 .log .card.coach .wmap{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.log .card.coach .wchip{background:#fff;border:1px solid #F2D58A;border-radius:999px;padding:3px 10px;font-size:13px;color:#7A5A00}
-.log .card.coach .lbl2{display:block;margin-top:8px;font-size:12px;color:var(--muted)}.log .card.coach .big2{display:block;font-weight:700;color:var(--ink)}.log .card.coach .res{display:block;font-size:13px;color:var(--muted)}
+.log .card.coach .mean{display:block;color:#2457D6;font-size:15px;margin:2px 0 6px;font-weight:600}.log .card.coach .lbl2{display:block;margin-top:8px;font-size:12px;color:var(--muted)}.log .card.coach .big2{display:block;font-weight:700;color:var(--ink)}.log .card.coach .res{display:block;font-size:13px;color:var(--muted)}
 .typing,.words{margin-left:38px}
 .dock{padding:6px 14px calc(14px + env(safe-area-inset-bottom));gap:10px;background:linear-gradient(180deg,rgba(11,29,74,0),#0B1D4A 28%)}
 .quick{padding:0;gap:8px}.quick button{min-height:36px;padding:6px 12px;font-size:13px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14)}
@@ -555,8 +555,8 @@ body.dark-game nav .center span{background:#1d1d1d;box-shadow:0 0 0 6px #0a0a0a,
       <input type="file" id="impIn" accept="application/json,.json" class="hidden">
     </div>
     </details>
-    <details class="srow"><summary><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2457D6" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg><span class="t"><b>เกี่ยวกับ DEN</b><span>เวอร์ชัน 0.9</span></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#68738A" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
-    <div class="panel"><span class="note-s">DEN เวอร์ชัน 0.9 · แอปฝึกพูดและฟังภาษาอังกฤษด้วย AI · สมองในเครื่อง Gemma 4 (LiteRT-LM) · ข้อมูลการเรียนเก็บในเครื่องนี้</span></div>
+    <details class="srow"><summary><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2457D6" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg><span class="t"><b>เกี่ยวกับ DEN</b><span>เวอร์ชัน 0.9.1</span></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#68738A" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
+    <div class="panel"><span class="note-s">DEN เวอร์ชัน 0.9.1 · แอปฝึกพูดและฟังภาษาอังกฤษด้วย AI · สมองในเครื่อง Gemma 4 (LiteRT-LM) · ข้อมูลการเรียนเก็บในเครื่องนี้</span></div>
     </details>
   </section>
 </div>
@@ -1081,18 +1081,20 @@ Rules:
 - If the English is wrong or unnatural (word order, missing subject, verb form, wrong word), write the corrected full sentence in "right".
 - "why": 1-2 short sentences IN THAI explaining the main point, like a teacher (e.g. which word to use and why).
 - "better": optional, a more natural or more polite way a native speaker would say it in this situation, else "".
-- If it is already correct and natural, return {"ok":true,"right":"","why":"","words":[],"better":""}.
+- "right_th" and "better_th": natural Thai meaning of "right" and "better" so the learner knows what they mean ("" when empty).
+- "words": only Thai parts that the learner actually wrote in Thai, never English words.
+- If it is already correct and natural, return {"ok":true,"right":"","right_th":"","why":"","words":[],"better":"","better_th":""}.
 - "right" and "better" must be 100% English, no Thai.
 
 Examples:
 Learner: "Meng my name"
-{"ok":false,"right":"My name is Meng.","why":"แนะนำชื่อใช้ My name is ... (ชื่อของฉันคือ...) หรือพูดสั้นๆ ว่า I'm Meng.","words":[],"better":"I'm Meng. Nice to meet you!"}
+{"ok":false,"right":"My name is Meng.","right_th":"ฉันชื่อเหม่ง","why":"แนะนำชื่อใช้ My name is ... (ชื่อของฉันคือ...) หรือพูดสั้นๆ ว่า I'm Meng.","words":[],"better":"I'm Meng. Nice to meet you!","better_th":"ผมเหม่งครับ ยินดีที่ได้รู้จัก"}
 Learner: "เดี๋ยวนี้ like play gta 6 on PlayStation 5"
-{"ok":false,"right":"These days, I like playing GTA 6 on PlayStation 5.","why":"เดี๋ยวนี้ = these days และต้องมีประธาน I หลัง like ใช้กริยาเติม -ing (playing)","words":[{"th":"เดี๋ยวนี้","en":"these days"}],"better":"Lately, I've been playing GTA 6 on my PS5."}
+{"ok":false,"right":"These days, I like playing GTA 6 on PlayStation 5.","right_th":"ช่วงนี้ฉันชอบเล่น GTA 6 บน PlayStation 5","why":"เดี๋ยวนี้ = these days และต้องมีประธาน I หลัง like ใช้กริยาเติม -ing (playing)","words":[{"th":"เดี๋ยวนี้","en":"these days"}],"better":"Lately, I've been playing GTA 6 on my PS5.","better_th":"ช่วงนี้เล่น GTA 6 บน PS5 อยู่เลย"}
 Learner: "I want ไปทะเล with my friend"
-{"ok":false,"right":"I want to go to the beach with my friend.","why":"ไปทะเล = go to the beach และหลัง want ต้องมี to ก่อนกริยา","words":[{"th":"ไปทะเล","en":"go to the beach"}],"better":"I'd like to go to the beach with my friend."}
+{"ok":false,"right":"I want to go to the beach with my friend.","right_th":"ฉันอยากไปทะเลกับเพื่อน","why":"ไปทะเล = go to the beach และหลัง want ต้องมี to ก่อนกริยา","words":[{"th":"ไปทะเล","en":"go to the beach"}],"better":"I'd like to go to the beach with my friend.","better_th":"อยากไปทะเลกับเพื่อนจัง (แบบสุภาพ)"}
 Learner: "I went to the market yesterday."
-{"ok":true,"right":"","why":"","words":[],"better":""}
+{"ok":true,"right":"","right_th":"","why":"","words":[],"better":"","better_th":""}
 
 ${prev ? 'The teacher had just said: "' + prev + '"\n' : ''}Learner: "${String(said).replace(/"/g, "'")}"
 Return ONLY the JSON object.`;
@@ -1106,10 +1108,11 @@ async function coachTurn(m, said, prev) {
     if (hasThai(right)) right = ''; // must be English only
     const norm = (x) => x.toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
     if (right && norm(right) !== norm(said)) {
-      m.data.coach = { said, right, why: String(c.why || ''), words: (Array.isArray(c.words) ? c.words : []).filter((w) => w && w.th && w.en && !hasThai(w.en)).slice(0, 5), better: hasThai(c.better) ? '' : String(c.better || ''), thai: hasThai(said) };
+      const better = hasThai(c.better) ? '' : String(c.better || '');
+      m.data.coach = { said, right, right_th: hasThai(c.right_th) ? String(c.right_th) : '', why: String(c.why || ''), words: (Array.isArray(c.words) ? c.words : []).filter((w) => w && w.th && w.en && hasThai(w.th) && !hasThai(w.en)).slice(0, 5), better, better_th: better && hasThai(c.better_th) ? String(c.better_th) : '', thai: hasThai(said) };
       noteMistake({ fix: { wrong: said, right } });
     } else if (c && c.better && !hasThai(c.better) && norm(c.better) !== norm(said)) {
-      m.data.better = { phrase: String(c.better), when: 'ประโยคคุณถูกแล้ว แต่เจ้าของภาษามักพูดแบบนี้' };
+      m.data.better = { phrase: String(c.better), when: 'ประโยคคุณถูกแล้ว แต่เจ้าของภาษามักพูดแบบนี้' + (hasThai(c.better_th) ? ' แปลว่า: ' + c.better_th : '') };
     } else m.data.good = true;
     saveChat();
   } catch (e) { /* the conversation still works without the check */ }
@@ -1152,12 +1155,13 @@ function renderMsg(m) {
     c.appendChild(el('span', 'lbl', k.thai ? 'ครูสอน: พูดเป็นภาษาอังกฤษทั้งประโยค' : 'ครูช่วยแก้ประโยค'));
     c.appendChild(el('s', 'said', k.said));
     c.appendChild(el('span', 'big', k.right));
+    if (k.right_th) c.appendChild(el('span', 'mean', 'แปลว่า: ' + k.right_th));
     if (k.words && k.words.length) { const wr = el('div', 'wmap'); k.words.forEach((x) => wr.appendChild(el('span', 'wchip', x.th + ' → ' + x.en))); c.appendChild(wr); }
     if (k.why) c.appendChild(el('span', 'why', k.why));
     const row = speakRow(k.right, 'en'), rep = el('button', 'pill', 'พูดตาม'), res = el('span', 'res', '');
     rep.addEventListener('click', () => micClick(rep, (t) => { res.textContent = t; }, (t) => { if (!t) { res.textContent = ''; return; } const sc = compare(k.right, t); res.textContent = 'คุณพูดว่า "' + t + '" · ตรง ' + sc.score + '%' + (sc.score >= 80 ? ' เยี่ยม!' : sc.score >= 60 ? ' ดีแล้ว ลองอีกนิด' : ' ลองฟังแล้วพูดอีกครั้ง'); if (sc.score >= 60) gain(10, 'speak'); }, { lang: 'en-US' }));
     row.appendChild(rep); c.append(row, res);
-    if (k.better) { c.appendChild(el('span', 'lbl2', 'เจ้าของภาษามักพูดว่า')); c.appendChild(el('span', 'big2', k.better)); c.appendChild(speakRow(k.better, 'en')); }
+    if (k.better) { c.appendChild(el('span', 'lbl2', 'เจ้าของภาษามักพูดว่า')); c.appendChild(el('span', 'big2', k.better)); if (k.better_th) c.appendChild(el('span', 'mean', 'แปลว่า: ' + k.better_th)); c.appendChild(speakRow(k.better, 'en')); }
     log.appendChild(c);
   } else if (d.good) log.appendChild(el('span', 'words', 'ครู: ประโยคของคุณถูกต้องแล้ว 👍'));
   if (d.fix && d.fix.right) {
