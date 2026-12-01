@@ -32,6 +32,8 @@ class SpeechIn(private val act: Activity, private val emit: (String) -> Unit) {
     private var captureMode = false
     private var pipeRead: ParcelFileDescriptor? = null
     private var lastRms = 0L
+    private var lastPartial: String? = null
+    private var fails = 0
 
     init {
         GameService.onLevel = { v ->
@@ -57,6 +59,8 @@ class SpeechIn(private val act: Activity, private val emit: (String) -> Unit) {
                 return@post
             }
             recognizer?.cancel()
+            fails = 0
+            lastPartial = null
             begin()
         }
     }
@@ -111,30 +115,40 @@ class SpeechIn(private val act: Activity, private val emit: (String) -> Unit) {
 
         override fun onPartialResults(partialResults: Bundle?) {
             val text = partialResults?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()
-            if (!text.isNullOrBlank()) send(JSONObject().put("kind", "partial").put("text", text))
+            if (!text.isNullOrBlank()) { lastPartial = text; send(JSONObject().put("kind", "partial").put("text", text)) }
         }
 
         override fun onResults(results: Bundle?) {
             val text = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()
             if (!text.isNullOrBlank()) send(JSONObject().put("kind", "final").put("text", text))
+            else lastPartial?.let { if (it.isNotBlank()) send(JSONObject().put("kind", "final").put("text", it)) }
+            lastPartial = null
+            fails = 0
             next()
         }
 
         override fun onError(error: Int) {
-            val silenceErr = error == SpeechRecognizer.ERROR_NO_MATCH || error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT
-            if (!silenceErr) { recognizer?.destroy(); recognizer = null } // rebuild after a real failure
-            if (!started) {
-                val code = if (error == SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS) "not_granted" else "error"
-                if (keep && !stopping && code != "not_granted") {
-                    main.postDelayed({ if (!stopping) begin() }, 400)
-                } else {
-                    send(JSONObject().put("kind", "error").put("code", code))
-                }
+            val silence = error == SpeechRecognizer.ERROR_NO_MATCH || error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT
+            val fatal = error == SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS ||
+                (Build.VERSION.SDK_INT >= 31 && (error == SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED || error == SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE))
+            if (!silence) { recognizer?.destroy(); recognizer = null } // rebuild after a real failure
+            // A long sentence can end in an error (busy / server / network) before its final result:
+            // hand over what was heard so far so it still gets translated.
+            lastPartial?.let { if (it.isNotBlank()) send(JSONObject().put("kind", "final").put("text", it)) }
+            lastPartial = null
+            if (keep && !stopping && !fatal) {
+                // Continuous mode (Game / Song): never give up on a passing error, just restart.
+                if (silence) fails = 0 else fails++
+                if (fails > 25) { finish("error"); return } // something is really broken
+                val wait = if (silence) 40L else minOf(3000L, 250L * fails + (if (error == SpeechRecognizer.ERROR_RECOGNIZER_BUSY) 400L else 0L))
+                main.postDelayed({ if (!stopping) begin() }, wait)
                 return
             }
-            val silence = error == SpeechRecognizer.ERROR_NO_MATCH || error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT
-            if (keep && !stopping && silence) main.postDelayed({ if (!stopping) begin() }, 40)
-            else finish(if (stopping) "stopped" else if (silence) "ended" else "error")
+            if (!started) {
+                send(JSONObject().put("kind", "error").put("code", if (error == SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS) "not_granted" else "error"))
+                return
+            }
+            finish(if (stopping) "stopped" else if (silence) "ended" else "error")
         }
 
         override fun onBeginningOfSpeech() {}

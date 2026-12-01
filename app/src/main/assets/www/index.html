@@ -560,7 +560,7 @@ body.dark-game nav .center span{background:#1d1d1d;box-shadow:0 0 0 6px #0a0a0a,
     </div>
     </details>
     <details class="srow"><summary><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2457D6" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg><span class="t"><b>เกี่ยวกับ DEN</b><span>เวอร์ชัน 0.9.2</span></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#68738A" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
-    <div class="panel"><span class="note-s">DEN เวอร์ชัน <b id="appVer">0.9.2</b> · แอปฝึกพูดและฟังภาษาอังกฤษด้วย AI · สมองในเครื่อง Gemma 4 (LiteRT-LM) · ข้อมูลการเรียนเก็บในเครื่องนี้</span>
+    <div class="panel"><span class="note-s">DEN เวอร์ชัน <b id="appVer">0.9.3</b> · แอปฝึกพูดและฟังภาษาอังกฤษด้วย AI · สมองในเครื่อง Gemma 4 (LiteRT-LM) · ข้อมูลการเรียนเก็บในเครื่องนี้</span>
       <label>อัปเดตแอป<select id="sUpd"><option value="auto">อัตโนมัติ (โหลดและติดตั้งให้เอง)</option><option value="ask">ถามก่อนอัปเดต</option><option value="off">ไม่ต้องตรวจ</option></select></label>
       <div class="row"><button class="pill" id="updNow">ตรวจหาอัปเดตตอนนี้</button></div>
       <p class="note-s" id="updInfo"></p></div>
@@ -1671,7 +1671,7 @@ DENBus.on('game', (ev) => {
   else if (st === 'capture_error' || st === 'service_error') { GM.waitCap = false; gmStopAll(); toast('เริ่มดึงเสียงไม่สำเร็จ ลองใช้ไมค์แทน'); }
   else if (st === 'capture_stopped' && GM.on) { gmStopAll(); toast('หยุดดึงเสียงแล้ว'); }
 });
-function gmStopAll() { GM.on = false; if (mic) dict.stop().catch(() => {}); gmBt(false); if (NATIVE && NATIVE.gameStop) NATIVE.gameStop(); gmSetUI(); }
+function gmStopAll() { GM.on = false; GM.resuming = false; if (mic) dict.stop().catch(() => {}); gmBt(false); if (NATIVE && NATIVE.gameStop) NATIVE.gameStop(); gmSetUI(); }
 function gmSetUI() {
   const b = $('#gmBtn'); b.classList.toggle('live', GM.on || GM.waitCap); b.textContent = GM.waitCap ? 'รออนุญาต…' : GM.on ? 'กำลังฟัง แตะหยุด' : 'เริ่มฟัง';
   const lv = $('#gmLive'); lv.classList.toggle('on', GM.on); lv.textContent = GM.on ? '● LIVE' : '● OFF';
@@ -1682,14 +1682,17 @@ function gmListen() {
   const ok = micClick($('#gmBtn'), gmPartial, (acc, reason) => {
     if (!GM.on) { gmSetUI(); return; }
     if (reason === 'viewer_stopped' || reason === 'stopped') { GM.on = false; gmSetUI(); return; }
-    GM.on = false; gmSetUI(); $('#gmEn').textContent = 'การฟังหยุดไป (' + (reason || 'idle') + ') แตะปุ่มเพื่อฟังต่อ';
+    // listening dropped by itself (long sentence, busy recognizer, network): pick it up again
+    const now = Date.now(); GM.drops = (GM.drops || []).filter((t) => now - t < 60000); GM.drops.push(now);
+    if (GM.drops.length <= 8) { GM.on = false; GM.resuming = true; setTimeout(() => { if (GM.resuming) { GM.resuming = false; if (!mic) gmListen(); } }, 500); return; }
+    GM.on = false; gmSetUI(); if (NATIVE && NATIVE.gameStop) NATIVE.gameStop(); $('#gmEn').textContent = 'การฟังหลุดบ่อยเกินไป (' + (reason || 'idle') + ') แตะปุ่มเพื่อฟังต่อ';
   }, { perPhrase: true, onPhrase: gmPhrase, onFail: () => { GM.on = false; gmSetUI(); } });
   if (ok) { GM.on = true; gmSetUI(); }
 }
 function awake(on) { if (NATIVE && NATIVE.keepAwake) NATIVE.keepAwake(!!on); }
 function gmBt(on) { awake(on); if (!NATIVE || !$('#gmBt').checked) return; const r = NATIVE.btMode(on); if (on && !r) toast('ไม่พบไมค์หูฟัง Bluetooth — ใช้ไมค์โทรศัพท์แทน'); }
 $('#gmBtn').addEventListener('click', () => {
-  if (GM.on || GM.waitCap) { GM.waitCap = false; gmStopAll(); return; }
+  if (GM.on || GM.waitCap || GM.resuming) { GM.waitCap = false; GM.resuming = false; gmStopAll(); return; }
   if (!(GM.mode === 'instant' && HAS_MT) && !brainReady()) { toast(aiError({ code: AI.provider === 'local' ? 'no_model' : 'no_ai' })); return; }
   GM.t0 = Date.now();
   const float = !!S.gmFloat && NATIVE && NATIVE.canOverlay && NATIVE.canOverlay();
@@ -1719,6 +1722,7 @@ function gmSpeak(th) {
   if (v) deviceSay(th, v, gmRate, true);
   else if (!GM.warned) { GM.warned = true; toast('ยังไม่มีเสียงไทยในเครื่อง — แสดงเป็นซับไทยแทน'); }
 }
+function withTimeout(p, ms) { return Promise.race([p, new Promise((_, rej) => setTimeout(() => rej({ code: 'timeout' }), ms))]); }
 async function gmTranslate(en) {
   if (GM.mode === 'instant' && HAS_MT) {
     try { return { th: await mtTranslate(glossPre(en)), fast: true }; }
@@ -1732,15 +1736,15 @@ async function gmTranslate(en) {
   const dia = diaInstr();
   const style = dia + ($('#gmGamer').checked ? 'Keep common gaming terms in English (buff, nerf, loot, boss, rush, heal, push, spawn) and translate the rest like a Thai gamer would speak.' : 'Use natural everyday Thai.') + tone;
   const gl = gmGloss(), glTxt = Object.entries(gl.terms).map(([k, v]) => k + ' = ' + v).join('; ');
-  const r = await callAI(`Live interpreter. Translate this English speech from ${gl.p.ctx} into short, natural spoken Thai for subtitles and voice-over. ${style} Keep names${gl.p.keep.length ? ' (' + gl.p.keep.join(', ') + ')' : ''} in their usual Thai spelling or English.${glTxt ? ' Glossary: ' + glTxt + '.' : ''} If it is unclear noise, answer with nothing. Recent context: ${ctx || 'none'}.
+  const r = await withTimeout(callAI(`Live interpreter. Translate this English speech from ${gl.p.ctx} into short, natural spoken Thai for subtitles and voice-over. ${style} Keep names${gl.p.keep.length ? ' (' + gl.p.keep.join(', ') + ')' : ''} in their usual Thai spelling or English.${glTxt ? ' Glossary: ' + glTxt + '.' : ''} If it is unclear noise, answer with nothing. Recent context: ${ctx || 'none'}.
 English: ${en}
-Answer with the Thai translation ONLY, one line, no quotes, no explanation.`, { modelTier: 'quick' });
+Answer with the Thai translation ONLY, one line, no quotes, no explanation.`, { modelTier: 'quick' }), 25000);
   return { th: String(r.text || '').split('\n').map((x) => x.trim()).filter(Boolean)[0] || '', fast: false };
 }
 async function gmWork() {
   if (GM.working || !GM.q.length) return; GM.working = true;
   // instant mode translates each piece as it comes; AI mode joins whatever piled up while it was busy
-  const batch = GM.mode === 'instant' ? GM.q.shift() : GM.q.splice(0, GM.q.length).join(' ');
+  const batch = GM.mode === 'instant' && GM.q.length < 3 ? GM.q.shift() : GM.q.splice(0, GM.q.length).join(' ');
   const t0 = performance.now();
   try {
     const r = await gmTranslate(batch);
@@ -1754,7 +1758,7 @@ async function gmWork() {
       GM.hist.push({ en: batch, th }); gmLogAdd(batch, th); gain(1, 'game');
       gmSpeak(th);
     }
-  } catch (e) { $('#gmTh').textContent = e && e.code === 'mt_fail' ? 'แปลในเครื่องไม่สำเร็จ ลองแตะ "⚡ ทันที" ใหม่ หรือเปิดสมอง AI' : aiError(e); }
+  } catch (e) { if (e && e.code === 'timeout') $('#gmTh').textContent = 'ประโยคนี้แปลนานเกินไป ข้ามไปฟังต่อ'; else $('#gmTh').textContent = e && e.code === 'mt_fail' ? 'แปลในเครื่องไม่สำเร็จ ลองแตะ "⚡ ทันที" ใหม่ หรือเปิดสมอง AI' : aiError(e); }
   GM.working = false; if (GM.q.length) gmWork();
 }
 function gmLogAdd(en, th) {
@@ -2231,7 +2235,7 @@ function go(v) {
   if (v === 'review') startReview(); if (v === 'place') renderPlace();
   document.body.classList.toggle('dark-game', v === 'game');
   if (NATIVE && NATIVE.setBarColor) NATIVE.setBarColor(v === 'game' ? '#000000' : '#244DA8');
-  if (v !== 'game' && (GM.on || GM.waitCap) && !S.gmFloat) gmStopAll();
+  if (v !== 'game' && (GM.on || GM.waitCap || GM.resuming) && !S.gmFloat) gmStopAll();
   if (v !== 'song') { if (SG.live) sgStopLive(); if (SG.singing) { SG.stop = true; stopSpeech(); } }
   window.scrollTo(0, 0);
 }
