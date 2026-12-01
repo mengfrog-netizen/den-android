@@ -4,21 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DEN</title>
-<meta name="theme-color" content="#0E2470">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#173B91">
 <style>
-/* VOICE: friendly, playful study buddy; Thai-first copy, English practice
-   IDEA: a glossy language-learning phone app, glass cards over a glowing night-blue sky
-   PICTURE: the app itself: level card, four colour tiles, chat with a robot tutor, centre mic button
-   COLOUR and TYPE: night blue #0B1D5C to #1D4ED8, white glass cards, blue / violet / green / pink tiles; IBM Plex Sans Thai
-   LAYOUT: one phone-width column, bottom bar with raised centre mic, full-screen chat and game mode */
-:root{color-scheme:dark;--ink:#111A3A;--muted:#4A5370;--soft:#DCE5FF;--blue:#2563EB;--glass:rgba(255,255,255,.95);--line:rgba(255,255,255,.25)}
+/* VOICE: friendly, modern, trustworthy study partner; Thai-first copy
+   IDEA: DEN UI handoff design system: modern blue gradient, clean white cards, strong hierarchy
+   PICTURE: the app itself: level card, big "talk to AI" CTA, feature cards, chat with a robot tutor
+   COLOUR and TYPE: Primary #2457D6, Navy #102B70, Deep navy #0B1D4A, Sky #EAF1FF, Ink #17213B, Muted #68738A, Cyan #35C7F4, Green #20A878, Purple #7955D9, Orange #F2A33A; system Thai font
+   LAYOUT: 20dp side padding, cards radius 20-24, bottom bar with raised centre mic */
+:root{color-scheme:dark;--ink:#17213B;--muted:#68738A;--soft:#DCE8FF;--blue:#2457D6;--navy:#102B70;--deep:#0B1D4A;--sky:#EAF1FF;--cyan:#35C7F4;--green:#20A878;--purple:#7955D9;--orange:#F2A33A;--glass:#FFFFFF;--line:rgba(255,255,255,.28)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;color:#fff;font:16px/1.5 'IBM Plex Sans Thai',system-ui,sans-serif;overflow-x:clip;background:#0B1D5C}
-.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 80% -10%,rgba(125,170,255,.55),transparent 50%),radial-gradient(ellipse at -10% 40%,rgba(80,120,255,.35),transparent 45%),linear-gradient(180deg,#0E2470 0%,#1740B8 55%,#1D4ED8 100%)}
+body{margin:0;color:#fff;font:16px/1.5 system-ui,'Noto Sans Thai','Sarabun',sans-serif;overflow-x:clip;background:#173B91}
+.bg{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,#244DA8 0%,#173B91 55%,#2457D6 100%)}
 button,input,textarea,select{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid #FFB84D;outline-offset:2px}
-.app{max-width:520px;margin:0 auto;padding:0 16px 110px}
+.app{max-width:520px;margin:0 auto;padding:0 20px 118px}
 .view{display:none}.view.on{display:block}
 .top{display:flex;align-items:center;gap:10px;padding:18px 0 10px}
 .brand{font-weight:700;font-size:27px;flex:1;display:flex;align-items:center;gap:10px}.den{letter-spacing:3px;background:linear-gradient(90deg,#fff,#9CC3FF);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -29,16 +28,16 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;-webkit-tap-high
 .lvl{background:var(--glass);color:var(--ink);border-radius:22px;padding:14px 16px;display:flex;gap:14px;align-items:center;box-shadow:0 12px 30px rgba(5,15,60,.35);margin-bottom:14px}
 .lvl .info{flex:1;display:flex;flex-direction:column;gap:5px}
 .lvl small{font-size:13px;color:var(--muted)}.lvl b{font-size:20px}
-.bar{height:9px;background:#DDE4F5;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#3B82F6,#1D4ED8);border-radius:99px;transition:width .4s}
+.bar{height:9px;background:#DDE4F5;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#3B82F6,#2457D6);border-radius:99px;transition:width .4s}
 .lvl .meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
 .tile{border:0;border-radius:22px;padding:16px 14px;min-height:128px;color:#fff;text-align:left;display:flex;flex-direction:column;gap:2px;box-shadow:0 10px 24px rgba(5,15,60,.35),inset 0 1px 0 rgba(255,255,255,.35)}
 .tile b{font-size:19px;margin-top:6px;line-height:1.25}.tile span{font-size:13px;line-height:1.35}
-.t-blue{background:linear-gradient(155deg,#4F8DFB,#1D4ED8)}.t-violet{background:linear-gradient(155deg,#A66BF5,#6D28D9)}
+.t-blue{background:linear-gradient(155deg,#3987F6,#2457D6)}.t-violet{background:linear-gradient(155deg,#A66BF5,#6D28D9)}
 .t-green{background:linear-gradient(155deg,#2CC46B,#15803D)}.t-pink{background:linear-gradient(155deg,#F0609A,#BE185D)}
 .minis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
 .mini-t{border:0;background:var(--glass);color:var(--ink);border-radius:16px;padding:12px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600;box-shadow:0 6px 16px rgba(5,15,60,.25)}
-.game{width:100%;border:0;border-radius:22px;padding:14px 16px;margin-bottom:12px;display:flex;align-items:center;gap:12px;text-align:left;color:#fff;background:linear-gradient(120deg,#111A3A,#3A1D7A 60%,#7C2D92);box-shadow:0 10px 24px rgba(5,15,60,.35),inset 0 1px 0 rgba(255,255,255,.2)}
+.game{width:100%;border:0;border-radius:22px;padding:14px 16px;margin-bottom:12px;display:flex;align-items:center;gap:12px;text-align:left;color:#fff;background:linear-gradient(120deg,#17213B,#3A1D7A 60%,#7C2D92);box-shadow:0 10px 24px rgba(5,15,60,.35),inset 0 1px 0 rgba(255,255,255,.2)}
 .game b{font-size:18px;display:block}.game span{font-size:13px;color:#E6DDFF}
 .gico{width:52px;height:52px;border-radius:16px;background:linear-gradient(155deg,#FF7AB6,#C026D3);display:grid;place-items:center;flex:none}
 .banner{width:100%;border:0;position:relative;overflow:hidden;border-radius:22px;padding:16px;min-height:96px;text-align:left;color:#fff;background:linear-gradient(100deg,#1E2F7A 0%,#5A3F9E 40%,#D9774F 78%,#F4B15C 100%);box-shadow:0 10px 24px rgba(5,15,60,.35);display:block}
@@ -48,25 +47,25 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;-webkit-tap-high
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px}
 .seg button{border:0;border-radius:16px;padding:8px;background:rgba(255,255,255,.88);color:var(--ink);font-weight:700;min-height:56px;display:flex;flex-direction:column;align-items:center;line-height:1.3;font-size:16px}
 .seg button small{font-size:12px;font-weight:500;color:var(--muted)}
-.seg button.on{background:linear-gradient(155deg,#4F8DFB,#1D4ED8);color:#fff;box-shadow:0 6px 16px rgba(29,78,216,.5)}.seg button.on small{color:#DCE5FF}
+.seg button.on{background:linear-gradient(155deg,#3987F6,#2457D6);color:#fff;box-shadow:0 6px 16px rgba(29,78,216,.5)}.seg button.on small{color:#DCE5FF}
 .lesson{width:100%;border:0;display:flex;gap:14px;align-items:center;background:var(--glass);color:var(--ink);border-radius:20px;padding:10px 12px 10px 10px;margin-bottom:10px;text-align:left;box-shadow:0 6px 16px rgba(5,15,60,.25)}
 .thumb{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
 .lesson .txt{flex:1;display:flex;flex-direction:column}.lesson b{font-size:19px}.lesson small{font-size:13px;color:var(--muted)}
 .panel{background:var(--glass);color:var(--ink);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:10px;margin-bottom:12px;box-shadow:0 10px 30px rgba(5,15,60,.3)}
 .panel textarea,.panel input[type=text],.panel input[type=password]{width:100%;border:1px solid #D5DAE8;border-radius:14px;padding:11px 12px;font-size:16px;color:var(--ink);background:#fff;resize:vertical}
-.btn{border:0;border-radius:16px;padding:12px 16px;font-weight:700;background:linear-gradient(155deg,#4F8DFB,#1D4ED8);color:#fff;min-height:48px}
-.btn.ghost{background:#E3EAFF;color:#1D4ED8}.btn.red{background:linear-gradient(155deg,#F0609A,#BE185D)}
+.btn{border:0;border-radius:16px;padding:12px 16px;font-weight:700;background:linear-gradient(155deg,#3987F6,#2457D6);color:#fff;min-height:48px}
+.btn.ghost{background:#E3EAFF;color:#2457D6}.btn.red{background:linear-gradient(155deg,#F0609A,#BE185D)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.out{background:linear-gradient(155deg,#4F8DFB,#1D4ED8);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:8px;margin-bottom:12px;box-shadow:0 10px 30px rgba(5,15,60,.3)}
+.out{background:linear-gradient(155deg,#3987F6,#2457D6);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:8px;margin-bottom:12px;box-shadow:0 10px 30px rgba(5,15,60,.3)}
 .out .big{font-size:22px;font-weight:600;line-height:1.35}.out .note{font-size:14px;color:var(--soft)}
 .alt{background:rgba(255,255,255,.16);border-radius:14px;padding:8px 10px;display:flex;justify-content:space-between;gap:8px;align-items:center}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border:1px solid var(--line);background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:7px 14px;font-size:14px;min-height:40px;display:flex;align-items:center;gap:6px}
-.chip.on{background:#fff;color:#0E2470;border-color:#fff;font-weight:700}
+.chip.on{background:#fff;color:#102B70;border-color:#fff;font-weight:700}
 .target{font-size:23px;font-weight:600;line-height:1.4}
 .w-ok{color:#15803D}.w-miss{color:#C0262D;text-decoration:underline}
 .score{font-size:38px;font-weight:700;color:var(--blue);line-height:1}
-.pill{border:0;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;background:#E3EAFF;color:#1D4ED8;min-height:36px;display:inline-flex;align-items:center;gap:5px}
+.pill{border:0;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;background:#E3EAFF;color:#2457D6;min-height:36px;display:inline-flex;align-items:center;gap:5px}
 .pill.dark{background:rgba(255,255,255,.2);color:#fff}
 .tip{background:#FFF4E5;color:#5C2A00;border-radius:14px;padding:9px 11px;font-size:14px}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
@@ -86,10 +85,10 @@ nav .in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(
 nav button{border:0;background:none;color:var(--muted);padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;min-height:64px;justify-content:center}
 nav button[aria-current=page]{color:var(--blue);font-weight:700}
 nav .center{position:relative}
-nav .center span{width:62px;height:62px;border-radius:50%;margin-top:-30px;background:radial-gradient(circle at 35% 30%,#6EA4FF,#1D4ED8 70%);display:grid;place-items:center;box-shadow:0 0 0 6px #fff,0 8px 20px rgba(29,78,216,.5)}
+nav .center span{width:58px;height:58px;border-radius:50%;margin-top:-26px;margin-bottom:2px;background:var(--blue);display:grid;place-items:center;box-shadow:0 0 0 6px #fff,0 8px 20px rgba(29,78,216,.5)}
 /* chat */
 .call{position:fixed;inset:0;z-index:6;display:flex;justify-content:center;background:#0B1D5C}
-.call .wrap{width:100%;max-width:520px;display:flex;flex-direction:column;height:100dvh;background:radial-gradient(ellipse at 50% -10%,rgba(125,170,255,.5),transparent 55%),linear-gradient(180deg,#123094 0%,#0E2470 55%,#0B1D5C 100%)}
+.call .wrap{width:100%;max-width:520px;display:flex;flex-direction:column;height:100dvh;background:linear-gradient(180deg,#102B70 0%,#0B1D4A 100%)}
 .chead{display:flex;align-items:center;gap:8px;padding:14px 12px 10px;flex:none}
 .who{flex:1;display:flex;flex-direction:column;line-height:1.3}.who b{font-size:21px}.who small{font-size:13px;color:#DCE5FF;display:flex;align-items:center;gap:6px}
 .dot{width:10px;height:10px;border-radius:50%;background:#22C55E;display:inline-block}
@@ -99,11 +98,11 @@ nav .center span{width:62px;height:62px;border-radius:50%;margin-top:-30px;backg
 .line.me{align-self:flex-end}
 .bot{width:46px;height:46px;border-radius:50%;flex:none;background:radial-gradient(circle at 40% 30%,#FFFFFF,#BFD3FF);display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .bub{border-radius:20px;padding:10px 14px;display:flex;flex-direction:column;gap:4px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
-.ai .bub{background:linear-gradient(180deg,#F4F7FF,#E3EBFF);color:var(--ink);border-top-left-radius:6px}
-.me .bub{background:linear-gradient(155deg,#4F8DFB,#2563EB);border-bottom-right-radius:6px;border:1px solid rgba(255,255,255,.3)}
+.ai .bub{background:#fff;color:var(--ink);border-radius:18px;border-top-left-radius:6px}
+.me .bub{background:#3987F6;border-radius:18px;border-bottom-right-radius:6px}
 .bline{display:flex;gap:10px;align-items:flex-end}.bline .en{font-size:17px;line-height:1.4;flex:1}
 .spk{border:0;background:transparent;color:inherit;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;margin:-4px -6px -4px 0}
-.ai .spk{color:#1D4ED8}
+.ai .spk{color:#2457D6}
 .bub .th{font-size:14px;color:var(--muted);border-top:1px solid #D3DCF2;padding-top:5px;margin-top:2px}
 .bub img{max-width:180px;border-radius:12px;display:block}
 .card{border-radius:16px;padding:10px 12px;font-size:14px;display:flex;flex-direction:column;gap:4px;max-width:86%;margin-left:56px;align-self:flex-start}
@@ -116,16 +115,16 @@ nav .center span{width:62px;height:62px;border-radius:50%;margin-top:-30px;backg
 .dock{flex:none;padding:8px 22px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px}
 .voice{display:flex;align-items:center;justify-content:space-between}
 .round{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;flex:none}
-.bigmic{width:96px;height:96px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#7FB2FF,#1D4ED8 72%);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 8px rgba(110,160,255,.28),0 0 0 16px rgba(110,160,255,.12),0 12px 30px rgba(29,78,216,.7)}
+.bigmic{width:76px;height:76px;border-radius:50%;border:0;background:var(--blue);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 8px rgba(53,199,244,.18),0 10px 26px rgba(11,29,74,.6)}
 .bigmic.live{background:radial-gradient(circle at 35% 30%,#FF9CC4,#BE185D 72%);box-shadow:0 0 0 10px rgba(240,96,154,.3),0 0 0 20px rgba(240,96,154,.12)}
-.wave{display:flex;gap:3px;align-items:center;height:34px}.wave i{width:3px;height:10px;border-radius:2px;background:#7FB2FF}
+.wave{display:flex;gap:3px;align-items:center;height:34px}.wave i{width:3px;height:10px;border-radius:2px;background:var(--cyan)}
 .wave i:nth-child(2),.wave i:nth-child(5){height:20px}.wave i:nth-child(3),.wave i:nth-child(4){height:28px}
 .live-on .wave i{animation:w .9s ease-in-out infinite}.wave i:nth-child(2n){animation-delay:.15s}.wave i:nth-child(3n){animation-delay:.3s}
 @keyframes w{50%{transform:scaleY(.4)}}
 .hint{text-align:center;font-size:14px;color:var(--soft);line-height:1.35}
 .textrow{display:flex;gap:8px;align-items:flex-end}
-.textrow textarea{flex:1;border:0;border-radius:22px;padding:11px 16px;font-size:16px;resize:none;height:46px;max-height:120px;color:var(--ink);background:#fff}
-.send{width:46px;height:46px;border-radius:50%;border:0;background:linear-gradient(155deg,#4F8DFB,#1D4ED8);color:#fff;display:grid;place-items:center;flex:none}
+.textrow textarea{flex:1;border:1.5px solid rgba(255,255,255,.5);border-radius:24px;padding:11px 16px;font-size:16px;resize:none;height:48px;max-height:120px;color:#fff;background:rgba(255,255,255,.08)}.textrow textarea::placeholder{color:rgba(255,255,255,.7)}.textrow textarea:focus{border-color:var(--cyan);outline:none}
+.send{width:46px;height:46px;border-radius:50%;border:0;background:linear-gradient(155deg,#3987F6,#2457D6);color:#fff;display:grid;place-items:center;flex:none}
 .modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
 .mode{border:0;border-radius:22px;padding:14px;color:#fff;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:122px;box-shadow:0 10px 24px rgba(5,15,60,.35),inset 0 1px 0 rgba(255,255,255,.25)}
 .mode b{font-size:18px;margin-top:4px}.mode span{font-size:13px;line-height:1.35}
@@ -136,13 +135,47 @@ nav .center span{width:62px;height:62px;border-radius:50%;margin-top:-30px;backg
 .w-near{color:#B45309;text-decoration:underline wavy}
 .badge{position:absolute;top:6px;right:8px;min-width:20px;height:20px;border-radius:10px;background:#E11D48;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 5px}
 .flash{background:var(--glass);color:var(--ink);border:0;width:100%;border-radius:26px;min-height:230px;padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;box-shadow:0 14px 34px rgba(5,15,60,.35);margin-bottom:12px}
-.flash .w{font-size:32px;font-weight:700;line-height:1.2}.flash .m{font-size:22px;color:#1D4ED8;font-weight:600}
+.flash .w{font-size:32px;font-weight:700;line-height:1.2}.flash .m{font-size:22px;color:#2457D6;font-weight:600}
 .rate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .rate button{border:0;border-radius:16px;padding:10px 4px;font-weight:700;color:#fff;min-height:56px;display:flex;flex-direction:column;align-items:center;line-height:1.25}
 .rate button small{font-weight:500;font-size:11px;opacity:.9}
 .r0{background:linear-gradient(155deg,#F0609A,#BE185D)}.r1{background:linear-gradient(155deg,#FFB547,#C26A00)}.r2{background:linear-gradient(155deg,#2CC46B,#15803D)}
 .memlist{margin:0;padding-left:18px;font-size:14px;display:flex;flex-direction:column;gap:3px}
 .issue{background:#FFF4E5;color:#5C2A00;border-radius:12px;padding:8px 10px;font-size:14px;display:flex;flex-direction:column;gap:2px}
+/* ---------- handoff components ---------- */
+.hdr{display:flex;align-items:center;gap:10px;padding:18px 0 8px}
+.hdr .nm{flex:1;display:flex;flex-direction:column;line-height:1.2}.hdr .nm b{font-size:28px;font-weight:800;letter-spacing:1px}.hdr .nm span{font-size:13px;color:var(--soft)}
+.greet2{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:8px 0 14px}
+.greet2 h1{font-size:25px;line-height:1.25;margin:0;font-weight:700}.greet2 p{margin:2px 0 0;font-size:17px;color:#E3ECFF}
+.pillw{flex:none;display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.16);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.box{background:#fff;color:var(--ink);border-radius:22px;padding:18px;box-shadow:0 8px 22px rgba(11,29,74,.25)}
+.lvl2{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.lvl2 .r{display:flex;align-items:center;gap:12px}.lvl2 .r>div{flex:1;display:flex;flex-direction:column}
+.lvl2 small{font-size:12px;color:var(--muted)}.lvl2 b{font-size:18px}.lvl2 .xp{font-size:12px;font-weight:700;color:var(--blue)}
+.lvl2 .bar{height:8px;background:var(--sky)}
+.cta{width:100%;border:0;text-align:left;color:#fff;background:var(--blue);border-radius:22px;padding:18px;display:flex;align-items:center;gap:14px;box-shadow:0 10px 24px rgba(11,29,74,.35);margin-bottom:18px}
+.cta .ic{width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:none}
+.cta b{font-size:20px;display:block}.cta span{font-size:13px;color:#E6EEFF}
+.sec-t{font-size:18px;font-weight:700;margin:4px 0 10px}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.feat{border:0;text-align:left;background:#fff;color:var(--ink);border-radius:20px;padding:15px;display:flex;flex-direction:column;gap:8px;min-height:112px;box-shadow:0 6px 16px rgba(11,29,74,.2);position:relative}
+.feat b{font-size:15px}.feat span{font-size:12px;color:var(--muted);line-height:1.35}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.tool{border:0;background:#fff;color:var(--ink);border-radius:18px;padding:12px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600;box-shadow:0 6px 16px rgba(11,29,74,.2);position:relative}
+.today b{display:block;margin-bottom:6px}.today span{font-size:13px;color:var(--muted)}
+.ttl2{font-size:25px;font-weight:700;margin:18px 0 0}.sub2{color:var(--soft);margin:2px 0 14px}
+.prof{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.prof .av{width:66px;height:66px;border-radius:50%;background:var(--sky);display:grid;place-items:center;flex:none}
+.prof b{font-size:18px;display:block}.prof span{font-size:12px;color:var(--muted)}
+.statrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center}
+.statrow b{display:block;font-size:22px;color:var(--blue);line-height:1.2}.statrow span{font-size:11px;color:var(--muted)}
+.kv{display:flex;justify-content:space-between;font-size:15px;color:var(--muted);padding:4px 0}.kv b{color:var(--ink)}
+details.srow{background:#fff;color:var(--ink);border-radius:20px;margin-bottom:12px;box-shadow:0 6px 16px rgba(11,29,74,.2);overflow:hidden}
+details.srow>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:15px 18px;cursor:pointer;min-height:56px}
+details.srow>summary::-webkit-details-marker{display:none}
+details.srow>summary .t{flex:1;display:flex;flex-direction:column}details.srow>summary .t b{font-size:15px}details.srow>summary .t span{font-size:12px;color:var(--muted)}
+details.srow>summary .chev{transition:transform .2s}details.srow[open]>summary .chev{transform:rotate(90deg)}
+details.srow>.panel{box-shadow:none;border-radius:0;margin:0;padding-top:0}
 /* game mode */
 .orb{width:150px;height:150px;border-radius:50%;margin:6px auto 10px;border:0;display:grid;place-items:center;color:#fff;font-weight:700;font-size:17px;background:radial-gradient(circle at 35% 30%,#C084FC,#6D28D9 70%);box-shadow:0 0 0 12px rgba(192,132,252,.2),0 0 0 26px rgba(192,132,252,.08),0 14px 40px rgba(109,40,217,.6)}
 .orb.live{background:radial-gradient(circle at 35% 30%,#FF9CC4,#BE185D 70%);box-shadow:0 0 0 12px rgba(240,96,154,.25),0 0 0 26px rgba(240,96,154,.1)}
@@ -154,7 +187,7 @@ nav .center span{width:62px;height:62px;border-radius:50%;margin-top:-30px;backg
 ol.how{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14px}
 details.panel summary{font-weight:700;cursor:pointer;min-height:28px}
 .hidden{display:none!important}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:150px;background:#111A3A;color:#fff;padding:10px 16px;border-radius:14px;font-size:14px;max-width:90vw;z-index:9;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:150px;background:#17213B;color:#fff;padding:10px 16px;border-radius:14px;font-size:14px;max-width:90vw;z-index:9;box-shadow:0 6px 20px rgba(0,0,0,.35)}
 @media (prefers-reduced-motion:reduce){.live-on .wave i{animation:none}}
 </style>
 </head>
@@ -164,47 +197,46 @@ details.panel summary{font-weight:700;cursor:pointer;min-height:28px}
 
   <!-- HOME -->
   <section class="view on" id="v-home">
-    <div class="top">
-      <div class="brand"><span id="logoS"></span><span class="den">DEN</span></div>
+    <div class="hdr">
+      <span id="logoS"></span>
+      <div class="nm"><b>DEN</b><span>ฝึกภาษาให้เป็นเรื่องธรรมชาติ</span></div>
       <button class="ib" data-go="missions" aria-label="ภารกิจวันนี้"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg></button>
     </div>
-    <div class="hello"><h1 id="hello">สวัสดี</h1><p>วันนี้อยากฝึกอะไรดี?</p></div>
-    <div class="lvl">
-      <svg width="56" height="62" viewBox="0 0 54 60" aria-hidden="true"><path d="M14 34l-6 22 9-5 5 8 5-20zM40 34l6 22-9-5-5 8-5-20z" fill="#D63D63"/><circle cx="27" cy="25" r="21" fill="#FFB020"/><circle cx="27" cy="25" r="15" fill="#FFD24D"/><path d="M27 15l3 6.5 7 .8-5.2 4.8 1.4 7L27 30.5 20.8 34l1.4-7L17 22.3l7-.8z" fill="#F08A00"/></svg>
-      <div class="info">
-        <small>ระดับของคุณ</small><b id="lvlName">Beginner</b>
-        <div class="bar"><i id="lvlBar" style="width:0%"></i></div>
-        <div class="meta"><span id="lvlNum">เลเวล 1</span><span id="lvlXp">0 / 300 XP</span></div>
-      </div>
-    </div>
-    <button class="game hidden" id="aiCard" data-go="profile"><div class="gico" style="background:linear-gradient(155deg,#4F8DFB,#1D4ED8)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="5" y="7" width="14" height="12" rx="4"/><path d="M12 7V4M9 12h.01M15 12h.01M9 16h6"/></svg></div><div style="flex:1"><b>เปิดสมอง AI ก่อนเริ่ม</b><span>ดาวน์โหลด Gemma 4 ลงเครื่องครั้งเดียว หรือใส่ API key ฟรี</span></div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="greet2"><div><h1 id="hello">สวัสดี</h1><p>วันนี้อยากฝึกอะไรดี?</p></div><span class="pillw"><svg width="15" height="15" viewBox="0 0 24 24" fill="#FFB84D" aria-hidden="true"><path d="M12 2c2 4 7 6 7 12a7 7 0 0 1-14 0c0-3 2-5 3-7 1 2 2 3 3 3 0-3-1-5 1-8z"/></svg><span id="streakTxt">0 วัน</span></span></div>
+    <button class="game hidden" id="aiCard" data-go="profile"><div class="gico" style="background:linear-gradient(155deg,#3987F6,#2457D6)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="5" y="7" width="14" height="12" rx="4"/><path d="M12 7V4M9 12h.01M15 12h.01M9 16h6"/></svg></div><div style="flex:1"><b>เปิดสมอง AI ก่อนเริ่ม</b><span>ดาวน์โหลด Gemma 4 ลงเครื่องครั้งเดียว หรือใส่ API key ฟรี</span></div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="game hidden" id="placeCard" data-go="place"><div class="gico" style="background:linear-gradient(155deg,#FFC24D,#F08A00)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><div style="flex:1"><b>วัดระดับภาษาของคุณ</b><span>คุยตอบ 5 ข้อ ประมาณ 3 นาที แล้ว AI จะปรับบทเรียนให้พอดี</span></div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-    <div class="tiles">
-      <button class="tile t-blue" data-act="chat"><svg width="42" height="36" viewBox="0 0 28 24" aria-hidden="true"><path d="M3 2h18a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H10l-6 5v-5H3a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z" fill="#fff"/><circle cx="7" cy="9.5" r="1.7" fill="#1D4ED8"/><circle cx="12" cy="9.5" r="1.7" fill="#1D4ED8"/><circle cx="17" cy="9.5" r="1.7" fill="#1D4ED8"/></svg><b>คุยกับ AI ฝรั่ง</b><span>ฝึกสนทนา เหมือนคุยกับชาวต่างชาติ</span></button>
-      <button class="tile t-violet" data-go="lessons"><svg width="42" height="36" viewBox="0 0 28 24" aria-hidden="true"><path d="M1 3h9a4 4 0 0 1 4 4v15a3 3 0 0 0-3-3H1zM27 3h-9a4 4 0 0 0-4 4v15a3 3 0 0 1 3-3h10z" fill="#fff"/><path d="M4 8h6M4 12h6M18 8h6M18 12h6" stroke="#6D28D9" stroke-width="1.6"/></svg><b>บทเรียน</b><span>ภาษาไทย – อังกฤษ ในชีวิตจริง</span></button>
-      <button class="tile t-green" data-act="speak"><svg width="42" height="36" viewBox="0 0 28 24" aria-hidden="true"><rect x="10" y="0" width="8" height="15" rx="4" fill="#fff"/><path d="M6 11a8 8 0 0 0 16 0M14 19v4" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><b>ฝึกออกเสียง</b><span>ให้คะแนน และคำแนะนำการพูด</span></button>
-      <button class="tile t-pink" data-go="tr"><svg width="42" height="36" viewBox="0 0 28 24" aria-hidden="true"><rect x="0" y="1" width="16" height="13" rx="3" fill="#fff"/><path d="M12 9h13a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3z" fill="#FFD1E4"/><path d="M4 5h8M8 4v1.5c0 3-1.5 5-4 6.5M6 8c1 1.5 2 2.5 4 3" stroke="#BE185D" stroke-width="1.5" fill="none"/><path d="M17 20l3-7 3 7M18 18h4" stroke="#BE185D" stroke-width="1.6" fill="none"/></svg><b>แปลภาษา</b><span>ไทย ⇄ อังกฤษ พร้อมตัวอย่าง</span></button>
+    <div class="box lvl2">
+      <div class="r"><svg width="36" height="36" viewBox="0 0 24 24" fill="#F2A33A" aria-hidden="true"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V17h3v3H8v-3h3v-2.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3zm0 4H6v1a2 2 0 0 0 1 1.7zm10 0v2.7A2 2 0 0 0 18 8V7z"/></svg><div><small>ระดับของคุณ</small><b id="lvlName">Beginner</b></div><span class="xp" id="lvlXp">0 / 300 XP</span></div>
+      <div class="bar"><i id="lvlBar" style="width:0%"></i></div>
+      <small id="lvlNum">เลเวล 1</small>
     </div>
-    <div class="minis">
-      <button class="mini-t" data-go="review" style="position:relative"><span class="badge hidden" id="dueBadge"></span><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="3" fill="none" stroke="#1D4ED8" stroke-width="2"/><path d="M8.5 15l3.5-9 3.5 9M9.7 12h4.6" stroke="#1D4ED8" stroke-width="2" fill="none"/></svg>คำศัพท์</button>
-      <button class="mini-t" data-go="gram"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1.3" fill="#1D4ED8"/><circle cx="4" cy="12" r="1.3" fill="#1D4ED8"/><circle cx="4" cy="18" r="1.3" fill="#1D4ED8"/></svg>ไวยากรณ์</button>
-      <button class="mini-t" data-act="listen"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12l3 3 5-6"/></svg>แบบฝึกหัด</button>
-      <button class="mini-t" data-go="profile"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="13" width="4" height="8" rx="1.5" fill="#E11D48"/><rect x="10" y="8" width="4" height="13" rx="1.5" fill="#E11D48"/><rect x="16" y="3" width="4" height="18" rx="1.5" fill="#E11D48"/></svg>ติดตามผล</button>
+    <button class="cta" data-act="chat"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span style="flex:1"><b>คุยกับ AI</b><span>ฝึกสนทนาเหมือนคุยกับเจ้าของภาษา</span></span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <div class="sec-t">เริ่มฝึก</div>
+    <div class="feats">
+      <button class="feat" data-go="lessons"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7955D9" stroke-width="2" aria-hidden="true"><path d="M3 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg><b>บทเรียน</b><span>สถานการณ์จริง</span></button>
+      <button class="feat" data-act="speak"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#20A878" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c1-4 4-6 7-6s6 2 7 6M17 5a5 5 0 0 1 0 7M20 3a8 8 0 0 1 0 11"/></svg><b>ฝึกออกเสียง</b><span>ฟังและพูดตาม ให้คะแนนทีละคำ</span></button>
+      <button class="feat" data-go="tr"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F2A33A" stroke-width="2" aria-hidden="true"><path d="M4 6h10M9 4v2c0 5-2 8-5 10M6 10c1 3 3 5 7 6M13 21l4-10 4 10M14.5 18h5"/></svg><b>แปลภาษา</b><span>ไทย ↔ English</span></button>
+      <button class="feat" data-go="missions"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2457D6" stroke-width="2" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8"/></svg><b>ภารกิจ</b><span>สะสม XP และรางวัล</span></button>
     </div>
+    <div class="sec-t">เครื่องมือ</div>
+    <div class="tools">
+      <button class="tool" data-go="review"><span class="badge hidden" id="dueBadge"></span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2457D6" stroke-width="2" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8.5 15l3.5-9 3.5 9M9.7 12h4.6"/></svg>คำศัพท์</button>
+      <button class="tool" data-act="listen"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7955D9" stroke-width="2" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="2"/><rect x="17" y="14" width="4" height="7" rx="2"/></svg>ฝึกฟัง</button>
+      <button class="tool" data-go="gram"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#20A878" stroke-width="2" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>ไวยากรณ์</button>
+      <button class="tool" data-go="profile"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="13" width="4" height="8" rx="1.5" fill="#F2A33A"/><rect x="10" y="8" width="4" height="13" rx="1.5" fill="#F2A33A"/><rect x="16" y="3" width="4" height="18" rx="1.5" fill="#F2A33A"/></svg>ติดตามผล</button>
+    </div>
+    <div class="sec-t">โหมดพิเศษ</div>
     <div class="modes">
       <button class="mode m-game" data-go="game"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5.5" fill="rgba(255,255,255,.18)"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="15.5" cy="11" r="1" fill="#fff"/><circle cx="18" cy="14" r="1" fill="#fff"/></svg><b>เกมโหมด</b><span>ฟังอังกฤษ พูดไทยสดๆ ผ่านหูฟัง Bluetooth</span></button>
       <button class="mode m-song" data-go="song"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.8" fill="#fff"/><circle cx="17.5" cy="16" r="2.8" fill="#fff"/></svg><b>โหมดเพลง</b><span>แปลเพลง ไทย ⇄ อังกฤษ แล้วร้องให้ฟัง</span></button>
     </div>
-    <button class="banner" data-go="lessons">
-      <svg class="temple" width="190" height="96" viewBox="0 0 190 96" aria-hidden="true"><circle cx="120" cy="34" r="20" fill="#FFE0A8" opacity=".55"/><path d="M92 96V62l7-8 4-34 4 34 7 8v34zM64 96V72l4-6 3-22 3 22 4 6v24zM124 96V74l4-5 3-18 3 18 4 5v22zM40 96V82l3-4 2-12 2 12 3 4v14zM150 96V84l3-4 2-12 2 12 3 4v12z" fill="#22164F" opacity=".9"/><path d="M0 96c40-8 90-10 190-4v4z" fill="#140D38"/></svg>
-      <b>สถานการณ์จริง</b><span>ฝึกใช้ภาษากับชีวิตประจำวัน</span>
-      <span class="arr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
-    </button>
+    <div class="box today"><b>เรียนรู้วันนี้</b><span id="todayTxt">ยังไม่ได้เริ่มฝึกวันนี้</span></div>
   </section>
 
   <!-- LESSONS -->
   <section class="view" id="v-lessons">
-    <div class="top"><button class="ib" data-go="home" aria-label="กลับ"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button><div class="ttl">บทเรียน</div></div>
+    <div class="top"><button class="ib" data-go="home" aria-label="กลับหน้าหลัก"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button><div class="ttl">บทเรียน</div></div>
+    <p class="sub2" style="margin-top:-6px">เลือกสถานการณ์ที่อยากฝึก</p>
     <div class="seg"><button id="lsEn" class="on">ภาษาอังกฤษ<small>(สำหรับคนไทย)</small></button><button id="lsTh">ภาษาไทย<small>(สำหรับชาวต่างชาติ)</small></button></div>
     <div id="lessonList"></div>
     <div class="panel"><b>ฝึกเป็นประโยคทีละประโยค</b><span class="note-s">อยากฝึกฟัง-พูดประโยคสั้นแทนการคุยยาว เลือกสถานการณ์ในหน้าฝึกออกเสียงได้</span><button class="btn ghost" data-act="speak">ไปหน้าฝึกออกเสียง</button></div>
@@ -245,8 +277,8 @@ details.panel summary{font-weight:700;cursor:pointer;min-height:28px}
   <!-- MISSIONS -->
   <section class="view" id="v-missions">
     <div class="top"><button class="ib" data-go="home" aria-label="กลับ"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button><div class="ttl">ภารกิจ &amp; รางวัล</div></div>
-    <div class="panel"><b>ภารกิจวันนี้</b><div id="missionList"></div></div>
-    <div class="panel"><b>เหรียญรางวัล</b><div id="badgeList" class="row" style="gap:10px"></div></div>
+    <div class="panel"><b style="font-size:18px">ภารกิจวันนี้</b><span class="note-s">ทำภารกิจเพื่อสะสม XP และสร้างนิสัยการเรียนรู้</span><div id="missionList"></div></div>
+    <div class="panel"><b>ความสำเร็จ</b><div id="badgeList" class="row" style="gap:10px"></div></div>
   </section>
 
   <!-- GAME MODE -->
@@ -323,14 +355,22 @@ details.panel summary{font-weight:700;cursor:pointer;min-height:28px}
 
   <!-- PROFILE -->
   <section class="view" id="v-profile">
-    <div class="top"><button class="ib" data-go="home" aria-label="กลับ"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button><div class="ttl">ฉัน</div></div>
-    <div class="panel"><b>ติดตามผล</b>
-      <div class="stats"><div><b id="stXp">0</b><span>XP</span></div><div><b id="stLv">1</b><span>เลเวล</span></div><div><b id="stSk">0</b><span>วันต่อเนื่อง</span></div><div><b id="stVc">0</b><span>คำศัพท์</span></div></div>
-      <p class="note-s" id="syncInfo">กำลังเชื่อมต่อการซิงก์…</p>
-      <div class="row"><button class="pill" data-go="place">วัดระดับใหม่</button><button class="pill" data-go="review">ทบทวนคำศัพท์</button></div>
+    <div class="ttl2">ฉัน</div>
+    <div class="box" style="margin:14px 0 12px">
+      <div class="prof"><span class="av"><svg width="32" height="32" viewBox="0 0 24 24" fill="#2457D6" aria-hidden="true"><circle cx="12" cy="8" r="4.5"/><path d="M3 21c1-5 5-7 9-7s8 2 9 7z"/></svg></span><div><b id="pName">ผู้เรียน DEN</b><span id="pLevel">Beginner · เลเวล 1</span></div></div>
+      <div class="statrow"><div><b id="stXp">0</b><span>XP</span></div><div><b id="stLv">1</b><span>เลเวล</span></div><div><b id="stSk">0</b><span>วันต่อเนื่อง</span></div><div><b id="stVc">0</b><span>คำศัพท์</span></div></div>
     </div>
-    <div class="panel"><b>ครู AI จำอะไรเกี่ยวกับคุณ</b><div id="memBox"></div><button class="pill" id="memClear" style="align-self:flex-start">ลบความจำทั้งหมด</button></div>
-    <div class="panel" id="aiPanel"><b>สมอง AI</b>
+    <div class="box" style="margin-bottom:12px">
+      <b style="font-size:17px;display:block;margin-bottom:8px">สถิติการเรียน</b>
+      <div class="kv"><span>ฝึกไปแล้ว</span><b id="stMin">0 นาที</b></div>
+      <div class="kv"><span>บทเรียน</span><b id="stLes">0 บท</b></div>
+      <div class="kv"><span>คำศัพท์ทั้งหมด</span><b id="stWords">0 คำ</b></div>
+      <p class="note-s" id="syncInfo" style="margin-top:8px">กำลังเชื่อมต่อการซิงก์…</p>
+      <div class="row" style="margin-top:8px"><button class="pill" data-go="place">วัดระดับใหม่</button><button class="pill" data-go="review">ทบทวนคำศัพท์</button></div>
+    </div>
+    <div class="sec-t" style="margin-top:6px">การตั้งค่า</div>
+    <details class="srow" id="aiRow"><summary><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2457D6" stroke-width="2" aria-hidden="true"><rect x="5" y="7" width="14" height="12" rx="4"/><path d="M12 7V4M9 12h.01M15 12h.01M9 16h6"/></svg><span class="t"><b>สมอง AI</b><span>Gemma ในเครื่อง หรือ Gemini / Typhoon</span></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#68738A" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
+    <div class="panel" id="aiPanel">
       <label>ผู้ให้บริการ<select id="aiProv"><option value="local" id="optLocal">Gemma 4 ในเครื่อง (ฟรีไม่จำกัด · ไม่ต้องใช้เน็ต)</option><option value="gemini">Google Gemini (แนะนำ · ฟรีมีโควตา · ดูรูปได้)</option><option value="typhoon">Typhoon (เก่งภาษาไทย · ฟรี)</option></select></label>
       <div id="localBox" class="hidden" style="display:flex;flex-direction:column;gap:10px">
         <label>รุ่นโมเดล<select id="lmSel"><option value="e2b">Gemma 4 E2B · 2.6 GB · มือถือ RAM 6GB ขึ้นไป</option><option value="e4b">Gemma 4 E4B · 3.7 GB · RAM 8GB ขึ้นไป · ฉลาดกว่า</option></select></label>
@@ -350,12 +390,9 @@ details.panel summary{font-weight:700;cursor:pointer;min-height:28px}
       <p class="note-s" id="aiStatus"></p>
       <p class="note-s">ขอ key ฟรี: Gemini ที่ aistudio.google.com กด "Get API key" · Typhoon ที่ playground.opentyphoon.ai · key เก็บไว้ในเครื่องนี้เท่านั้น และส่งไปที่ผู้ให้บริการ AI ที่เลือกเท่านั้น · free tier อาจนำข้อความไปใช้ปรับปรุงโมเดล อย่าพิมพ์ข้อมูลส่วนตัวสำคัญ · ถ้าขึ้นว่าไม่พบโมเดล ให้ดูชื่อโมเดลล่าสุดใน AI Studio แล้วแก้ช่องโมเดล</p>
     </div>
-    <div class="panel"><b>สำรองและย้ายข้อมูล</b>
-      <p class="note-s">ส่งออก XP คลังคำ ภารกิจ และความจำครู เป็นไฟล์ แล้วนำเข้าในเครื่องอื่นได้</p>
-      <div class="row"><button class="btn ghost" id="expBtn" style="flex:1">ส่งออกข้อมูล</button><button class="btn ghost" id="impBtn" style="flex:1">นำเข้าข้อมูล</button></div>
-      <input type="file" id="impIn" accept="application/json,.json" class="hidden">
-    </div>
-    <div class="panel"><b>เสียงและการคุย</b>
+    </details>
+    <details class="srow"><summary><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2457D6" stroke-width="2" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><span class="t"><b>เสียงและการพูด</b><span>สำเนียง · ระดับ · ความเร็ว · ภาษาไมค์</span></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#68738A" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
+    <div class="panel">
       <label>สำเนียงของ AI ฝรั่ง<select id="sAccent"><option value="US">อเมริกัน (US)</option><option value="UK">อังกฤษ (UK)</option><option value="AU">ออสเตรเลีย (AU)</option></select></label>
       <label>ระดับของคุณ<select id="sLevel"><option>A1 เริ่มต้นมาก</option><option>A2 เริ่มต้น</option><option>B1 กลาง</option><option>B2 กลาง-สูง</option></select></label>
       <label>ภาษาไมค์ตอนคุย<select id="sMic"><option value="en-US">พูดภาษาอังกฤษ</option><option value="th-TH">พูดภาษาไทย</option></select></label>
@@ -365,7 +402,23 @@ details.panel summary{font-weight:700;cursor:pointer;min-height:28px}
       <div class="row"><button class="pill" id="testEn">ทดสอบเสียงอังกฤษ</button><button class="pill" id="testTh">ทดสอบเสียงไทย</button></div>
       <p class="note-s" id="capInfo"></p>
     </div>
-    <div class="panel"><b>คลังคำศัพท์ (<span id="vCount">0</span>)</b><p class="note-s">คำใหม่จากการคุยถูกเก็บที่นี่อัตโนมัติ (เก็บในเบราว์เซอร์นี้)</p><div class="vocab" id="vocab"></div></div>
+    </details>
+    <details class="srow"><summary><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2457D6" stroke-width="2" aria-hidden="true"><path d="M12 3a7 7 0 0 0-4 12.7V19h8v-3.3A7 7 0 0 0 12 3zM9 22h6"/></svg><span class="t"><b>สิ่งที่ครู AI จำเกี่ยวกับคุณ</b><span>ชื่อ เรื่องที่คุย จุดที่ควรฝึก</span></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#68738A" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
+    <div class="panel"><div id="memBox"></div><button class="pill" id="memClear" style="align-self:flex-start">ลบความจำทั้งหมด</button></div>
+    </details>
+    <details class="srow"><summary><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2457D6" stroke-width="2" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8.5 15l3.5-9 3.5 9M9.7 12h4.6"/></svg><span class="t"><b>คลังคำศัพท์</b><span>คำที่เก็บไว้ทั้งหมด</span></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#68738A" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
+    <div class="panel"><b>ทั้งหมด <span id="vCount">0</span> คำ</b><p class="note-s">คำใหม่จากการคุยถูกเก็บที่นี่อัตโนมัติ (เก็บในเบราว์เซอร์นี้)</p><div class="vocab" id="vocab"></div></div>
+    </details>
+    <details class="srow"><summary><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2457D6" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg><span class="t"><b>สำรองและย้ายข้อมูล</b><span>ส่งออก / นำเข้าไฟล์สำรอง</span></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#68738A" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
+    <div class="panel">
+      <p class="note-s">ส่งออก XP คลังคำ ภารกิจ และความจำครู เป็นไฟล์ แล้วนำเข้าในเครื่องอื่นได้</p>
+      <div class="row"><button class="btn ghost" id="expBtn" style="flex:1">ส่งออกข้อมูล</button><button class="btn ghost" id="impBtn" style="flex:1">นำเข้าข้อมูล</button></div>
+      <input type="file" id="impIn" accept="application/json,.json" class="hidden">
+    </div>
+    </details>
+    <details class="srow"><summary><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2457D6" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg><span class="t"><b>เกี่ยวกับ DEN</b><span>เวอร์ชัน 0.2</span></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#68738A" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
+    <div class="panel"><span class="note-s">DEN เวอร์ชัน 0.2 · แอปฝึกพูดและฟังภาษาอังกฤษด้วย AI · สมองในเครื่อง Gemma 4 (LiteRT-LM) · ข้อมูลการเรียนเก็บในเครื่องนี้</span></div>
+    </details>
   </section>
 </div>
 
@@ -374,7 +427,7 @@ details.panel summary{font-weight:700;cursor:pointer;min-height:28px}
   <div class="wrap">
     <div class="chead">
       <button class="ib" id="callBack" aria-label="กลับ"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button>
-      <div class="who"><b id="chatTitle">คุยกับ AI ฝรั่ง</b><small><i class="dot"></i><span id="status">ออนไลน์ • พร้อมสนทนา</span></small></div>
+      <div class="who"><b id="chatTitle">คุยกับ AI</b><small><i class="dot"></i><span id="status">ออนไลน์ · พร้อมสนทนา</span></small></div>
       <button class="round" id="spkToggle" aria-label="เปิด/ปิดเสียงพูดอัตโนมัติ"></button>
       <button class="round" id="setToggle" aria-label="ตั้งค่าการคุย"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button>
     </div>
@@ -385,19 +438,19 @@ details.panel summary{font-weight:700;cursor:pointer;min-height:28px}
     <div class="log" id="log" aria-live="polite"></div>
     <div class="quick" id="quick"></div>
     <div class="dock" id="dock">
-      <div class="voice">
-        <button class="round" id="kbBtn" aria-label="พิมพ์ข้อความ"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></button>
-        <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <button class="bigmic" id="chatMic" aria-label="กดแล้วพูด"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
-        <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="textrow" id="textRow">
         <button class="round" id="imgBtn" aria-label="ส่งรูปให้ AI ดู"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-10 9"/></svg></button>
-      </div>
-      <button class="chip" id="micLangChip" style="align-self:center;min-height:34px;padding:4px 12px"></button>
-      <div class="hint" id="micHint">กดเพื่อพูด<br>(ไทย / English)</div>
-      <div class="textrow hidden" id="textRow">
-        <textarea id="chatIn" rows="1" placeholder="พิมพ์ไทยหรืออังกฤษก็ได้" aria-label="ข้อความ"></textarea>
+        <textarea id="chatIn" rows="1" placeholder="พิมพ์ข้อความ..." aria-label="ข้อความ"></textarea>
         <button class="send" id="chatSend" aria-label="ส่ง"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12l16-8-6 16-2-6z"/></svg></button>
       </div>
+      <div class="voice">
+        <button class="chip" id="micLangChip" style="min-height:40px;padding:4px 12px;font-size:12px"></button>
+        <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <button class="bigmic" id="chatMic" aria-label="กดแล้วพูด"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+        <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <span style="width:96px"></span>
+      </div>
+      <div class="hint" id="micHint">กดไมค์เพื่อพูด · ไทย / English</div>
       <input type="file" id="imgIn" accept="image/*" class="hidden">
     </div>
   </div>
@@ -406,7 +459,7 @@ details.panel summary{font-weight:700;cursor:pointer;min-height:28px}
 <nav><div class="in">
   <button data-go="home" aria-current="page"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>หน้าหลัก</button>
   <button data-go="lessons"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>บทเรียน</button>
-  <button class="center" data-act="chat" aria-label="คุยกับ AI ฝรั่ง"><span><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span></button>
+  <button class="center" data-act="chat" aria-label="คุยกับ AI ฝรั่ง"><span><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3" fill="#fff"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>คุย AI</button>
   <button data-go="missions"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8"/></svg>ภารกิจ</button>
   <button data-go="profile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>ฉัน</button>
 </div></nav>
@@ -448,7 +501,7 @@ const ICONS = {
   food: ic('<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 3-3 6s1 4 3 4v8" stroke-width="2.2"/>'),
   bed: ic('<path d="M3 19V6M3 14h18v5M21 14v-2a3 3 0 0 0-3-3h-7v5" stroke-width="2.2"/><circle cx="7" cy="11" r="2" fill="#fff"/>'),
   bag: ic('<path d="M5 8h14l-1 13H6z" fill="#fff" stroke="none"/><path d="M9 8V6a3 3 0 0 1 6 0v2" stroke-width="2.2"/>'),
-  work: ic('<rect x="3" y="7" width="18" height="13" rx="2.5" fill="#fff" stroke="none"/><path d="M9 7V5h6v2" stroke-width="2.2"/><path d="M3 12h18" stroke="#2563EB" stroke-width="1.6"/>'),
+  work: ic('<rect x="3" y="7" width="18" height="13" rx="2.5" fill="#fff" stroke="none"/><path d="M9 7V5h6v2" stroke-width="2.2"/><path d="M3 12h18" stroke="#2457D6" stroke-width="1.6"/>'),
   people: ic('<circle cx="8" cy="8" r="3.5" fill="#fff" stroke="none"/><path d="M2 20c.5-4 3-6 6-6s5.5 2 6 6z" fill="#fff" stroke="none"/><path d="M14 4h7v5h-3l-2 2V9h-2z" fill="#fff" stroke="none"/>'),
   cup: ic('<path d="M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z" fill="#fff" stroke="none"/><path d="M16 10h2a2 2 0 0 1 0 4h-2" stroke-width="2"/>'),
   map: ic('<path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z" fill="#fff" stroke="none"/>'),
@@ -457,11 +510,11 @@ const ICONS = {
 
 /* ---------- scenarios ---------- */
 const SC_EN = [
-  ['travel', 'ท่องเที่ยว', 'สนามบิน • โรงแรม • เดินทาง', 'plane', 'linear-gradient(155deg,#5AA0FF,#2563EB)', 'travelling abroad: airport check-in, immigration, transport and sightseeing; Alex plays the staff or a helpful local'],
+  ['travel', 'ท่องเที่ยว', 'สนามบิน • โรงแรม • เดินทาง', 'plane', 'linear-gradient(155deg,#5AA0FF,#2457D6)', 'travelling abroad: airport check-in, immigration, transport and sightseeing; Alex plays the staff or a helpful local'],
   ['food', 'ร้านอาหาร', 'สั่งอาหาร • ขอคำแนะนำ • จ่ายเงิน', 'food', 'linear-gradient(155deg,#FFB547,#F08A00)', 'restaurant: ordering, recommendations, allergies, spicy level, paying the bill and tipping; Alex is the waiter'],
   ['hotel', 'ที่พัก', 'จองโรงแรม • เช็กอิน • ขอข้อมูล', 'bed', 'linear-gradient(155deg,#A57BFF,#7C3AED)', 'hotel booking, check-in, requests and room problems; Alex is the receptionist'],
   ['shop', 'ช้อปปิ้ง', 'ซื้อของ • ต่อราคา • สอบถามสินค้า', 'bag', 'linear-gradient(155deg,#FFC24D,#F59E0B)', 'shopping: sizes, prices, discounts, returns and tax refund; Alex is the shop assistant'],
-  ['work', 'การทำงาน', 'สัมภาษณ์งาน • ประชุม • ทำงานร่วมกัน', 'work', 'linear-gradient(155deg,#4F8DFB,#1D4ED8)', 'job interview, meetings and working with colleagues; Alex is the interviewer or a colleague'],
+  ['work', 'การทำงาน', 'สัมภาษณ์งาน • ประชุม • ทำงานร่วมกัน', 'work', 'linear-gradient(155deg,#3987F6,#2457D6)', 'job interview, meetings and working with colleagues; Alex is the interviewer or a colleague'],
   ['daily', 'ชีวิตประจำวัน', 'ทักทาย • ขอความช่วยเหลือ • พบปะพูดคุย', 'people', 'linear-gradient(155deg,#8E7CFF,#5B3CC4)', 'everyday small talk: greetings, asking for help, meeting new friends, hobbies and life in Thailand; Alex is a friendly farang friend'],
   ['cafe', 'คาเฟ่', 'สั่งกาแฟ • ไซซ์ • นมทางเลือก', 'cup', 'linear-gradient(155deg,#C8935E,#8A5A2B)', 'ordering at a coffee shop; Alex is the barista']
 ];
@@ -469,7 +522,7 @@ const SC_TH = [
   ['th-greet', 'ทักทายแบบไทย', 'Sawasdee • krub/ka • wai', 'people', 'linear-gradient(155deg,#8E7CFF,#5B3CC4)', 'greetings, introducing yourself and Thai politeness particles'],
   ['th-market', 'ตลาดและต่อราคา', 'Tao rai? • Lot dai mai?', 'bag', 'linear-gradient(155deg,#FFC24D,#F59E0B)', 'shopping at a Thai market and bargaining'],
   ['th-food', 'สั่งอาหารไทย', 'Mai phet • Aroi • Check bin', 'food', 'linear-gradient(155deg,#FFB547,#F08A00)', 'ordering Thai street food: spicy level, no sugar, take away, paying'],
-  ['th-taxi', 'แท็กซี่และถามทาง', 'Pai ... dai mai? • Jod tee nee', 'map', 'linear-gradient(155deg,#5AA0FF,#2563EB)', 'taking a taxi or Grab and asking for directions in Thai'],
+  ['th-taxi', 'แท็กซี่และถามทาง', 'Pai ... dai mai? • Jod tee nee', 'map', 'linear-gradient(155deg,#5AA0FF,#2457D6)', 'taking a taxi or Grab and asking for directions in Thai'],
   ['th-temple', 'เที่ยววัด', 'Manners • Dress • Wai', 'temple', 'linear-gradient(155deg,#F0609A,#BE185D)', 'visiting a Thai temple: manners, asking questions, buying tickets']
 ];
 const ALLSC = SC_EN.concat(SC_TH);
@@ -484,12 +537,13 @@ const LVN = ['Beginner', 'Elementary', 'Pre-Intermediate', 'Intermediate', 'Uppe
 const dayKey = (d) => d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
 const today = () => dayKey(new Date()), yday = () => dayKey(new Date(Date.now() - 864e5));
 let M = store.get('missions', {});
-if (M.day !== today()) M = { day: today(), chat: 0, speak: 0, tr: 0, game: 0, review: 0, claimed: [] };
+if (M.day !== today()) M = { day: today(), chat: 0, speak: 0, tr: 0, game: 0, review: 0, lesson: 0, claimed: [] };
 const MISSIONS = [
   ['chat', 'คุยกับ AI ฝรั่ง 5 ประโยค', 5, 30],
   ['speak', 'ฝึกออกเสียงได้ 60% ขึ้นไป 3 ครั้ง', 3, 30],
   ['tr', 'ใช้แปลภาษา 3 ครั้ง', 3, 15],
   ['review', 'ทบทวนคำศัพท์ 10 คำ', 10, 20],
+  ['lesson', 'เรียนบทเรียน 1 บท', 1, 20],
   ['game', 'ใช้เกมโหมดแปล 10 ประโยค', 10, 20]
 ];
 const BADGES = [['streak3', 'ต่อเนื่อง 3 วัน', () => liveStreak() >= 3], ['streak7', 'ต่อเนื่อง 7 วัน', () => liveStreak() >= 7], ['xp500', 'สะสม 500 XP', () => P.xp >= 500], ['words30', 'คำศัพท์ 30 คำ', () => vocab.length >= 30]];
@@ -499,11 +553,20 @@ function gain(n, kind) {
   P.xp += n; if (kind) { M[kind] = (M[kind] || 0) + 1; store.set('missions', M); }
   store.set('progress', P); updProgress();
 }
+function updToday() {
+  const t = today(), mins = (P.md && P.md.day === t) ? P.md.m : 0;
+  const newW = vocab.filter((w) => w.at && dayKey(new Date(w.at)) === t).length, les = M.lesson || 0;
+  const el2 = $('#todayTxt'); if (el2) el2.textContent = (mins || newW || les) ? 'ฝึกแล้ว ' + mins + ' นาที · คำศัพท์ใหม่ ' + newW + ' คำ · บทเรียน ' + les + ' รายการ' : 'ยังไม่ได้เริ่มฝึกวันนี้ — ลองคุยกับ AI สัก 5 นาที';
+  const n = $('#stMin'); if (n) { n.textContent = (P.mt || 0) + ' นาที'; $('#stLes').textContent = (P.lt || 0) + ' บท'; $('#stWords').textContent = vocab.length + ' คำ'; }
+}
 function updProgress() {
   const lv = Math.floor(P.xp / 300) + 1, inLv = P.xp % 300;
   $('#lvlName').textContent = LVN[Math.min(lv - 1, LVN.length - 1)];
   $('#lvlNum').textContent = 'เลเวล ' + lv; $('#lvlXp').textContent = inLv + ' / 300 XP';
   $('#lvlBar').style.width = (inLv / 3) + '%';
+  const sk = $('#streakTxt'); if (sk) sk.textContent = 'ต่อเนื่อง ' + liveStreak() + ' วัน';
+  const pl = $('#pLevel'); if (pl) { pl.textContent = LVN[Math.min(lv - 1, LVN.length - 1)] + ' · เลเวล ' + lv + ' · ' + S.level; $('#pName').textContent = MEM.name || 'ผู้เรียน DEN'; }
+  updToday();
   updDue(); $('#placeCard').classList.toggle('hidden', !!S.placed);
   $('#stXp').textContent = P.xp; $('#stLv').textContent = lv; $('#stSk').textContent = liveStreak(); $('#stVc').textContent = vocab.length;
 }
@@ -517,17 +580,17 @@ function renderMissions() {
     const mi = el('div', 'mi'); mi.appendChild(el('b', null, label));
     const bar = el('div', 'bar'); const fill = el('i'); fill.style.width = (n / goal * 100) + '%'; bar.appendChild(fill); mi.appendChild(bar);
     mi.appendChild(el('span', 'note-s', n + ' / ' + goal + ' · รางวัล ' + xp + ' XP'));
-    const b = el('button', 'pill', claimed ? 'รับแล้ว' : done ? 'รับรางวัล' : 'ไปทำ');
+    const b = el('button', 'pill', claimed ? 'รับแล้ว' : done ? 'รับรางวัล' : 'ทำเลย');
     b.disabled = claimed;
     b.addEventListener('click', () => {
       if (done && !claimed) { M.claimed.push(k); store.set('missions', M); gain(xp); toast('ได้รับ ' + xp + ' XP'); renderMissions(); return; }
-      if (k === 'chat') openChat(); else if (k === 'speak') openPractice('speak'); else if (k === 'tr') go('tr'); else if (k === 'review') go('review'); else go('game');
+      if (k === 'chat') openChat(); else if (k === 'speak') openPractice('speak'); else if (k === 'tr') go('tr'); else if (k === 'review') go('review'); else if (k === 'lesson') go('lessons'); else go('game');
     });
     r.append(md, mi, b); box.appendChild(r);
   });
   const bl = $('#badgeList'); bl.textContent = '';
   BADGES.forEach(([id, label, test]) => {
-    const got = test(); const b = el('div', null); b.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:4px;width:72px;text-align:center;font-size:12px;color:' + (got ? '#111A3A' : '#8A93B0');
+    const got = test(); const b = el('div', null); b.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:4px;width:72px;text-align:center;font-size:12px;color:' + (got ? '#17213B' : '#8A93B0');
     b.innerHTML = '<svg width="44" height="44" viewBox="0 0 54 60" aria-hidden="true"><circle cx="27" cy="27" r="22" fill="' + (got ? '#FFB020' : '#DDE2EE') + '"/><path d="M27 16l3.3 7 7.7.9-5.7 5.2 1.6 7.6L27 32.9l-6.9 3.8 1.6-7.6-5.7-5.2 7.7-.9z" fill="' + (got ? '#FFF2C2' : '#fff') + '"/></svg>';
     b.appendChild(el('span', null, label)); bl.appendChild(b);
   });
@@ -726,7 +789,7 @@ function saveWords(list) {
   list.slice(0, 3).forEach((w) => {
     if (!w || !w.word || !w.meaning) return;
     const en = String(w.word).trim(), th = String(w.meaning).trim();
-    if (!vocab.some((v) => v.en.toLowerCase() === en.toLowerCase())) { vocab.unshift({ en, th, box: 0, due: 0 }); added.push(en + ' = ' + th); }
+    if (!vocab.some((v) => v.en.toLowerCase() === en.toLowerCase())) { vocab.unshift({ en, th, box: 0, due: 0, at: Date.now() }); added.push(en + ' = ' + th); }
   });
   vocab = vocab.slice(0, 300); store.set('vocab', vocab); return added;
 }
@@ -835,18 +898,19 @@ async function aiTurn(images) {
     if (S.autoSpeak) say(d.line, tLang());
     setTimeout(() => maybeSummarize(false), 1500);
   } catch (e) { typing.textContent = aiError(e); }
-  setStatus('พร้อมสนทนา'); busy = false;
+  setStatus('ออนไลน์ · พร้อมสนทนา'); busy = false;
 }
 function sendText(t) { t = (t || '').trim(); if (!t || busy) return; const m = { role: 'me', text: t }; chat.push(m); renderMsg(m); scrollEnd(); gain(5, 'chat'); aiTurn(); }
 function sendChat() { const t = $('#chatIn').value; $('#chatIn').value = ''; sendText(t); }
 function renderQuick() {
   const q = $('#quick'); q.textContent = '';
   const sug = el('button', null, 'ช่วยคิดคำตอบ'); sug.addEventListener('click', suggest); q.appendChild(sug);
-  const pol = el('button', null, isTh() ? 'More polite?' : 'แบบไหนสุภาพกว่า?'); pol.addEventListener('click', polite); q.appendChild(pol);
-  (isTh() ? SC_TH : SC_EN).forEach((s) => { const b = el('button', null, s[1]); if (s[0] === chatScen) b.style.cssText = 'background:#fff;color:#0E2470;font-weight:700'; b.addEventListener('click', () => switchScen(s[0])); q.appendChild(b); });
+  const pol = el('button', null, isTh() ? 'More polite?' : 'พูดให้สุภาพ'); pol.addEventListener('click', polite); q.appendChild(pol);
+  const tr = el('button', null, S.showTh ? 'ซ่อนคำแปล' : 'แปลประโยค'); tr.addEventListener('click', () => { S.showTh = !S.showTh; saveS(); syncCallBtns(); renderChat(); renderQuick(); }); q.appendChild(tr);
+  (isTh() ? SC_TH : SC_EN).forEach((s) => { const b = el('button', null, s[1]); if (s[0] === chatScen) b.style.cssText = 'background:#fff;color:#102B70;font-weight:700'; b.addEventListener('click', () => switchScen(s[0])); q.appendChild(b); });
 }
 function switchScen(id) { chatScen = id; store.set('chatScen', id); chat = []; renderChat(); renderQuick(); headTitle(); aiTurn(); }
-function headTitle() { $('#chatTitle').textContent = isTh() ? 'Learn Thai with Nam' : 'คุยกับ AI ฝรั่ง'; }
+function headTitle() { $('#chatTitle').textContent = isTh() ? 'Learn Thai with Nam' : 'คุยกับ AI'; }
 function openChat(scen) {
   if (scen && scen !== chatScen) { chatScen = scen; store.set('chatScen', scen); chat = []; }
   headTitle(); renderQuick(); renderAcc(); syncCallBtns();
@@ -884,8 +948,7 @@ $('#qTopic').addEventListener('click', () => sendText("Let's talk about somethin
 $('#qSlow').addEventListener('click', () => sendText('Could you speak more slowly and use simpler words, please?'));
 $('#chatSend').addEventListener('click', sendChat);
 $('#chatIn').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChat(); } });
-$('#kbBtn').addEventListener('click', () => { const r = $('#textRow'); r.classList.toggle('hidden'); if (!r.classList.contains('hidden')) $('#chatIn').focus(); });
-const HINT = 'กดเพื่อพูด<br>(ไทย / English)';
+const HINT = 'กดไมค์เพื่อพูด · ไทย / English';
 $('#chatMic').addEventListener('click', () => micClick($('#chatMic'), (t) => { $('#micHint').textContent = t || 'กำลังฟัง…'; }, (t) => { $('#micHint').innerHTML = HINT; if (t) sendText(t); }, { lang: isTh() ? 'th-TH' : (S.micLang || 'en-US') }));
 function micChip() { const c = $('#micLangChip'); c.textContent = (S.micLang === 'th-TH' ? 'ไมค์: พูดไทย' : 'ไมค์: พูดอังกฤษ') + ' (แตะเพื่อสลับ)'; }
 $('#micLangChip').addEventListener('click', () => { S.micLang = S.micLang === 'th-TH' ? 'en-US' : 'th-TH'; saveS(); micChip(); });
@@ -927,10 +990,10 @@ function renderLessons() {
   const box = $('#lessonList'); box.textContent = '';
   (lsTh ? SC_TH : SC_EN.slice(0, 6)).forEach((s) => {
     const r = el('button', 'lesson'); r.setAttribute('aria-label', 'เริ่มบทเรียน ' + s[1]);
-    const th = el('div', 'thumb'); th.style.background = s[4]; th.innerHTML = ICONS[s[3]];
+    const th = el('div', 'thumb'); th.style.background = ['#2457D6', '#F2A33A', '#7955D9', '#20A878'][box.children.length % 4]; th.innerHTML = ICONS[s[3]];
     const tx = el('div', 'txt'); tx.append(el('b', null, s[1]), el('small', null, s[2]));
-    const ch = el('span'); ch.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A3566" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
-    r.append(th, tx, ch); r.addEventListener('click', () => openChat(s[0])); box.appendChild(r);
+    const ch = el('span'); ch.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2457D6" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+    r.append(th, tx, ch); r.addEventListener('click', () => { gain(0, 'lesson'); P.lt = (P.lt || 0) + 1; store.set('progress', P); openChat(s[0]); }); box.appendChild(r);
   });
 }
 $('#lsEn').addEventListener('click', () => { lsTh = false; $('#lsEn').classList.add('on'); $('#lsTh').classList.remove('on'); renderLessons(); });
@@ -971,7 +1034,7 @@ Text:
     });
     if (d.note_th) box.appendChild(el('span', 'note', d.note_th));
     const sv = el('button', 'pill dark', 'เก็บเข้าคลังคำ'); sv.style.alignSelf = 'flex-start';
-    sv.addEventListener('click', () => { const en = toEn ? d.translation : text, th = toEn ? text : d.translation; if (en.length > 120) { toast('ประโยคยาวเกินไปสำหรับการ์ดคำศัพท์'); return; } if (!vocab.some((v) => v.en.toLowerCase() === en.toLowerCase())) { vocab.unshift({ en, th, box: 0, due: 0 }); store.set('vocab', vocab); updVocab(); updProgress(); } sv.textContent = 'เก็บแล้ว'; sv.disabled = true; });
+    sv.addEventListener('click', () => { const en = toEn ? d.translation : text, th = toEn ? text : d.translation; if (en.length > 120) { toast('ประโยคยาวเกินไปสำหรับการ์ดคำศัพท์'); return; } if (!vocab.some((v) => v.en.toLowerCase() === en.toLowerCase())) { vocab.unshift({ en, th, box: 0, due: 0, at: Date.now() }); store.set('vocab', vocab); updVocab(); updProgress(); } sv.textContent = 'เก็บแล้ว'; sv.disabled = true; });
     box.appendChild(sv);
     out.appendChild(box);
   } catch (e) { out.textContent = ''; out.appendChild(el('p', null, aiError(e))); }
@@ -1382,7 +1445,7 @@ function rateCard(q) {
 $('#addWord').addEventListener('click', () => {
   const en = $('#addEn').value.trim(), th = $('#addTh').value.trim(); if (!en || !th) { toast('ใส่ทั้งคำและความหมาย'); return; }
   if (vocab.some((v) => v.en.toLowerCase() === en.toLowerCase())) { toast('มีคำนี้แล้ว'); return; }
-  vocab.unshift({ en, th, box: 0, due: 0 }); store.set('vocab', vocab); $('#addEn').value = ''; $('#addTh').value = ''; toast('เพิ่ม "' + en + '" แล้ว'); updVocab(); if (!rvCur) startReview();
+  vocab.unshift({ en, th, box: 0, due: 0, at: Date.now() }); store.set('vocab', vocab); $('#addEn').value = ''; $('#addTh').value = ''; toast('เพิ่ม "' + en + '" แล้ว'); updVocab(); if (!rvCur) startReview();
 });
 
 /* ---------- placement test ---------- */
@@ -1513,6 +1576,15 @@ $('#impIn').addEventListener('change', async (e) => {
   try { const d = JSON.parse(await f.text()); if (!d || d.app !== 'DEN') throw 0; applyData(d); toast('นำเข้าข้อมูลแล้ว'); }
   catch (err) { toast('ไฟล์นี้ไม่ใช่ไฟล์สำรองของ DEN'); }
 });
+
+/* ---------- practice timer ---------- */
+setInterval(() => {
+  if (document.hidden) return;
+  const learning = !$('#call').classList.contains('hidden') || !['v-home', 'v-profile', 'v-missions'].includes((document.querySelector('.view.on') || {}).id);
+  if (!learning) return;
+  const t = today(); if (!P.md || P.md.day !== t) P.md = { day: t, m: 0 };
+  P.md.m++; P.mt = (P.mt || 0) + 1; store.set('progress', P); updToday();
+}, 60000);
 
 /* ---------- nav ---------- */
 function go(v) {
