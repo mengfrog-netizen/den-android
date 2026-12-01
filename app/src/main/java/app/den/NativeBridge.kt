@@ -60,6 +60,20 @@ class NativeBridge(private val act: MainActivity) {
 
     /** src = "mic" | "phone". Starts the foreground service (and asks for audio capture for "phone"). */
     @JavascriptInterface
+    /** TV setup: is a Bluetooth headphone / earbud connected for the Thai voice? */
+    @JavascriptInterface
+    fun btAudio(): Boolean = act.getSystemService(android.media.AudioManager::class.java)
+        .getDevices(android.media.AudioManager.GET_DEVICES_OUTPUTS)
+        .any { it.type == android.media.AudioDeviceInfo.TYPE_BLUETOOTH_A2DP || it.type == android.media.AudioDeviceInfo.TYPE_BLE_HEADSET }
+
+    @JavascriptInterface
+    fun gameStartTv(src: String, float: Boolean, tv: Boolean) {
+        if (src != "phone") {
+            act.startForegroundService(android.content.Intent(act, GameService::class.java).putExtra("float", float).putExtra("mic", true).putExtra("tv", tv))
+        } else gameStart(src, float)
+    }
+
+    @JavascriptInterface
     fun gameStart(src: String, float: Boolean) {
         if (src == "phone") {
             if (android.os.Build.VERSION.SDK_INT < 33) { act.emit("{\"type\":\"game\",\"state\":\"capture_unsupported\"}"); return }

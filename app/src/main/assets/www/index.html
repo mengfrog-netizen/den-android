@@ -360,6 +360,7 @@ body.dark-game #v-game{background:radial-gradient(90% 40% at 85% 0%,rgba(57,230,
 .gx-sh>b{display:block;font-size:17px;margin-bottom:10px;color:var(--gx2)}
 .gx-sh .op{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid #233128;background:#121a15;color:#fff;border-radius:12px;padding:11px 12px;margin-bottom:8px;font-size:15px}
 .gx-sh .op small{display:block;color:#9fb1a6;font-size:12px}.gx-sh .op.on{border-color:var(--gx2);box-shadow:0 0 12px rgba(124,255,107,.25)}.gx-sh .op i{margin-left:auto;font-style:normal;color:var(--gx2)}
+.gx-sh .tvn{flex:none;width:28px;height:28px;border-radius:50%;background:#1d2a22;color:var(--gx2);display:grid;place-items:center;font-weight:900}
 .gx-sh .sw{width:22px;height:22px;border-radius:6px;flex:none}
 .gx-shx{width:100%;border:0;background:#1d2a22;color:#fff;border-radius:12px;padding:12px;margin-top:4px;font-weight:700}
 body.dark-game nav{background:#0c120e;box-shadow:0 -1px 0 #1d2a22}
@@ -385,7 +386,7 @@ body.dark-game nav .center span{background:radial-gradient(circle at 50% 40%,#1f
 .gx-rt b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gx-rt small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gx-tg{width:52px;height:30px}.gx-tg::after{width:24px;height:24px}.gx-tg:checked::after{left:25px}
 .gx-h{font-size:15px;margin:16px 2px 9px}
-.gx-more{gap:6px}.gx-more button{font-size:9.5px;letter-spacing:-.4px;overflow:hidden;white-space:nowrap;min-height:72px;padding:9px 1px 7px}.gx-more button svg{width:26px;height:26px}
+.gx-more{gap:6px}.gx-more button{font-size:10px;letter-spacing:-.3px;overflow:hidden;white-space:normal;text-align:center;min-height:72px;padding:9px 1px 7px}.gx-more button svg{width:26px;height:26px}
 body.dark-game .sub-box{background:#0a0a0a;border-color:#222}
 body.dark-game .sub-en{color:#8a8a8a}
 body.dark-game nav{background:#0a0a0a;box-shadow:0 -1px 0 #1d1d1d}
@@ -509,6 +510,7 @@ body.dark-game nav .center span{background:#1d1d1d;box-shadow:0 0 0 6px #0a0a0a,
         <button data-pick="pair"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span><small>จับคู่ภาษา</small><b id="tOut">EN → ไทย</b></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       </div>
     </div>
+    <label class="gx-row" for="gmTvMode"><span class="gx-ri"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span class="gx-rt"><b>เล่นบนทีวี (TV / PS5)</b><small id="gmTvSub">มือถือฟังเสียงทีวี · เสียงพากย์ไทยเข้าหูฟัง</small></span><input type="checkbox" class="gx-tg" id="gmTvMode"></label>
     <label class="gx-row" for="gmFloat"><span class="gx-ri"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10a5 5 0 0 1 4.9 6l-.9 4.2a2.4 2.4 0 0 1-4.2 1L15 16H9l-1.8 2.2a2.4 2.4 0 0 1-4.2-1L2.1 13A5 5 0 0 1 7 7z"/><path d="M7 10v4M5 12h4"/><circle cx="15.5" cy="11" r="1" fill="currentColor"/><circle cx="17.5" cy="13" r="1" fill="currentColor"/></svg></span><span class="gx-rt"><b>ซ้อนคำแปลบนหน้าจอเกม (Overlay)</b><small id="gmFloatInfo">แสดงคำแปลแบบกล่องลอย ไม่รบกวนการเล่น</small></span><input type="checkbox" id="gmFloat" class="gx-tg"></label>
     <div class="gx-h"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 1.7-1l2.4 1 2-3.4z"/></svg>การตั้งค่าเพิ่มเติม</div>
     <div class="gx-more">
@@ -1856,6 +1858,36 @@ function gmPick(title, opts, cur, onPick) {
   });
   $('#gmSheet').classList.remove('hidden');
 }
+// TV preset: phone mic listens to the TV, Thai voice goes to Bluetooth earbuds (option 1 + 2)
+function gmTvApply(on) {
+  S.gmTvMode = on; saveS(); $('#gmTvMode').checked = on;
+  if (on) {
+    GM.src = S.gmSrc = 'mic'; $('#gmSrc').value = 'mic';
+    if (!S.gmProf || S.gmProf === 'any') S.gmProf = 'gta6';
+    GM.mode = 'instant'; store.set('gmMode', 'instant');
+    S.gmGender = true; $('#gmGender').checked = true;
+    GM.out = S.gmOut = 'both'; $('#gmOut').value = 'both';
+    saveS(); gmTiles(); gmModeUI && gmModeUI(); gmTvGuide();
+  } else gmTvSub();
+}
+function gmTvSub() {
+  const bt = NATIVE && NATIVE.btAudio ? NATIVE.btAudio() : false;
+  $('#gmTvSub').textContent = !S.gmTvMode ? 'มือถือฟังเสียงทีวี · เสียงพากย์ไทยเข้าหูฟัง' : bt ? 'เปิดอยู่ · หูฟังเชื่อมแล้ว เสียงไทยจะเข้าหูฟัง' : 'เปิดอยู่ · ยังไม่เจอหูฟัง Bluetooth (เสียงไทยออกลำโพงมือถือ)';
+}
+function gmTvGuide() {
+  const bt = NATIVE && NATIVE.btAudio ? NATIVE.btAudio() : false;
+  const steps = [
+    ['1', 'วางมือถือหน้าทีวี', 'ห่างลำโพงทีวีประมาณ 1 เมตร ไมค์หันเข้าหาทีวี ไม่ต้องใกล้ตัวเรา'],
+    ['2', 'ตั้งเสียงใน GTA 6', 'การตั้งค่า → เสียง: ลดเพลงและเอฟเฟกต์ เพิ่มเสียงบทพูด และเปิดซับภาษาอังกฤษตัวใหญ่'],
+    ['3', 'ตั้งเสียงทีวี Hisense', 'ปุ่ม Home → ตั้งค่า → เสียง: เลือกโหมดเสียงที่เน้นเสียงพูด (ถ้ามี) เปิดโหมดเกมของทีวีไว้ได้ ไม่กระทบการแปล'],
+    [bt ? '✓' : '4', 'ใส่หูฟัง Bluetooth', bt ? 'เชื่อมหูฟังแล้ว เสียงพากย์ไทยจะเข้าหูฟัง ไม่ตีกับเสียงเกม' : 'เชื่อมหูฟัง Bluetooth กับมือถือ เสียงไทยจะเข้าหูฟังแทนลำโพง (ไม่มีหูฟังก็ใช้ได้ เสียงจะออกลำโพงมือถือ)'],
+    ['5', 'กดเริ่มแปล', 'แอปจะเปิดตัวเพิ่มเสียงพูดและลดเสียงรบกวนของไมค์ให้อัตโนมัติในโหมดทีวี'],
+  ];
+  $('#gmShT').textContent = '📺 ตั้งค่าเล่นบนทีวีเรียบร้อย';
+  const L = $('#gmShL'); L.textContent = '';
+  steps.forEach(([n, t, d]) => { const r = el('div', 'op'); const k = el('span', 'tvn', n); const tx = el('span'); tx.append(document.createTextNode(t), el('small', null, d)); r.append(k, tx); L.appendChild(r); });
+  $('#gmSheet').classList.remove('hidden'); gmTvSub();
+}
 function gmOpenAdv(id) { const d = $('#gmSet'); d.classList.remove('hidden'); d.open = true; const t = id && $('#' + id); setTimeout(() => { (t || d).scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 60); }
 const PICKS = {
   mode: () => gmPick('โหมดแปล', [{ v: 'instant', label: '⚡ ทันที (Realtime)', sub: 'แปลระหว่างพูด ในเครื่อง ไม่ต้องใช้เน็ต' }, { v: 'ai', label: '🧠 แม่นยำ (AI)', sub: 'สมอง AI ดูบทก่อนหน้า เป็นธรรมชาติกว่าแต่ช้ากว่า' }], GM.mode, (v) => { GM.mode = v; store.set('gmMode', v); gmPrepare(); }),
@@ -1921,6 +1953,9 @@ GM.out = S.gmOut || 'both'; GM.src = S.gmSrc || 'mic';
   $$('.gx-more button').forEach((b) => b.addEventListener('click', () => MORE[b.dataset.more]()));
   $('#gmShX').addEventListener('click', () => $('#gmSheet').classList.add('hidden')); $('#gmSheet').addEventListener('click', (e) => { if (e.target.id === 'gmSheet') $('#gmSheet').classList.add('hidden'); });
   $('#gmSw').addEventListener('click', () => $('#gmBtn').click());
+  $('#gmTvMode').checked = !!S.gmTvMode;
+  $('#gmTvMode').addEventListener('change', (e) => gmTvApply(e.target.checked));
+  gmTvSub();
   $('#gmAll').addEventListener('click', () => { const g = $('#gmLog'); g.classList.toggle('short'); $('#gmAll').textContent = g.classList.contains('short') ? 'ดูทั้งหมด ›' : 'ย่อ ‹'; });
   $('#gmLog').classList.add('short');
   $('#gmSlang').value = S.gmSlang || 'mild';
@@ -1985,7 +2020,7 @@ function gmListen() {
   if (ok) { GM.on = true; gmSetUI(); } else if (NATIVE && NATIVE.gameStop) { gmBt(false); NATIVE.gameStop(); }
 }
 function awake(on) { if (NATIVE && NATIVE.keepAwake) NATIVE.keepAwake(!!on); }
-function gmBt(on) { awake(on); if (!NATIVE || !$('#gmBt').checked) return; const r = NATIVE.btMode(on); if (on && !r) toast('ไม่พบไมค์หูฟัง Bluetooth — ใช้ไมค์โทรศัพท์แทน'); }
+function gmBt(on) { awake(on); if (!NATIVE || !$('#gmBt').checked || S.gmTvMode) return; const r = NATIVE.btMode(on); if (on && !r) toast('ไม่พบไมค์หูฟัง Bluetooth — ใช้ไมค์โทรศัพท์แทน'); }
 $('#gmBtn').addEventListener('click', () => {
   if (GM.on || GM.waitCap || GM.resuming) { GM.waitCap = false; GM.resuming = false; gmStopAll(); return; }
   if (!(GM.mode === 'instant' && HAS_MT) && !brainReady()) { toast(aiError({ code: AI.provider === 'local' ? 'no_model' : 'no_ai' })); return; }
@@ -1993,7 +2028,7 @@ $('#gmBtn').addEventListener('click', () => {
   const float = !!S.gmFloat && NATIVE && NATIVE.canOverlay && NATIVE.canOverlay();
   if (GM.src !== 'phone') gmBt(true); // Bluetooth mic first, so the recorder picks it up
   if (NATIVE && NATIVE.gameStart) {
-    NATIVE.gameStart(GM.src, float);
+    if (S.gmTvMode && NATIVE.gameStartTv && GM.src !== 'phone') NATIVE.gameStartTv(GM.src, float, true); else NATIVE.gameStart(GM.src, float);
     // listening starts when the service says its audio is ready
     GM.waitCap = true; gmSetUI();
     if (GM.src !== 'phone') setTimeout(() => { if (GM.waitCap) { GM.waitCap = false; gmListen(); } }, 2500);
@@ -2539,7 +2574,7 @@ function go(v) {
   $$('.view').forEach((s) => s.classList.toggle('on', s.id === 'v-' + v));
   const navV = ['home', 'lessons', 'missions', 'profile'].includes(v) ? v : 'home';
   $$('nav button').forEach((b) => { if (b.dataset.go === navV) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
-  if (v === 'profile') { fillSet(); renderMem(); fillAI(); } if (v === 'missions') renderMissions(); if (v === 'game') { gmVoiceInfo(); gmPrepare(); }
+  if (v === 'profile') { fillSet(); renderMem(); fillAI(); } if (v === 'missions') renderMissions(); if (v === 'game') { gmVoiceInfo(); gmPrepare(); if (typeof gmTvSub === 'function') gmTvSub(); }
   if (v === 'review') startReview(); if (v === 'place') renderPlace();
   document.body.classList.toggle('dark-game', v === 'game');
   if (NATIVE && NATIVE.setBarColor) NATIVE.setBarColor(v === 'game' ? '#000000' : '#244DA8');

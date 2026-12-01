@@ -130,7 +130,7 @@ class GameService : Service() {
             if (data != null) startCapture(code, data) else onCaptureState?.invoke("capture_denied")
         }
         if (!wantCapture && intent?.getBooleanExtra("mic", false) == true && !capturing &&
-            Build.VERSION.SDK_INT >= 33 && android.speech.SpeechRecognizer.isOnDeviceRecognitionAvailable(this)) startMic()
+            Build.VERSION.SDK_INT >= 33 && android.speech.SpeechRecognizer.isOnDeviceRecognitionAvailable(this)) startMic(intent.getBooleanExtra("tv", false))
         if (!wantCapture) onCaptureState?.invoke(if (capturing) "mic_on" else "mic_classic")
         if (intent?.getBooleanExtra("float", false) == true) showOverlay()
         return START_NOT_STICKY
@@ -170,7 +170,7 @@ class GameService : Service() {
 
     /** Record the microphone ourselves (Bluetooth headset mic when it's the call device). */
     @SuppressLint("MissingPermission")
-    private fun startMic() {
+    private fun startMic(tv: Boolean = false) {
         try {
             val am = getSystemService(android.media.AudioManager::class.java)
             val bt = am.communicationDevice?.type == android.media.AudioDeviceInfo.TYPE_BLUETOOTH_SCO
@@ -180,6 +180,11 @@ class GameService : Service() {
                 16000, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, maxOf(min, 16000 * 2)
             )
             if (bt) am.communicationDevice?.let { r.setPreferredDevice(it) }
+            if (tv) {
+                // speech from a TV across the room: lift quiet voices and calm the background noise
+                runCatching { if (android.media.audiofx.AutomaticGainControl.isAvailable()) android.media.audiofx.AutomaticGainControl.create(r.audioSessionId)?.enabled = true }
+                runCatching { if (android.media.audiofx.NoiseSuppressor.isAvailable()) android.media.audiofx.NoiseSuppressor.create(r.audioSessionId)?.enabled = true }
+            }
             r.startRecording()
             record = r
             capturing = true
