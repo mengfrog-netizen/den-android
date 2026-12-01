@@ -11,8 +11,8 @@ android {
         applicationId = "app.den"
         minSdk = 31
         targetSdk = 35
-        versionCode = 14
-        versionName = "0.9.3"
+        versionCode = 15
+        versionName = "0.9.4"
         ndk { abiFilters += "arm64-v8a" } // modern phones only; keeps the APK small
     }
 
