@@ -417,6 +417,8 @@ body.dark-game nav .center span{background:#1d1d1d;box-shadow:0 0 0 6px #0a0a0a,
       <label>สิ่งที่ได้<select id="gmOut"><option value="both">เสียงพากย์ไทย + ซับ</option><option value="voice">เสียงพากย์อย่างเดียว</option><option value="sub">ซับอย่างเดียว (ไม่มีเสียง)</option></select></label>
       <label>เสียงพากย์ไทย<select id="gmVoice" class="vsel"></select></label>
       <label>สไตล์ภาษา / คำหยาบ<select id="gmSlang"><option value="teen">วัยรุ่น (เชี่ย แม่ง · เรา/แก)</option><option value="rough">ดิบสุด (กู/มึง · ไม่กรอง)</option><option value="mild">สุภาพหน่อย (เวร บ้าเอ๊ย)</option><option value="stars">แบบเดิม (***)</option></select></label>
+      <label>สำเนียง / ภาษาถิ่นของคำแปล<select id="gmDial"><option value="central">ภาษากลาง</option><option value="isan">อีสาน (บ่ เฮ็ด แซ่บ เด้อ)</option><option value="south">ใต้ (หรอย หนัด พรือ หร็อก)</option></select></label>
+      <p class="note-s">เสียงพากย์ยังเป็นเสียงภาษากลาง ตอนนี้ยังไม่มีเสียงสังเคราะห์สำเนียงอีสานหรือใต้ให้ใช้ แอปจึงเปลี่ยนคำและสำนวนเป็นภาษาถิ่น และปรับจังหวะการพูดให้ใกล้เคียง</p>
       <label class="check hidden" id="gmBtRow"><input type="checkbox" id="gmBt" checked>ใช้ไมค์หูฟัง Bluetooth และให้เสียงไทยออกลำโพงโทรศัพท์</label>
       <label class="check"><input type="checkbox" id="gmGamer" checked>คงศัพท์เกมเป็นอังกฤษ (buff, loot, nerf) ในโหมดแม่นยำ</label>
       <label>ความเร็วเสียงไทย: <span id="gmRateL">1.1x</span><input type="range" id="gmRate" min="0.8" max="1.6" step="0.1" value="1.1"></label>
@@ -524,6 +526,7 @@ body.dark-game nav .center span{background:#1d1d1d;box-shadow:0 0 0 6px #0a0a0a,
       <label class="check"><input type="checkbox" id="sAuto">ให้ AI พูดคำตอบออกเสียงอัตโนมัติ</label>
       <label class="check"><input type="checkbox" id="sTh">แสดงคำแปลใต้ประโยค</label>
       <label>เสียงพูดภาษาไทย<select id="sVoiceTh" class="vsel"></select></label>
+      <label>ภาษาไทยแบบไหน (คำแปล + เสียงไทย)<select id="sDial"><option value="central">ภาษากลาง</option><option value="isan">อีสาน (บ่ เฮ็ด แซ่บ เด้อ)</option><option value="south">ใต้ (หรอย หนัด พรือ หร็อก)</option></select></label>
       <label>เสียงพูดภาษาอังกฤษ<select id="sVoiceEn" class="vsel"></select></label>
       <div class="row"><button class="pill" id="testEn">ทดสอบเสียงอังกฤษ</button><button class="pill" id="testTh">ทดสอบเสียงไทย</button></div>
       <p class="note-s" id="voiceSrc"></p>
@@ -552,8 +555,8 @@ body.dark-game nav .center span{background:#1d1d1d;box-shadow:0 0 0 6px #0a0a0a,
       <input type="file" id="impIn" accept="application/json,.json" class="hidden">
     </div>
     </details>
-    <details class="srow"><summary><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2457D6" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg><span class="t"><b>เกี่ยวกับ DEN</b><span>เวอร์ชัน 0.8</span></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#68738A" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
-    <div class="panel"><span class="note-s">DEN เวอร์ชัน 0.8 · แอปฝึกพูดและฟังภาษาอังกฤษด้วย AI · สมองในเครื่อง Gemma 4 (LiteRT-LM) · ข้อมูลการเรียนเก็บในเครื่องนี้</span></div>
+    <details class="srow"><summary><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2457D6" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg><span class="t"><b>เกี่ยวกับ DEN</b><span>เวอร์ชัน 0.9</span></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#68738A" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
+    <div class="panel"><span class="note-s">DEN เวอร์ชัน 0.9 · แอปฝึกพูดและฟังภาษาอังกฤษด้วย AI · สมองในเครื่อง Gemma 4 (LiteRT-LM) · ข้อมูลการเรียนเก็บในเครื่องนี้</span></div>
     </details>
   </section>
 </div>
@@ -775,6 +778,7 @@ DENBus.on('tts', (ev) => { if (ev.src === 'fallback' && !window.__azWarn) { wind
 function nativeSay(text, lang, rate, pitch, queue, voice) {
   return new Promise((res) => {
     const id = 't' + (++ttsN); ttsWait[id] = res;
+    if (lang === 'th' && S.gmDial === 'south') rate = (rate || 1) * 1.12; // southern speech is quicker
     const L = lang === 'th' ? 'th-TH' : String(lang).includes('-') ? lang : ACC[S.accent], v = voice === undefined ? voiceFor(lang) : voice;
     if (NATIVE.speakV) NATIVE.speakV(id, String(text), L, rate || 1, pitch || 1, !!queue, v);
     else NATIVE.speak(id, String(text), L, rate || 1, pitch || 1, !!queue);
@@ -1137,7 +1141,7 @@ function renderMsg(m) {
   const b = el('div', 'bub');
   if (who && isGroup()) { const n = el('span', 'who', who.name); n.style.color = who.col; b.appendChild(n); }
   b.appendChild(el('span', 'en', d.line || ''));
-  if (S.showTh && d.trans) b.appendChild(el('span', 'th', d.trans));
+  if (S.showTh && d.trans) b.appendChild(el('span', 'th', dialectTh(String(d.trans), S.gmDial)));
   if (who) { const r = el('div', 'row'), a1 = el('button', 'pill', 'ฟัง'), a2 = el('button', 'pill', 'ฟังช้า'); a1.addEventListener('click', () => { stopSpeech(); sayChar(who, d.line); }); a2.addEventListener('click', () => { stopSpeech(); sayChar(who, d.line, 0.65); }); r.append(a1, a2); b.appendChild(r); }
   else b.appendChild(speakRow(d.line, tLang()));
   const w = el('div'); w.append(b, el('div', 'meta', hhmm(m.t)));
@@ -1384,8 +1388,9 @@ $('#trGo').addEventListener('click', translate);
 async function translate() {
   const text = $('#trIn').value.trim(); if (!text) return;
   const out = $('#trOut'); out.textContent = ''; out.appendChild(el('p', null, 'กำลังแปล…'));
-  const from = toEn ? 'Thai' : 'English', to = toEn ? 'English' : 'Thai';
-  const prompt = `Translate the ${from} text below into natural, spoken ${to}, as a native speaker would really say it in that situation. The reader is a Thai learner of English who prefers a ${S.accent} accent.
+  const from = toEn ? 'Thai (it may be Isan or Southern dialect)' : 'English', to = toEn ? 'English' : 'Thai' + diaInstr().replace(' Write the Thai', ' (write the translation');
+  const toFix = to.includes('(write') ? to + ')' : to;
+  const prompt = `Translate the ${from} text below into natural, spoken ${toFix}, as a native speaker would really say it in that situation. The reader is a Thai learner of English who prefers a ${S.accent} accent.
 Return ONLY JSON: {"translation":"","reading_th":"","romanization":"","alternatives":[],"note_th":""}
 - reading_th: if the translation is English, a Thai-script pronunciation guide for it (e.g. "แวร์ อิซ เดอะ เรสท์รูม"); otherwise "".
 - romanization: if the translation is Thai, RTGS romanization; otherwise "".
@@ -1397,6 +1402,7 @@ Text:
     const d = await askJSON(prompt, 'default');
     out.textContent = ''; gain(2, 'tr');
     const box = el('div', 'out'), lang = toEn ? 'en' : 'th';
+    if (!toEn && d.translation) d.translation = dialectTh(String(d.translation), S.gmDial);
     box.appendChild(el('span', 'big', d.translation || ''));
     if (d.reading_th) box.appendChild(el('span', 'note', 'คำอ่าน: ' + d.reading_th));
     if (d.romanization) box.appendChild(el('span', 'note', d.romanization));
@@ -1540,6 +1546,26 @@ function slangTh(en, th, mode) {
   }
   return th.replace(/\s{2,}/g, ' ').trim();
 }
+// central Thai → regional words (the translator writes central Thai; the AI mode is asked for the dialect directly)
+const NB = '(?![\u0E01-\u0E4E])'; // not followed by another Thai letter/tone mark
+const DIAL = {
+  isan: [
+    [/ไม่เป็นไร/g, 'บ่เป็นหยัง'], [/ใช่ไหม|ใช่มั้ย/g, 'แม่นบ่'], [/ทำไม/g, 'เป็นหยัง'], [/อย่างไร|ยังไง/g, 'จั่งใด'], [/ที่ไหน/g, 'ใส'], [/ไปไหน/g, 'ไปใส'],
+    [/เท่าไหร่|เท่าไร/g, 'เท่าใด'], [/อะไร/g, 'หยัง'], [/อร่อย/g, 'แซ่บ'], [/พูด/g, 'เว้า'], [/นิดหน่อย/g, 'หน่อยหนึ่ง'], [/เร็ว/g, 'ไว'],
+    [/หรือยัง/g, 'แล้วบ่'], [/หรอก/g, 'ดอก'], [/ไม่(?=[\u0E01-\u0E4E\s]|$)/g, 'บ่'], [/ทำ/g, 'เฮ็ด'], [/มากๆ|มาก ๆ/g, 'หลายๆ'], [/มาก/g, 'หลาย'], [/จริงๆ|จริง ๆ/g, 'แท้ๆ'],
+    [new RegExp('ใช่' + NB, 'g'), 'แม่น'], [new RegExp('ไหม' + NB + '|มั้ย' + NB, 'g'), 'บ่'], [new RegExp('แก' + NB, 'g'), 'เจ้า'], [new RegExp('(?<![\u0E01-\u0E4E])เรา' + NB, 'g'), 'ข้อย'],
+  ],
+  south: [
+    [/ไม่เป็นไร/g, 'ไม่พรือ'], [/อย่างไร|ยังไง/g, 'พรือ'], [/ทำไม/g, 'ไซ'], [/อะไร/g, 'ไหร'], [/อร่อย/g, 'หรอย'], [/หรอก/g, 'หร็อก'],
+    [/มากๆ|มาก ๆ|จริงๆ|จริง ๆ/g, 'จังหู'], [/มาก/g, 'หนัด'], [/เร็ว/g, 'ไว'], [/เดี๋ยวนี้/g, 'ตอนนี้'],
+    [new RegExp('ไหม' + NB + '|มั้ย' + NB, 'g'), 'ม้าย'], [new RegExp('แก' + NB, 'g'), 'เติ้น'], [new RegExp('(?<![\u0E01-\u0E4E])เรา' + NB, 'g'), 'ฉาน'],
+  ],
+};
+function diaInstr() {
+  return S.gmDial === 'isan' ? ' Write the Thai in the Isan (northeastern) dialect in Thai script, the way Isan people talk: บ่ (not), เฮ็ด (do), หยัง (what), แม่น (yes/right), แซ่บ (tasty), เว้า (speak), ข้อย/เจ้า, end with เด้อ/เนาะ where natural.'
+    : S.gmDial === 'south' ? ' Write the Thai in the Southern Thai dialect in Thai script, the way southern people talk: หรอย (tasty), หนัด/จังหู (very), พรือ (how), ไซ (why), ไหร (what), หร็อก, ฉาน/เติ้น, ม้าย (question).' : '';
+}
+function dialectTh(th, d) { (DIAL[d] || []).forEach(([re, to]) => { th = th.replace(re, to); }); return th; }
 function isEnglish(t) { const latin = (t.match(/[A-Za-z]/g) || []).length, thai = (t.match(/[\u0E00-\u0E7F]/g) || []).length; return latin >= 3 && thai <= latin; }
 // Live chunking: translate pieces of a sentence while it is still being spoken (instant mode only).
 function gmCommit(words) { const t = words.join(' ').trim(); if (t) { GM.q.push(t); gmWork(); } }
@@ -1591,7 +1617,7 @@ function glossPre(en) {
 function gmTiles() {
   $('#tMode').textContent = GM.mode === 'instant' ? '⚡ ทันที' : '🧠 แม่นยำ';
   const vs = $('#gmVoice'); $('#tVoice').textContent = vs && vs.selectedOptions[0] ? vs.selectedOptions[0].textContent.replace('★ ', '').split(' · ').slice(0, 2).join(' ') : 'เสียงเครื่อง';
-  const sl = $('#gmSlang'); $('#tSlang').textContent = sl.selectedOptions[0] ? sl.selectedOptions[0].textContent.split(' (')[0] : 'วัยรุ่น';
+  const sl = $('#gmSlang'); $('#tSlang').textContent = (sl.selectedOptions[0] ? sl.selectedOptions[0].textContent.split(' (')[0] : 'วัยรุ่น') + ({ isan: ' · อีสาน', south: ' · ใต้' }[S.gmDial] || '');
   $('#tOut').textContent = (GM.src === 'phone' ? 'ในเครื่อง' : 'ไมค์') + ' · ' + ({ both: 'เสียง+ซับ', voice: 'เสียง', sub: 'ซับ' })[GM.out];
   $$('#gmProf button').forEach((b) => b.classList.toggle('on', b.dataset.p === (S.gmProf || 'gta6')));
 }
@@ -1602,6 +1628,7 @@ GM.out = S.gmOut || 'both'; GM.src = S.gmSrc || 'mic';
   $('#gmOut').value = GM.out; $('#gmSrc').value = GM.src; $('#gmGloss').value = S.gmGloss || ''; $('#gmFloat').checked = !!S.gmFloat;
   $('#gmOut').addEventListener('change', (e) => { GM.out = S.gmOut = e.target.value; saveS(); gmTiles(); });
   $('#gmSrc').addEventListener('change', (e) => { GM.src = S.gmSrc = e.target.value; saveS(); gmTiles(); gmSrcInfo(); if (GM.on) toast('หยุดแล้วเริ่มฟังใหม่เพื่อเปลี่ยนแหล่งเสียง'); });
+  $('#gmDial').value = S.gmDial || 'central'; $('#gmDial').addEventListener('change', (e) => { S.gmDial = e.target.value; saveS(); $('#sDial').value = S.gmDial; gmTiles(); });
   $('#gmGloss').addEventListener('change', (e) => { S.gmGloss = e.target.value; saveS(); });
   $('#gmVoice').addEventListener('change', () => setTimeout(gmTiles, 50)); $('#gmSlang').addEventListener('change', gmTiles);
   $('#gmFloat').addEventListener('change', (e) => {
@@ -1690,7 +1717,8 @@ async function gmTranslate(en) {
   const tone = sl === 'rough' ? ' Speak like rough Thai gamer friends: use กู/มึง, no polite particles, translate swear words into real Thai swear words (เหี้ย, สัส, แม่ง). Never censor with asterisks.'
     : sl === 'teen' ? ' Sound like a Thai teenager talking with friends: use เรา/แก, no ครับ/ค่ะ, translate swear words into casual Thai slang (เชี่ย, แม่ง, ชิบหาย). Never censor with asterisks.'
     : sl === 'mild' ? ' Soften swear words into mild Thai (เวร, บ้าเอ๊ย, ให้ตายสิ).' : '';
-  const style = ($('#gmGamer').checked ? 'Keep common gaming terms in English (buff, nerf, loot, boss, rush, heal, push, spawn) and translate the rest like a Thai gamer would speak.' : 'Use natural everyday Thai.') + tone;
+  const dia = diaInstr();
+  const style = dia + ($('#gmGamer').checked ? 'Keep common gaming terms in English (buff, nerf, loot, boss, rush, heal, push, spawn) and translate the rest like a Thai gamer would speak.' : 'Use natural everyday Thai.') + tone;
   const gl = gmGloss(), glTxt = Object.entries(gl.terms).map(([k, v]) => k + ' = ' + v).join('; ');
   const r = await callAI(`Live interpreter. Translate this English speech from ${gl.p.ctx} into short, natural spoken Thai for subtitles and voice-over. ${style} Keep names${gl.p.keep.length ? ' (' + gl.p.keep.join(', ') + ')' : ''} in their usual Thai spelling or English.${glTxt ? ' Glossary: ' + glTxt + '.' : ''} If it is unclear noise, answer with nothing. Recent context: ${ctx || 'none'}.
 English: ${en}
@@ -1704,7 +1732,7 @@ async function gmWork() {
   const t0 = performance.now();
   try {
     const r = await gmTranslate(batch);
-    const th = slangTh(batch, String(r.th || '').replace(/^["“'\s]+|["”'\s]+$/g, '').trim(), S.gmSlang || 'teen');
+    const th = dialectTh(slangTh(batch, String(r.th || '').replace(/^["“'\s]+|["”'\s]+$/g, '').trim(), S.gmSlang || 'teen'), S.gmDial || 'central');
     if (th) {
       const ms = Math.round(performance.now() - t0);
       const box = $('#gmTh'), lat = document.createElement('span'); lat.className = 'lat'; lat.textContent = ms < 1000 ? ms + ' ms' : (ms / 1000).toFixed(1) + ' วิ';
@@ -2184,6 +2212,9 @@ $('#sRate').addEventListener('input', (e) => { S.rate = Number(e.target.value); 
 $('#sAuto').addEventListener('change', (e) => { S.autoSpeak = e.target.checked; saveS(); });
 $('#sTh').addEventListener('change', (e) => { S.showTh = e.target.checked; saveS(); });
 $('#sVoiceTh').addEventListener('change', (e) => setVoice('th', e.target.value));
+$('#sDial').value = S.gmDial || 'central';
+$('#sDial').addEventListener('change', (e) => { S.gmDial = e.target.value; saveS(); $('#gmDial').value = S.gmDial; gmTiles(); renderChat && renderChat();
+  say(S.gmDial === 'isan' ? 'สบายดีบ่ มื้อนี้เฮ็ดหยังอยู่ ไปกินข้าวนำกันเด้อ' : S.gmDial === 'south' ? 'หรอยจังหู ไปไหนมาเติ้น วันนี้ร้อนหนัด' : 'สวัสดี วันนี้ทำอะไรอยู่', 'th'); });
 $('#gmVoice').addEventListener('change', (e) => setVoice('th', e.target.value));
 $('#sVoiceEn').addEventListener('change', (e) => setVoice('en', e.target.value));
 $('#ttsSet').addEventListener('click', () => { if (NATIVE && NATIVE.openTtsSettings) { NATIVE.openTtsSettings(); toast('เลือก "Speech Services by Google" แล้วกดติดตั้งข้อมูลเสียงไทย จากนั้นกลับมาเลือกเสียงใหม่'); } });
