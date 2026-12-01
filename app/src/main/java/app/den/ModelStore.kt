@@ -3,6 +3,7 @@ package app.den
 import android.app.DownloadManager
 import android.content.Context
 import android.net.Uri
+import android.os.StatFs
 import org.json.JSONObject
 import java.io.File
 
@@ -15,12 +16,12 @@ class ModelStore(private val ctx: Context) {
         "e2b" to Spec(
             "gemma-4-E2B-it.litertlm",
             "https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/resolve/main/gemma-4-E2B-it.litertlm",
-            2_000_000_000L
+            2_580_000_000L
         ),
         "e4b" to Spec(
             "gemma-4-E4B-it.litertlm",
             "https://huggingface.co/litert-community/gemma-4-E4B-it-litert-lm/resolve/main/gemma-4-E4B-it.litertlm",
-            3_000_000_000L
+            3_650_000_000L
         ),
     )
 
@@ -38,8 +39,12 @@ class ModelStore(private val ctx: Context) {
         return !isDownloading(key) && f.exists() && f.length() >= (specs[key]?.minBytes ?: 0L)
     }
 
-    fun download(key: String) {
-        val spec = specs[key] ?: return
+    /** Starts the download. Returns "ok", or "no_space:<bytes needed>" when storage is too low. */
+    fun download(key: String): String {
+        val spec = specs[key] ?: return "unknown"
+        val free = StatFs(dir().path).availableBytes
+        val need = spec.minBytes + 800_000_000L // model + room for the app to keep working
+        if (free < need) return "no_space:$need"
         cancel(key)
         file(key)?.delete()
         val request = DownloadManager.Request(Uri.parse(spec.url))
@@ -48,6 +53,7 @@ class ModelStore(private val ctx: Context) {
             .setDestinationInExternalFilesDir(ctx, "models", spec.file)
             .setAllowedOverMetered(true)
         prefs.edit().putLong(key, dm.enqueue(request)).apply()
+        return "ok"
     }
 
     fun cancel(key: String) {

@@ -13,6 +13,7 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.FrameLayout
 import androidx.activity.ComponentActivity
+import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
@@ -97,6 +98,19 @@ class MainActivity : ComponentActivity() {
         webView.addJavascriptInterface(bridge, "DENNative")
 
         permissions.launch(arrayOf(Manifest.permission.RECORD_AUDIO, Manifest.permission.BLUETOOTH_CONNECT))
+        // Back button: let the page close the chat / go back to Home first; leave the app only from Home.
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                webView.evaluateJavascript("(window.DENBack&&window.DENBack())?'1':'0'") { handled ->
+                    if (handled?.contains("1") != true) {
+                        isEnabled = false
+                        onBackPressedDispatcher.onBackPressed()
+                        isEnabled = true
+                    }
+                }
+            }
+        })
+
         webView.loadUrl("https://appassets.androidplatform.net/assets/www/index.html")
     }
 

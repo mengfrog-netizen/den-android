@@ -480,8 +480,8 @@ body.dark-game nav .center span{background:#1d1d1d;box-shadow:0 0 0 6px #0a0a0a,
       <input type="file" id="impIn" accept="application/json,.json" class="hidden">
     </div>
     </details>
-    <details class="srow"><summary><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2457D6" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg><span class="t"><b>เกี่ยวกับ DEN</b><span>เวอร์ชัน 0.3</span></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#68738A" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
-    <div class="panel"><span class="note-s">DEN เวอร์ชัน 0.3 · แอปฝึกพูดและฟังภาษาอังกฤษด้วย AI · สมองในเครื่อง Gemma 4 (LiteRT-LM) · ข้อมูลการเรียนเก็บในเครื่องนี้</span></div>
+    <details class="srow"><summary><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2457D6" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg><span class="t"><b>เกี่ยวกับ DEN</b><span>เวอร์ชัน 0.4</span></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#68738A" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary>
+    <div class="panel"><span class="note-s">DEN เวอร์ชัน 0.4 · แอปฝึกพูดและฟังภาษาอังกฤษด้วย AI · สมองในเครื่อง Gemma 4 (LiteRT-LM) · ข้อมูลการเรียนเก็บในเครื่องนี้</span></div>
     </details>
   </section>
 </div>
@@ -498,7 +498,7 @@ body.dark-game nav .center span{background:#1d1d1d;box-shadow:0 0 0 6px #0a0a0a,
     </div>
     <div class="csets hidden" id="csets">
       <div class="chips" id="accChips" style="padding-bottom:0"></div>
-      <div class="chips" style="padding-bottom:0"><button class="chip" id="thToggle">แสดงคำแปลใต้ประโยค</button><button class="chip" id="qSlow">ขอให้พูดช้าลง</button><button class="chip" id="qTopic">เปลี่ยนเรื่องคุย</button></div>
+      <div class="chips" style="padding-bottom:0"><button class="chip" id="thToggle">แสดงคำแปลใต้ประโยค</button><button class="chip" id="qSlow">ขอให้พูดช้าลง</button><button class="chip" id="qTopic">เปลี่ยนเรื่องคุย</button><button class="chip" id="qNew">เริ่มบทสนทนาใหม่</button></div>
     </div>
     <div class="scen" id="scenChat"></div>
     <div class="log" id="log" aria-live="polite"></div>
@@ -717,7 +717,7 @@ async function callAI(prompt, opts) {
   return { text };
 }
 const ENGINE = Object.assign((p, o) => callAI(p, o), {
-  json: async (p, o) => { const r = await callAI(p, Object.assign({}, o, { json: true })); const m = String(r.text).match(/\{[\s\S]*\}/); if (!m) throw { code: 'bad_json' }; return JSON.parse(m[0]); },
+  json: async (p, o) => { const r = await callAI(p, Object.assign({}, o, { json: true })); const m = String(r.text).match(/\{[\s\S]*\}/); if (!m) throw { code: 'bad_json' }; try { return JSON.parse(m[0]); } catch (e) { throw { code: 'bad_json' }; } },
   limits: async () => ({ images: AI.provider === 'gemini' })
 });
 function refreshAI() { const on = AI.provider === 'local' ? !!NATIVE : !!AI.key; sample = on ? ENGINE : null; imgOk = !!AI.key && AI.provider === 'gemini'; const c = $('#aiCard'); if (c) c.classList.toggle('hidden', AI.provider === 'local' ? !!(NATIVE && nativeStatus().loaded) : !!AI.key); capText(); }
@@ -827,16 +827,24 @@ function micClick(btn, onPartial, onDone, extra) {
 
 /* ---------- AI ---------- */
 async function askJSON(prompt, tier, images) {
+  try { return await askJSON1(prompt, tier, images); }
+  catch (e) {
+    if (!e || e.code !== 'bad_json') throw e;
+    return askJSON1(prompt + '\n\nIMPORTANT: your previous answer was not valid JSON. Reply with ONE valid JSON object only, double-quoted keys and strings, no markdown.', tier, images);
+  }
+}
+async function askJSON1(prompt, tier, images) {
   if (!sample) throw { code: 'no_ai' };
   const opts = { modelTier: tier, cache: false }; if (images) opts.images = images;
   let txt;
   if (typeof sample.json === 'function') {
-    try { const v = await sample.json(prompt, opts); if (v && typeof v === 'object') return v; txt = String(v); }
-    catch (e) { if (e && (e.code === 'not_granted' || e.code === 'rate_limited')) throw e; }
+    const v = await sample.json(prompt, opts);
+    if (v && typeof v === 'object') return v;
+    txt = String(v);
   }
   if (!txt) { const r = await sample(prompt, opts); txt = r.text || ''; }
   const m = txt.match(/\{[\s\S]*\}/); if (!m) throw { code: 'bad_json' };
-  return JSON.parse(m[0]);
+  try { return JSON.parse(m[0]); } catch (e) { throw { code: 'bad_json' }; }
 }
 function aiError(e) {
   if (e && e.code === 'not_granted') { sample = null; capText(); return 'ไม่ได้รับอนุญาตให้ใช้ AI ในหน้านี้'; }
@@ -846,6 +854,7 @@ function aiError(e) {
   if (e && e.code === 'local') return 'สมองในเครื่องผิดพลาด: ' + (e.message || '');
   if (e && e.code === 'network') return 'ต่อ AI ไม่ได้ ตรวจสอบอินเทอร์เน็ต';
   if (e && e.code === 'api') return 'AI ตอบกลับผิดพลาด (' + (e.message || '') + ') ตรวจ API key หรือชื่อโมเดลในหน้า ฉัน';
+  if (e && e.code === 'bad_json') return 'AI ตอบกลับมาในรูปแบบที่อ่านไม่ได้ ลองพูดหรือพิมพ์ใหม่อีกครั้ง';
   return 'AI ตอบไม่ได้ในตอนนี้ ลองอีกครั้ง';
 }
 function saveWords(list) {
@@ -946,6 +955,8 @@ function renderMsg(m) {
   if (m.added && m.added.length) log.appendChild(el('span', 'words', 'เก็บเข้าคลังคำ: ' + m.added.join(' · ')));
 }
 function hhmm(t) { const d = new Date(t || Date.now()); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+function saveChat() { store.raw('chat_' + chatScen, chat.filter((m) => m.role !== 'sugg').slice(-40).map((m) => Object.assign({}, m, { img: null }))); }
+function loadChat(id) { const c = store.get('chat_' + id, []); return Array.isArray(c) ? c.filter((m) => m && (m.role === 'me' ? m.text : m.data && m.data.line)) : []; }
 function renderChat() { $('#log').textContent = ''; chat.forEach(renderMsg); scrollEnd(); }
 function scrollEnd() { requestAnimationFrame(() => { const lg = $('#log'); lg.scrollTop = lg.scrollHeight; }); }
 const setStatus = (t) => { $('#status').textContent = t; };
@@ -960,13 +971,13 @@ async function aiTurn(images) {
     if (d && !d.line && d.reply_en) { d.line = d.reply_en; d.trans = d.reply_th; }
     if (!d || !d.line) throw { code: 'bad_json' };
     const m = { role: 'ai', data: d, added: saveWords(d.new_words), t: Date.now() };
-    chat.push(m); typing.remove(); renderMsg(m); scrollEnd(); updVocab(); updProgress(); noteMistake(d);
+    chat.push(m); saveChat(); typing.remove(); renderMsg(m); scrollEnd(); updVocab(); updProgress(); noteMistake(d);
     if (S.autoSpeak) say(d.line, tLang());
     setTimeout(() => maybeSummarize(false), 1500);
   } catch (e) { if (e && (e.code === 'no_model' || e.code === 'no_ai')) { typing.remove(); renderSetup($('#log')); } else typing.textContent = aiError(e); }
   onlineState(); busy = false;
 }
-function sendText(t, voice) { t = (t || '').trim(); if (!t || busy) return; if (!brainReady()) { toast('เปิดสมอง AI ก่อนเริ่มคุย'); return; } const m = { role: 'me', text: t, t: Date.now(), voice: !!voice }; chat.push(m); renderMsg(m); scrollEnd(); gain(5, 'chat'); aiTurn(); }
+function sendText(t, voice) { t = (t || '').trim(); if (!t || busy) return; if (!brainReady()) { toast('เปิดสมอง AI ก่อนเริ่มคุย'); return; } const m = { role: 'me', text: t, t: Date.now(), voice: !!voice }; chat.push(m); saveChat(); renderMsg(m); scrollEnd(); gain(5, 'chat'); aiTurn(); }
 function sendChat() { const t = $('#chatIn').value; $('#chatIn').value = ''; sendText(t); }
 function renderQuick() {
   const q = $('#quick'); q.textContent = '';
@@ -976,7 +987,8 @@ function renderQuick() {
   const sc = $('#scenChat'); sc.textContent = '';
   (isTh() ? SC_TH : SC_EN).forEach((s) => { const b = el('button', s[0] === chatScen ? 'on' : null, s[1]); b.addEventListener('click', () => switchScen(s[0])); sc.appendChild(b); });
 }
-function switchScen(id) { chatScen = id; store.set('chatScen', id); chat = []; renderChat(); renderQuick(); headTitle(); aiTurn(); }
+function switchScen(id) { chatScen = id; store.set('chatScen', id); chat = loadChat(id); renderChat(); renderQuick(); headTitle(); if (!chat.length) aiTurn(); }
+function newChat() { chat = []; saveChat(); renderChat(); $('#csets').classList.add('hidden'); aiTurn(); }
 function headTitle() {
   $('#chatTitle').textContent = isTh() ? 'Nam' : 'Alex';
   $('#flag').innerHTML = isTh() ? FLAG.TH : (FLAG[S.accent] || FLAG.US);
@@ -1006,7 +1018,8 @@ function openAiSettings(prov) {
 }
 
 function openChat(scen) {
-  if (scen && scen !== chatScen) { chatScen = scen; store.set('chatScen', scen); chat = []; }
+  if (scen && scen !== chatScen) { chatScen = scen; store.set('chatScen', scen); chat = loadChat(scen); }
+  else if (!chat.length) chat = loadChat(chatScen);
   headTitle(); renderQuick(); renderAcc(); syncCallBtns(); micChip();
   if (NATIVE && NATIVE.setBarColor) NATIVE.setBarColor('#14348F');
   $('#call').classList.remove('hidden'); document.body.style.overflow = 'hidden';
@@ -1039,6 +1052,7 @@ $('#callBack').addEventListener('click', closeChat);
 $('#spkToggle').addEventListener('click', () => { S.autoSpeak = !S.autoSpeak; saveS(); syncCallBtns(); toast(S.autoSpeak ? 'AI จะพูดคำตอบออกเสียง' : 'ปิดเสียงพูดอัตโนมัติ'); });
 $('#setToggle').addEventListener('click', () => $('#csets').classList.toggle('hidden'));
 $('#thToggle').addEventListener('click', () => { S.showTh = !S.showTh; saveS(); syncCallBtns(); renderChat(); });
+$('#qNew').addEventListener('click', newChat);
 $('#qTopic').addEventListener('click', () => sendText("Let's talk about something else."));
 $('#qSlow').addEventListener('click', () => sendText('Could you speak more slowly and use simpler words, please?'));
 $('#chatSend').addEventListener('click', sendChat);
@@ -1226,7 +1240,8 @@ function gmListen() {
   }, { perPhrase: true, onPhrase: gmPhrase, onFail: () => { GM.on = false; gmSetUI(); } });
   if (ok) { GM.on = true; gmSetUI(); }
 }
-function gmBt(on) { if (!NATIVE || !$('#gmBt').checked) return; const r = NATIVE.btMode(on); if (on && !r) toast('ไม่พบไมค์หูฟัง Bluetooth — ใช้ไมค์โทรศัพท์แทน'); }
+function awake(on) { if (NATIVE && NATIVE.keepAwake) NATIVE.keepAwake(!!on); }
+function gmBt(on) { awake(on); if (!NATIVE || !$('#gmBt').checked) return; const r = NATIVE.btMode(on); if (on && !r) toast('ไม่พบไมค์หูฟัง Bluetooth — ใช้ไมค์โทรศัพท์แทน'); }
 $('#gmBtn').addEventListener('click', () => {
   if (GM.on) { GM.on = false; if (mic) dict.stop().catch(() => {}); gmBt(false); gmSetUI(); return; }
   if (!sample) { toast(aiError({ code: 'no_ai' })); return; }
@@ -1363,7 +1378,7 @@ $('#sgGo').addEventListener('click', async () => {
     gain(3);
   } catch (e) { out.textContent = ''; out.appendChild(el('p', null, aiError(e))); }
 });
-function sgSetUI() { const b = $('#sgOrb'); b.classList.toggle('live', SG.live); b.textContent = SG.live ? 'กำลังฟัง… แตะเพื่อหยุด' : 'เริ่มฟังเพลง'; }
+function sgSetUI() { awake(SG.live); const b = $('#sgOrb'); b.classList.toggle('live', SG.live); b.textContent = SG.live ? 'กำลังฟัง… แตะเพื่อหยุด' : 'เริ่มฟังเพลง'; }
 function sgStopLive() { SG.live = false; if (mic) dict.stop().catch(() => {}); sgSetUI(); }
 $('#sgOrb').addEventListener('click', () => {
   if (SG.live) { sgStopLive(); return; }
@@ -1629,7 +1644,7 @@ function lmPoll() {
 if (NATIVE) {
   $('#gmBtRow').classList.remove('hidden');
   $('#lmSel').addEventListener('change', lmPoll);
-  $('#lmDl').addEventListener('click', () => { const k = $('#lmSel').value, m = (nativeStatus().models || {})[k] || {}; if (m.downloading) NATIVE.cancelDownload(k); else { NATIVE.download(k); toast('เริ่มดาวน์โหลด ดูความคืบหน้าในแถบแจ้งเตือนได้'); } setTimeout(lmPoll, 500); });
+  $('#lmDl').addEventListener('click', () => { const k = $('#lmSel').value, m = (nativeStatus().models || {})[k] || {}; if (m.downloading) NATIVE.cancelDownload(k); else { const r = String(NATIVE.download(k) || 'ok'); if (r.startsWith('no_space')) toast('พื้นที่ในเครื่องไม่พอ ต้องว่างอย่างน้อย ' + (Number(r.split(':')[1] || 0) / 1e9).toFixed(1) + ' GB'); else toast('เริ่มดาวน์โหลดแล้ว ดูความคืบหน้าในแถบแจ้งเตือนได้'); } setTimeout(lmPoll, 500); });
   $('#lmLoad').addEventListener('click', () => { AI.provider = 'local'; store.raw('ai', AI); NATIVE.load($('#lmSel').value, $('#lmBackend').value); setTimeout(lmPoll, 300); });
   $('#lmPick').addEventListener('click', () => NATIVE.pickModel($('#lmSel').value));
   $('#lmDel').addEventListener('click', () => { NATIVE.deleteModel($('#lmSel').value); refreshAI(); lmPoll(); toast('ลบโมเดลแล้ว'); });
@@ -1680,6 +1695,14 @@ setInterval(() => {
   const t = today(); if (!P.md || P.md.day !== t) P.md = { day: t, m: 0 };
   P.md.m++; P.mt = (P.mt || 0) + 1; store.set('progress', P); updToday();
 }, 60000);
+
+/* ---------- Android back button ---------- */
+window.DENBack = () => {
+  if (!$('#call').classList.contains('hidden')) { closeChat(); return true; }
+  const cur = (document.querySelector('.view.on') || {}).id;
+  if (cur && cur !== 'v-home') { go('home'); return true; }
+  return false;
+};
 
 /* ---------- nav ---------- */
 function go(v) {

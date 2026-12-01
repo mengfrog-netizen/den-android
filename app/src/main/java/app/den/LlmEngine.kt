@@ -2,10 +2,12 @@ package app.den
 
 import android.content.Context
 import com.google.ai.edge.litertlm.Backend
+import com.google.ai.edge.litertlm.Content
 import com.google.ai.edge.litertlm.ConversationConfig
 import com.google.ai.edge.litertlm.Engine
 import com.google.ai.edge.litertlm.EngineConfig
 import com.google.ai.edge.litertlm.SamplerConfig
+import com.google.ai.edge.litertlm.ThinkingConfig
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -69,9 +71,14 @@ class LlmEngine(private val ctx: Context) {
             val e = engine ?: throw IllegalStateException("model_not_loaded")
             val config = ConversationConfig(
                 samplerConfig = SamplerConfig(topK = 40, topP = 0.95, temperature = temperature),
+                thinkingConfig = ThinkingConfig(false), // faster replies; the tutor prompt does not need thinking
+                maxOutputToken = 1024,
             )
             e.createConversation(config).use { conversation ->
-                conversation.sendMessage(prompt).toString()
+                val reply = conversation.sendMessage(prompt)
+                // Join the text parts of the reply; fall back to toString() for any other content type.
+                val text = reply.contents.contents.filterIsInstance<Content.Text>().joinToString("") { it.text }
+                text.ifBlank { reply.toString() }
             }
         }
     }

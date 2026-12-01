@@ -41,7 +41,16 @@ class NativeBridge(private val act: MainActivity) {
     }
 
     @JavascriptInterface
-    fun download(key: String) = models.download(key)
+    fun download(key: String): String = models.download(key)
+
+    /** Keep the screen on (Game Mode / Song Mode listening). */
+    @JavascriptInterface
+    fun keepAwake(on: Boolean) {
+        act.runOnUiThread {
+            if (on) act.window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            else act.window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        }
+    }
 
     @JavascriptInterface
     fun cancelDownload(key: String) = models.cancel(key)
